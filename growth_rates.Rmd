@@ -1,8 +1,8 @@
 ---
 output:
+  bookdown::html_document2: default
   bookdown::word_document2: 
     reference_docx: "template_doublespace.docx"
-  bookdown::html_document2: default
 bibliography: turtles.bib
 csl: herpetologica.csl
 ---
@@ -12,41 +12,111 @@ csl: herpetologica.csl
 # Long-term Growth Rates of Hawaiian Green Turtles (_Chelonia mydas_): Insights from Punalu‘u Beach, Hawai‘i Island (1976--2018) {-}
 
 :::{custom-style="Author"}
-Madisen Coelho^1^, Karla J McDermid^1,\*^, Grady Weyenberg^2^, George H Balazs^3^
+Madisen Coelho^1,†️^, Karla J McDermid^1,\*^, Grady Weyenberg^2^, George H Balazs^3^
 :::
 
 :::{custom-style="Body Text 2"}
 ^1^*Department of Marine Science, University of Hawaii at Hilo, Hilo, HI, USA*  
 ^2^*Department of Mathematics, University of Hawaii at Hilo, Hilo, HI, USA*  
 ^3^*Honu Services of Oceania, Honolulu, HI, USA*  
+^†^*Current address: xxxx*  
 ^\*^*Corresponding author: mcdermid@hawaii.edu*
 :::
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+.colwidth <- c(3.18, 6.5) # inches
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, fig.width=.colwidth[2])
 library(ggplot2)
-theme_update(text=element_text(family="Times", size = 12))
+theme_update(text=element_text(family="Times", size = 12), axis.text=element_text(size=12, color="black"))
 library(flextable)
 set_flextable_defaults(font.family = "Times New Roman", font.size = 12)
+library(dplyr)
+library(tidyr)
+library(lubridate)
 ```
 
+```{r abstract, include=FALSE}
+Turtles <- readr::read_csv("Data.csv") |> 
+  mutate(Date=mdy(Date), 
+         across(c(SCL, CCL, Mass_kg), ~na_if(.x, 0)),
+         SCL=coalesce(SCL, 1.245 + 0.913 * CCL),
+         BCI=Mass_kg / SCL^3 * 10^4,
+         Size=cut(SCL, c(0, 65, 81, Inf), c("juvenile", "sub-adult", "adult")),
+         year_bins=cut(year(Date), seq(1970, 2020, by=10), dig.lab=5, right=FALSE, ordered=TRUE))
+  
+year_range <- year(range(Turtles$Date))
+start_year <- year(min(Turtles$Date))
+end_year <-  year(max(Turtles$Date))
+n_turtles <- n_distinct(Turtles$Turtle.ID)
+n_cap <- count(Turtles, Turtle.ID)
+n_recap <- n_cap |> filter(n>1) |> nrow()
+n_recap2 <- n_cap |> filter(n>2) |> nrow()
+
+mean_se <- list(n=~n(), mean=mean, se=~sd(.x)/sqrt(n())) # functions for use with across()
+round2 <- function(x) round(x, 2)
+
+bci <- drop_na(Turtles,BCI) |> #filter(Date==max(Date), .by=Turtle.ID) |> 
+  summarize(across(BCI, mean_se)) |> round(3)
+
+growth_rates <- drop_na(Turtles, SCL) |> group_by(Turtle.ID) |>
+  arrange(Turtle.ID, Date) |>
+  reframe(gr = diff(SCL) / time_length(diff(Date), unit = "years"), Date=Date[-1], decade=year_bins[-1])
+
+total_growth <- growth_rates |> summarize(across(gr, mean_se), n_turtle = n_distinct(Turtle.ID)) |> round2()
+
+decade_growth <- growth_rates |> summarize(across(gr, mean_se), n_turtle = n_distinct(Turtle.ID), .by=decade) |> 
+  arrange(decade) |> drop_na()
+
+# decade_growth <- drop_na(Turtles, SCL) |> group_by(Turtle.ID, year_bins) |> arrange(Turtle.ID, Date) |>
+#   reframe(gr = diff(SCL) / time_length(diff(Date), unit = "years")) |>
+#   summarize(across(gr, mean_se), n_turtle = n_distinct(Turtle.ID), .by=year_bins) |> 
+#   arrange(year_bins) |> mutate(across(where(is.numeric), round2))
+
+sizes <- drop_na(Turtles, Size, Mass_kg) |> group_by(Size) |> 
+  summarize(across(c(Mass_kg, SCL), mean_se)) |> mutate(across(where(is.numeric), round2))
+```
+
+
 :::{custom-style="Abstract"}
-**Abstract.**---`r lorem::ipsum(2)`
+**Abstract.**---Growth rates are essential for understanding the demographics and dynamics of sea turtle populations but may vary regionally due to variability in habitat quality, food availability, turtle density, and environmental conditions.\ 
+Punalu‘u Beach on Hawai‘i Island is a key foraging ground for Hawaiian green turtles (_Chelonia mydas_).\ 
+In the past decades, declining growth rates within the Hawaiian Archipelago have raised concerns about the long-term stability of turtle populations.\ 
+From `r year_range[1]` to `r year_range[2]`, green turtles were captured at Punalu‘u and measured for straight carapace length (SCL) and mass (kg).\ 
+Recaptured individuals were tracked over time to assess growth rates (GR\ =\ (SCL~final~\ -\ SCL~initial~)\ /\ Years) and the body condition index (BCI\ =\ Mass\ ×\ 10^4^\ /\ SCL^3^).\ 
+Of `r n_turtles` turtles captured, `r n_recap` were captured at least twice during the `r diff(year_range)` years, and `r n_recap2` were captured three or more times.\ 
+The average annual growth rate for `r total_growth$n_turtle` individuals was `r total_growth$gr_mean`\ ±\ `r total_growth$gr_se`\ cm/year.\ 
+Average growth rates declined 
+from `r decade_growth$gr_mean[1]`\ ±\ `r decade_growth$gr_se[1]`\ cm/year in the 1980s 
+to   `r decade_growth$gr_mean[4]`\ ±\ `r decade_growth$gr_se[4]`\ cm/year in the 2010s.\ 
+<!-- The average BCI across all observations was `r bci$BCI_mean`\ ±\ `r bci$BCI_se`\ cm.\  -->
+Size-specific data showed 
+juveniles averaged `r sizes$Mass_kg_mean[1]`\ ±\ `r sizes$Mass_kg_se[1]`\ kg in mass (SCL `r sizes$SCL_mean[1]`\ ±\ `r sizes$SCL_se[1]`\ cm), 
+subadults  `r sizes$Mass_kg_mean[2]`\ ±\ `r sizes$Mass_kg_se[2]`\ kg (SCL `r sizes$SCL_mean[2]`\ ±\ `r sizes$SCL_se[2]`\ cm), 
+and adults `r sizes$Mass_kg_mean[3]`\ ±\ `r sizes$Mass_kg_se[3]`\ kg (SCL `r sizes$SCL_mean[3]`\ ±\ `r sizes$SCL_se[3]`\ cm).\ 
+Additionally, modeling projects SCL asymptotes around 80\ cm at 50\ years.
 :::
 
-*Key words.*—Straight carapace length; Body condition index; Somatic growth; Growth model; Capture–mark–recapture
+```{r keywords}
+kws <- "straight carapace length, body condition index, somatic growth, growth model, capture–mark–recapture" |> 
+  strsplit(", ") |> unlist() |> sort() |> paste(collapse="; ")
+```
+
+*Key words.*---`r kws`
 
 
 ## Introduction {-}
 
-Citations generated from bibtex files. A parenthetical citation [@balazs1980synopsis, pp. 99-103].
-An inline citation looks like this @balazs1980synopsis.
-Multiple citation separated with semicolons and cite grouping, and should always be printed in chrono order
+Citations and bibliography entries are generated from bibtex reference library files. 
+A parenthetical citation `[@balazs1980synopsis, 99--103]` [@balazs1980synopsis, 99--103].
+An inline citation drops the brackets and looks like `@balazs1980synopsis` according to @balazs1980synopsis.
+Multiple citation separated with semicolons both in code and in the cite text
+`[@balazs1980synopsis; @balazs2015review; @balazs1991current; @balazs2004thirty]`. 
+Multiple cites should be grouped by short name, and should always be printed in chrono order
 no matter how specified [@balazs1980synopsis; @balazs2015review; @balazs1991current; @balazs2004thirty].
 
 
 All numbers in text should be inserted programmatically based on data. 
-There are `r nrow(faithful)` observations in the faithful dataset.
+See the abstract for examples of how to substitute numbers.
 
 **A Subsection.**---Should begin like this.\ 
 The style guide specifies that a period that ends a sentence should be followed by exactly two spaces.\ 
@@ -59,19 +129,14 @@ A new paragraph starts by separating paragraphs with a blank line.\
 Periods at the end of paragraphs can be left naked.
 
 All number ranges should have an en-dash, formed with two hyphens like 5--134.\ 
-The em-dash is three hypens---like so.\ 
+The em-dash is three hyphens---like so.\ 
 A single hyphen is for mid-word use.
 
-Figures are created in the section at the end and referenced as Figure \@ref(fig:figName), where the name is set in the code below.\ 
-Note that the creation of captions for tables works basically the same using the flextable package, see code for Tables \@ref(tab:carsTab) and \@ref(tab:loremTable).
-
-Green turtles (_Chelonia mydas_) somatic growth rates provide insight into demographic and life history patterns to inform conservation efforts 
-(Balazs 1982, Bjorndal & Bolten 1988, Van Houtan et al. 2014, Labrada-Martagón et al. 2017, Zárate et al. 2015).\ 
-Growth rates can indicate habitat quality, environmental conditions, and anthropogenic pressures that impact turtle survival 
-(Bjorndal & Bolten 1988, Kubis et al. 2009, Labrada-Martagón et al. 2017, Zárate et al. 2015).\ 
-For green turtles, growth rates vary across regions because of changes in environmental conditions, such as water temperature and diet
-(Balazs 1982, Balazs & Chaloupka 2004, Eguchi 2012, Frazer & Ehrhart 1985).\ 
-Food availability and quality can fluctuate in response to sea surface temperature or turtle population density (Labrada-Martagón et al. 2017, McDermid et al. 2007, Nishizawa et al. 2023).
+Figures are created in the section at the end and referenced with code `\@ref(fig:figName)` which substitutes the associated value in: 
+see Figure \@ref(fig:figName).\ 
+The `figName` is set in the code where figure is generated below.\ 
+The creation of captions for tables works basically the same using the flextable package, the table refs are named `tab:tableName`:
+see code for Tables \@ref(tab:carsTab) and \@ref(tab:loremTable).
 
 ## Materials and Methods {-}
 
@@ -87,7 +152,8 @@ Food availability and quality can fluctuate in response to sea surface temperatu
 
 `r lorem::ipsum(1)`
 
-*Acknowledgements.*---`r lorem::ipsum(1)`
+*Acknowledgements.*---We thank Dr. Jason Turner and student volunteers from the University of Hawaii at Hilo for capturing and releasing turtles, and Olivia Jarvis for sharing her Marine Option Program project data analysis.
+
 
 ## Literature Cited {-}
 
@@ -98,8 +164,9 @@ Food availability and quality can fluctuate in response to sea surface temperatu
 \newpage 
 ## Tables {-}
 
-```{r carsTab, tab.cap='A table of the first 10 rows of the mtcars data.'}
-flextable(head(mtcars[, 1:8], 10))
+```{r carsTab, tab.cap='A table of the first 10 rows of the Turtles dataset.'}
+select(Turtles, Turtle.ID, Date, SCL, Mass_kg, BCI) |> mutate(across(is.numeric, signif, 3)) |>
+  head(10) |> flextable() |> width(1:2, width=1.5)
 ```
 \newpage
 ```{r loremTable, tab.cap=lorem::ipsum(1)}
@@ -110,7 +177,54 @@ flextable(mtcars[1:4,1:5])
 \newpage
 ## Figures {-}
 
-```{r figName, fig.width=6.5, fig.cap="A caption for the figure. \\ Don't forget the stupid double spaces after periods, but note that the syntax is different here. \\ The captions for tables and figures should also have double line-spacing."}
-ggplot(faithful) + aes(eruptions, waiting) + geom_point() 
+
+
+```{r figName, fig.cap="Relationship between straight carapace length and mass showing a positive...."}
+ggplot(drop_na(Turtles, SCL, Mass_kg)) + aes(SCL, Mass_kg) + geom_point(alpha=0.3) + 
+  geom_vline(xintercept = c(65,81), lty=2) + 
+  annotate("text", x=c(57,73,87), y=110, label=levels(Turtles$Size), family="Times", size=12/.pt) +
+  labs(x="Straight Carapace Length (cm)", y="Mass (kg)")
+```
+
+```{r extraFigs, fig.cap="TEst Cap", include=FALSE}
+ggplot(Turtles, aes(Date, SCL)) + geom_point()
+ggplot(growth_rates, aes(Date, gr)) + geom_point()
+```
+
+
+
+```{r}
+decade_labels <- levels(growth_rates$decade) |> substr(2,5) |> paste0("s")
+names(decade_labels) <- levels(growth_rates$decade)
+gr_no_70s <- filter(growth_rates, year(Date)>1979)
+gr_kr <- kruskal.test(gr~decade, gr_no_70s)
+gr_inset <- c("Kruskall-Wallis Test\nN = ",  nrow(gr_no_70s), 
+            "\nH(", gr_kr$parameter,") = ", round2(gr_kr$statistic), 
+            "\np < 0.0001") |> paste(collapse="")
+
+pval.str <- function(pv, digits=2, minpow=-10){
+  x <- format.pval(pv, digits, 10^minpow)
+  if(substr(x,1,1)=="<"){
+    paste0("*p*<10^", minpow,"^", collapse = "")
+  } else {
+    x <- strsplit(paste0("*p*=", x), "e")[[1]]
+    if(length(x)>1) x[2] <- paste0("×10^",as.numeric(x[2]),"^", collapse = "")
+    paste(x, collapse="")
+  }
+}
+
+gr_cap <- c("Average growth rate between subsequent captures, by decade of following measurement. \\ Horizontal lines indicate first through third quartile values. \\ (Kruskall-Wallis test for equal medians: *n*=", nrow(gr_no_70s), 
+            ", df=", gr_kr$parameter, 
+            ", *H*=", round(gr_kr$statistic,1), 
+            ", ", pval.str(gr_kr$p.value),")") |> paste(collapse="")
+```
+
+
+
+```{r grYear, fig.cap=gr_cap}
+ggplot(gr_no_70s) + aes(decade, gr) + geom_violin(draw_quantiles=c(0.25,0.5,0.75)) + 
+  labs(x="Decade of following capture", y="Average growth rate (cm/yr)") + 
+  scale_x_discrete(labels=decade_labels) + coord_cartesian(ylim=c(-2,NA)) #+ 
+  #annotate("label", 3.5, 7, label=gr_inset, hjust=0, vjust=1, family="Times", lineheight=0.9, size=12/.pt)
 ```
 
