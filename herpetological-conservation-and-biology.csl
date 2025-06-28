@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-US">
   <info>
-    <title>Herpetologica</title>
-    <id>http://www.zotero.org/styles/herpetologica</id>
-    <link href="http://www.zotero.org/styles/herpetologica" rel="self"/>
+    <title>Herpetological Conservation and Biology</title>
+    <id>http://www.zotero.org/styles/herpetological-conservation-and-biology</id>
+    <link href="http://www.zotero.org/styles/herpetologica" rel="template"/>
     <link href="http://www.zotero.org/styles/the-rockefeller-university-press" rel="template"/>
-    <link href="http://herpetologistsleague.org/author-guidelines/" rel="documentation"/>
+    <link href="https://www.herpconbio.org/authors.html" rel="documentation"/>
     <author>
-      <name>Pablo Melchor</name>
-      <uri>https://pablomelchor.com/hello/</uri>
+      <name>Grady Weyenberg</name>
+      <uri>https://orcid.org/0000-0001-6128-1772</uri>
     </author>
     <category citation-format="author-date"/>
     <category field="biology"/>
-    <issn>0018-0831</issn>
-    <eissn>1938-5099</eissn>
-    <summary>Citation style for Herpetologica</summary>
-    <updated>2016-12-05T05:12:46+00:00</updated>
+    <issn>2151-0733</issn>
+    <eissn>1931-7603</eissn>
+    <summary>Citation style for Herpetological Conservation and Biology</summary>
+    <updated>2025-06-27T17:00:00-10:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
   <macro name="editor">

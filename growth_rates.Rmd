@@ -4,7 +4,7 @@ output:
   bookdown::word_document2: 
     reference_docx: "template_doublespace.docx"
 bibliography: turtles.bib
-csl: herpetologica.csl
+csl: herpetological-conservation-and-biology.csl
 ---
 
 *Short Title.*---Coelho et al.---Growth rates of Hawaiian green turtles.
@@ -65,7 +65,7 @@ growth_rates <- drop_na(Turtles, SCL) |> group_by(Turtle.ID) |>
 total_growth <- growth_rates |> summarize(across(gr, mean_se), n_turtle = n_distinct(Turtle.ID)) |> round2()
 
 decade_growth <- growth_rates |> summarize(across(gr, mean_se), n_turtle = n_distinct(Turtle.ID), .by=decade) |> 
-  arrange(decade) |> drop_na()
+  arrange(decade) |> drop_na() |> mutate(across(where(is.numeric), round2))
 
 # decade_growth <- drop_na(Turtles, SCL) |> group_by(Turtle.ID, year_bins) |> arrange(Turtle.ID, Date) |>
 #   reframe(gr = diff(SCL) / time_length(diff(Date), unit = "years")) |>
@@ -78,7 +78,7 @@ sizes <- drop_na(Turtles, Size, Mass_kg) |> group_by(Size) |>
 
 
 :::{custom-style="Abstract"}
-**Abstract.**---Growth rates are essential for understanding the demographics and dynamics of sea turtle populations but may vary regionally due to variability in habitat quality, food availability, turtle density, and environmental conditions.\ 
+**_Abstract._**---Growth rates are essential for understanding the demographics and dynamics of sea turtle populations but may vary regionally due to variability in habitat quality, food availability, turtle density, and environmental conditions.\ 
 Punalu‘u Beach on Hawai‘i Island is a key foraging ground for Hawaiian green turtles (_Chelonia mydas_).\ 
 In the past decades, declining growth rates within the Hawaiian Archipelago have raised concerns about the long-term stability of turtle populations.\ 
 From `r year_range[1]` to `r year_range[2]`, green turtles were captured at Punalu‘u and measured for straight carapace length (SCL) and mass (kg).\ 
