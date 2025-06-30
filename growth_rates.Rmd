@@ -2,7 +2,7 @@
 output:
   bookdown::html_document2: 
     number_sections: false
-    keep_md: False
+    css: ""
   bookdown::word_document2: 
     reference_docx: "template_doublespace.docx"
     number_sections: false
@@ -20,9 +20,9 @@ Madisen Coelho^1,4^, Karla J. McDermid^1,5^, Grady Weyenberg^2^, George H. Balaz
 :::
 
 :::{custom-style="Body Text 2"}
-^1^Department of Marine Science, University of Hawaii at Hilo, Hilo, HI, USA  
-^2^Department of Mathematics, University of Hawaii at Hilo, Hilo, HI, USA  
-^3^Honu Services of Oceania, Honolulu, HI, USA  
+^1^Department of Marine Science, University of Hawaii at Hilo, Hilo, Hawaii, USA  
+^2^Department of Mathematics, University of Hawaii at Hilo, Hilo, Hawaii, USA  
+^3^Honu Services of Oceania, Honolulu, Hawaii, USA  
 ^4^Current address: xxxx  
 ^5^Corresponding author, e-mail: mcdermid@hawaii.edu
 :::

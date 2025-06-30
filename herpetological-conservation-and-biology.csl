@@ -21,6 +21,10 @@
   <locale xml:lang="en">
     <terms>
       <term name="available at">available from</term>
+      <term name="ordinal">ᵗʰ</term>
+      <term name="ordinal-01">ˢᵗ</term>
+      <term name="ordinal-02">ⁿᵈ</term>
+      <term name="ordinal-03">ʳᵈ</term>
     </terms>
   </locale>
   <macro name="editor">
@@ -77,7 +81,7 @@
       <if is-numeric="edition">
         <group delimiter=" ">
           <number variable="edition" form="ordinal"/>
-          <text term="edition" form="short"/>
+          <text term="edition" form="long" text-case="capitalize-first"/>
         </group>
       </if>
       <else>
