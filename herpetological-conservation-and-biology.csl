@@ -132,7 +132,7 @@
       <text variable="locator" prefix=":"/>
     </layout>
   </citation>
-  <bibliography hanging-indent="true" et-al-min="10" et-al-use-first="10" et-al-use-last="false">
+  <bibliography hanging-indent="true" et-al-min="10" et-al-use-first="10">
     <sort>
       <key macro="author" names-use-first="1"/>
       <key macro="author-count" names-use-first="3"/>
