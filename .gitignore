@@ -6,3 +6,5 @@
 *.html
 *.docx
 !template*.docx
+
+Data.csv
