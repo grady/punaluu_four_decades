@@ -1,10 +1,14 @@
 ---
 output:
-  bookdown::html_document2: default
+  bookdown::html_document2: 
+    number_sections: false
+    keep_md: False
   bookdown::word_document2: 
     reference_docx: "template_doublespace.docx"
+    number_sections: false
 bibliography: turtles.bib
 csl: herpetological-conservation-and-biology.csl
+nocite: "@*"
 ---
 
 *Short Title.*---Coelho et al.---Growth rates of Hawaiian green turtles.
@@ -24,15 +28,13 @@ Madisen Coelho^1,†️^, Karla J McDermid^1,\*^, Grady Weyenberg^2^, George H B
 :::
 
 ```{r setup, include=FALSE}
-.colwidth <- c(3.18, 6.5) # inches
-knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, fig.width=.colwidth[2])
-library(ggplot2)
-theme_update(text=element_text(family="Times", size = 12), axis.text=element_text(size=12, color="black"))
-library(flextable)
+.colwidth <- c(3.18, 6.5) # inches, for one and two-column figures
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = TRUE, fig.width=.colwidth[2], dpi=92)
+'xfun, ggplot2, flextable, dplyr, tidyr, lubridate' |> 
+  strsplit(', ?') |> unlist() |> xfun::pkg_attach()
+theme_update(text=element_text(family="Times", size = 12), 
+             axis.text=element_text(size=12, color="black"))
 set_flextable_defaults(font.family = "Times New Roman", font.size = 12)
-library(dplyr)
-library(tidyr)
-library(lubridate)
 ```
 
 ```{r abstract, include=FALSE}
@@ -104,19 +106,26 @@ kws <- "straight carapace length, body condition index, somatic growth, growth m
 *Key words.*---`r kws`
 
 
-## Introduction {-}
+## Introduction
 
 Citations and bibliography entries are generated from bibtex reference library files. 
-A parenthetical citation `[@balazs1980synopsis, 99--103]` [@balazs1980synopsis, 99--103].
+A parenthetical citation `[@balazs1980synopsis, 99--103]` produces [@balazs1980synopsis,99--103].
 An inline citation drops the brackets and looks like `@balazs1980synopsis` according to @balazs1980synopsis.
 Multiple citation separated with semicolons both in code and in the cite text
 `[@balazs1980synopsis; @balazs2015review; @balazs1991current; @balazs2004thirty]`. 
 Multiple cites should be grouped by short name, and should always be printed in chrono order
 no matter how specified [@balazs1980synopsis; @balazs2015review; @balazs1991current; @balazs2004thirty].
 
+A website is cited differently [@nullet2023hawaii]. The subsequent citations should have op. cit. instead of title and 
+rest [@nullet2023hawaii]. Use the bibtex type "unpublished" for websites. 
+These entries will not appear in the Literature Cited section. 
+Special exceptions for IUCN and R software packages, which should appear as normal journal-style citations in the bibliography. 
+See the @rcore2022 entry.
 
-All numbers in text should be inserted programmatically based on data. 
-See the abstract for examples of how to substitute numbers.
+All numbers in text should be inserted programmatically based on data [@bennett2000photographic;@bennett2008book]. 
+See the abstract for examples of how to substitute numbers. 
+Integers from `r n2w(1)` through `r n2w(9)` should be spelled out, while 10 and above are written in digits.
+The `n2w` function from the `xfun` package can do this. See the help if you need to capitalize.
 
 **A Subsection.**---Should begin like this.\ 
 The style guide specifies that a period that ends a sentence should be followed by exactly two spaces.\ 
@@ -133,39 +142,39 @@ The em-dash is three hyphens---like so.\
 A single hyphen is for mid-word use.
 
 Figures are created in the section at the end and referenced with code `\@ref(fig:figName)` which substitutes the associated value in: 
-see Figure \@ref(fig:figName).\ 
+see Fig. \@ref(fig:figName).\ 
 The `figName` is set in the code where figure is generated below.\ 
 The creation of captions for tables works basically the same using the flextable package, the table refs are named `tab:tableName`:
 see code for Tables \@ref(tab:carsTab) and \@ref(tab:loremTable).
 
-## Materials and Methods {-}
+## Materials and Methods
 
 `r lorem::ipsum(1)`
 
 **Subsection.**---`r lorem::ipsum(1)`
 
-## Results {-}
+## Results
 
 `r lorem::ipsum(1)`
 
-## Discussion {-}
+## Discussion
 
 `r lorem::ipsum(1)`
 
 *Acknowledgements.*---We thank Dr. Jason Turner and student volunteers from the University of Hawaii at Hilo for capturing and releasing turtles, and Olivia Jarvis for sharing her Marine Option Program project data analysis.
 
 
-## Literature Cited {-}
+## Literature Cited
 
 :::{#refs}
 :::
 
 
 \newpage 
-## Tables {-}
+## Tables
 
 ```{r carsTab, tab.cap='A table of the first 10 rows of the Turtles dataset.'}
-select(Turtles, Turtle.ID, Date, SCL, Mass_kg, BCI) |> mutate(across(is.numeric, signif, 3)) |>
+select(Turtles, Turtle.ID, Date, SCL, Mass_kg, BCI) |> mutate(across(where(is.numeric), round2)) |>
   head(10) |> flextable() |> width(1:2, width=1.5)
 ```
 \newpage
@@ -175,7 +184,7 @@ flextable(mtcars[1:4,1:5])
 
 
 \newpage
-## Figures {-}
+## Figures
 
 
 
@@ -205,9 +214,9 @@ gr_inset <- c("Kruskall-Wallis Test\nN = ",  nrow(gr_no_70s),
 pval.str <- function(pv, digits=2, minpow=-10){
   x <- format.pval(pv, digits, 10^minpow)
   if(substr(x,1,1)=="<"){
-    paste0("*p*<10^", minpow,"^", collapse = "")
+    paste0("*P*<10^", minpow,"^", collapse = "")
   } else {
-    x <- strsplit(paste0("*p*=", x), "e")[[1]]
+    x <- strsplit(paste0("*P*=", x), "e")[[1]]
     if(length(x)>1) x[2] <- paste0("×10^",as.numeric(x[2]),"^", collapse = "")
     paste(x, collapse="")
   }
@@ -227,4 +236,5 @@ ggplot(gr_no_70s) + aes(decade, gr) + geom_violin(draw_quantiles=c(0.25,0.5,0.75
   scale_x_discrete(labels=decade_labels) + coord_cartesian(ylim=c(-2,NA)) #+ 
   #annotate("label", 3.5, 7, label=gr_inset, hjust=0, vjust=1, family="Times", lineheight=0.9, size=12/.pt)
 ```
+
 
