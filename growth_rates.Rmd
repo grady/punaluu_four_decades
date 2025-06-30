@@ -13,18 +13,18 @@ nocite: "@*"
 
 *Short Title.*---Coelho et al.---Growth rates of Hawaiian Green Turtles.
 
-# Long-term Growth Rates of Hawaiian Green Turtles (_Chelonia mydas_): Insights from Punalu‘u Beach, Hawai‘i Island (1976--2018) {-}
+# Long-term Growth Rates of Hawaiian Green Turtles (_Chelonia mydas_): Insights from Punalu‘u Beach, Hawai‘i Island (1976--2018)
 
 :::{custom-style="Author"}
-Madisen Coelho^1,†️^, Karla J McDermid^1,\*^, Grady Weyenberg^2^, George H Balazs^3^
+Madisen Coelho^1,4^, Karla J. McDermid^1,5^, Grady Weyenberg^2^, George H. Balazs^3^
 :::
 
 :::{custom-style="Body Text 2"}
-^1^*Department of Marine Science, University of Hawaii at Hilo, Hilo, HI, USA*  
-^2^*Department of Mathematics, University of Hawaii at Hilo, Hilo, HI, USA*  
-^3^*Honu Services of Oceania, Honolulu, HI, USA*  
-^†^*Current address: xxxx*  
-^\*^*Corresponding author: mcdermid@hawaii.edu*
+^1^Department of Marine Science, University of Hawaii at Hilo, Hilo, HI, USA  
+^2^Department of Mathematics, University of Hawaii at Hilo, Hilo, HI, USA  
+^3^Honu Services of Oceania, Honolulu, HI, USA  
+^4^Current address: xxxx  
+^5^Corresponding author, e-mail: mcdermid@hawaii.edu
 :::
 
 ```{r setup, include=FALSE}
