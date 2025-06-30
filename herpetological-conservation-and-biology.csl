@@ -140,7 +140,7 @@
     <sort>
       <key macro="author" names-use-first="1"/>
       <key macro="author-count" names-use-first="3"/>
-      <key macro="author"/>
+      <key macro="author" names-use-first="10"/>
       <key variable="issued"/>
     </sort>
     <layout>
@@ -179,7 +179,10 @@
                   </group>
                   <text macro="editor"/>
                   <group delimiter=" ">
-                    <text macro="publisher"/>
+                    <group delimiter=". ">
+                      <text macro="publisher"/>
+                      <text variable="number"/>
+                    </group>
                     <text variable="volume" prefix=" (" suffix=")"/>
                   </group>
                   <choose>

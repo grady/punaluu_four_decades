@@ -8,7 +8,7 @@ output:
     number_sections: false
 bibliography: turtles.bib
 csl: herpetological-conservation-and-biology.csl
-nocite: ""
+nocite: "@*"
 ---
 
 *Short Title.*---Coelho et al.---Growth rates of Hawaiian Green Turtles.
@@ -114,7 +114,7 @@ An inline citation drops the brackets and looks like `@balazs1980synopsis` accor
 Multiple citation separated with semicolons both in code and in the cite text
 `[@balazs1980synopsis; @balazs2015review; @balazs1991current; @balazs2004thirty]`. 
 Multiple cites should be grouped by short name, and should always be printed in chrono order
-no matter how specified [@balazs1980synopsis; @balazs2015review; @balazs1991current; @balazs2004thirty].
+no matter how specified [@balazs1980synopsis; @balazs2015review; @balazs1991current; @balazs2004thirty;@fed2023designation;@NOAA2023;@fed2023proposed;@USFWS2023].
 
 A website is cited differently [@nullet2023hawaii]. The subsequent citations should have _op. cit._ instead of title and 
 rest [@nullet2023hawaii]. Use the bibtex type "unpublished" for websites, according to @nullet2023hawaii. 
