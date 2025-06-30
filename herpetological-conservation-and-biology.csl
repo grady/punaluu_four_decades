@@ -20,8 +20,7 @@
   </info>
   <locale xml:lang="en">
     <terms>
-      <term name="cited">op. cit.</term>
-      <term name="available from">available from</term>
+      <term name="available at">available from</term>
     </terms>
   </locale>
   <macro name="editor">
@@ -95,19 +94,21 @@
       <group delimiter=". ">
         <choose>
           <if type="manuscript">
-            <text macro="author"/>
-            <text macro="year-date"/>
             <choose>
               <if position="first">
+                <text macro="author"/>
+                <text macro="year-date"/>
                 <text macro="title"/>
                 <group delimiter=" ">
-                  <text term="available from" text-case="capitalize-first"/>
+                  <text term="available at" text-case="capitalize-first"/>
                   <text variable="URL"/>
                   <text variable="note" prefix="[" suffix="]"/>
                 </group>
               </if>
               <else>
-                <text term="cited" font-style="italic"/>
+                <text macro="author-short"/>
+                <text macro="year-date"/>
+                <text term="op-cit" font-style="italic"/>
               </else>
             </choose>
           </if>

@@ -11,7 +11,7 @@ csl: herpetological-conservation-and-biology.csl
 nocite: "@*"
 ---
 
-*Short Title.*---Coelho et al.---Growth rates of Hawaiian green turtles.
+*Short Title.*---Coelho et al.---Growth rates of Hawaiian Green Turtles.
 
 # Long-term Growth Rates of Hawaiian Green Turtles (_Chelonia mydas_): Insights from Punalu‘u Beach, Hawai‘i Island (1976--2018) {-}
 
@@ -81,7 +81,7 @@ sizes <- drop_na(Turtles, Size, Mass_kg) |> group_by(Size) |>
 
 :::{custom-style="Abstract"}
 **_Abstract._**---Growth rates are essential for understanding the demographics and dynamics of sea turtle populations but may vary regionally due to variability in habitat quality, food availability, turtle density, and environmental conditions.\ 
-Punalu‘u Beach on Hawai‘i Island is a key foraging ground for Hawaiian green turtles (_Chelonia mydas_).\ 
+Punalu‘u Beach on Hawai‘i Island is a key foraging ground for Hawaiian Green Turtles (_Chelonia mydas_).\ 
 In the past decades, declining growth rates within the Hawaiian Archipelago have raised concerns about the long-term stability of turtle populations.\ 
 From `r year_range[1]` to `r year_range[2]`, green turtles were captured at Punalu‘u and measured for straight carapace length (SCL) and mass (kg).\ 
 Recaptured individuals were tracked over time to assess growth rates (GR\ =\ (SCL~final~\ -\ SCL~initial~)\ /\ Years) and the body condition index (BCI\ =\ Mass\ ×\ 10^4^\ /\ SCL^3^).\ 
@@ -106,7 +106,7 @@ kws <- "straight carapace length, body condition index, somatic growth, growth m
 *Key words.*---`r kws`
 
 
-## Introduction
+## Instructions for Rmarkdown formatting to Journal Style
 
 Citations and bibliography entries are generated from bibtex reference library files. 
 A parenthetical citation `[@balazs1980synopsis, 99--103]` produces [@balazs1980synopsis,99--103].
@@ -116,8 +116,8 @@ Multiple citation separated with semicolons both in code and in the cite text
 Multiple cites should be grouped by short name, and should always be printed in chrono order
 no matter how specified [@balazs1980synopsis; @balazs2015review; @balazs1991current; @balazs2004thirty].
 
-A website is cited differently [@nullet2023hawaii]. The subsequent citations should have op. cit. instead of title and 
-rest [@nullet2023hawaii]. Use the bibtex type "unpublished" for websites. 
+A website is cited differently [@nullet2023hawaii]. The subsequent citations should have _op. cit._ instead of title and 
+rest [@nullet2023hawaii]. Use the bibtex type "unpublished" for websites, according to @nullet2023hawaii. 
 These entries will not appear in the Literature Cited section. 
 Special exceptions for IUCN and R software packages, which should appear as normal journal-style citations in the bibliography. 
 See the @rcore2022 entry.
@@ -127,7 +127,7 @@ See the abstract for examples of how to substitute numbers.
 Integers from `r n2w(1)` through `r n2w(9)` should be spelled out, while 10 and above are written in digits.
 The `n2w` function from the `xfun` package can do this. See the help if you need to capitalize.
 
-**A Subsection.**---Should begin like this.\ 
+**Spacing around punctucation.**---A subsection should begin like this.\ 
 The style guide specifies that a period that ends a sentence should be followed by exactly two spaces.\ 
 This can be accomplished by following this example.\ 
 Place each sentence on one line (see numbers in the editor to the left).\ 
@@ -139,13 +139,45 @@ Periods at the end of paragraphs can be left naked.
 
 All number ranges should have an en-dash, formed with two hyphens like 5--134.\ 
 The em-dash is three hyphens---like so.\ 
-A single hyphen is for mid-word use.
+A single hyphen is for mid-word use.\ 
+No spaces are used around dashes---they should always immediately abut another character.
+All formatting and punctuation in the citations and bibliography are generated automatically from formatting described in the `.csl` file.
 
 Figures are created in the section at the end and referenced with code `\@ref(fig:figName)` which substitutes the associated value in: 
 see Fig. \@ref(fig:figName).\ 
 The `figName` is set in the code where figure is generated below.\ 
 The creation of captions for tables works basically the same using the flextable package, the table refs are named `tab:tableName`:
 see code for Tables \@ref(tab:carsTab) and \@ref(tab:loremTable).
+
+## Introduction
+
+Somatic growth rates or changes over time in body size of green turtles (_Chelonia mydas_) provide insight into demographic and life history patterns that can inform conservation and management efforts 
+(Balazs 1982, Bjorndal & Bolten 1988, Van Houtan et al. 2014, Zárate et al. 2015, Labrada-Martagón et al. 2017)
+[@balazs1982; @bjorndal1988;@vanHoutan2014;@zarate2015;@labrada2017].\ 
+Patterns of somatic growth rate can be calculated from long-term, mark-recapture (longitudinal) studies of individuals or determined from skeletochronological or osteohisotological analyses.\ 
+The “green turtle somatic growth model” a term coined by Bjorndal et al. 2000 @bjorndal2000) is characterized by a size-specific growth rate function based on straight carapace length (SCL).\ 
+This green turtle somatic growth model that follows a sigmoidal curve  is comparable to growth rate patterns documented in other hard-shelled sea turtles (Kemp’s ridley: Chaloupka and Zug 1997 @chaloupka1997), loggerhead: Baldi et al. 2003 @baldi2003, hawksbill: Turner Tomaszewicz et al. 2022, Mortimer et al. 2025 @tomaszewicz2022 and @mortimer2025).\ 
+Green turtles in most studies worldwide display a non-linear, non-monotomic growth curve with a pronounced growth spurt in juvenile to sub-adult turtles (Galápagos Islands: Green 1993, Zárate et al. 2015; Mexico: Seminoff et al. 2002, Labrada-Martagón et al. 2017; Hawaiian Islands: Balazs et al. 1994,Balazs and Chaloupka 2004, Chaloupka and Balazs 2005; Australia: Chaloupka et al. 2004: Florida: Kubis et al. 2009); however, a monotonically declining growth rate function was reported in the southern Bahamas for a population of immature green turtles (Bjorndal et al. 2000).\ 
+
+Green turtle growth rates vary among populations in different ocean basins, on different islands in an archipelago (Balazs 1982, Balazs and Chaloupka 2004) [@balazs1982;@balazs2004thirty], 
+at different foraging habitats along a coast (Kubis et al. 2009, Pilcher 2010) [@kubis2009;@pilcher2010].\ 
+FACTORS THAT INFLUENCE sea turtle GROWTH and growth rates: sex of the individual EUTROPHICATION/WATER QUALITY, SALINITY, TEMP, TROPHIC RESOURCES, PRODUCTIVITY (Baldi et al. 2023) [@baldi2023], turtle density that limits food supply Bjorndal et al. 2000 @bjorndal2000, Mortimer et al. 2025 density-dependent effect (Chaloupka and Balazs2005), intrinsic factors: genotype, carapace length Carr & Goodman 1970)., head size and foraging efficiency in nooks and crannies,  external factors: habitat, food, year, water temp., ENSO, surf, tiger sharks, turtle density(Kubis et al. 2015,)  cyclones, flooding, sample size, length of study, methodology MR vs skeletochronology, disease FP (Chaloupka and Balazs 2005 Kubis et al. 20150, level of human exploitation in past and present, hormone levels, compensatory growth after slow growth period (Murakawa and Snover 2018), sexual maturation (Edmonds et al  2021, Erickson et al. 2007dietary adjestments after transition from pelagic to nearshore recruitment (Balazs et al. 1994)  food availability and quality (Turner T et al. 2022), Food resources Bjorndal and Bolten 1988, Eguchi et al. 2012  .\ 
+  Cold-stunning events McMichael et al 2008   Growth  may reflect habitat quality, environmental conditions, and anthropogenic pressures that impact turtle health and survival (Bjorndal & Bolten 1988, Kubis et al. 2009, Zárate et al. 2015, Labrada-Martagón et al. 2017).\ 
+Green turtle growth rates differ among locations because of differences in environmental conditions, such as water temperature and diet (Balazs 1982,  Balazs & Chaloupka 2004, Eguchi et al.  2012).\ 
+  need to metion that green turtles are herbivores…Marine macroalgal abundance and nutritional composition at a location can be influenced by  sea surface temperature and herbivore population density (McDermid et al. 2007, Labrada-Martagón et al. 2017, Nishizawa et al. 2023).\ 
+
+Punalu‘u Beach on the southeast shore of Hawaii Island (19.14°N, 155.50°W) is an important  foraging habitat for green turtles (Balazs 1982, Balazs & Chaloupka 2004) [@balazs1982;@balazs2004thirty].\ 
+This area has been proposed as critical habitat for green turtles  by the USFWS and NOAA [@citation].\ 
+An abundance of red algae, predominantly Pterocladiella capillacea, grows in the intertidal zone and is a major food source at this site (Balazs 1982, Balazs et al. 1994) [@balazs1982; @balazs1994].\ 
+Over many decades, green turtles have been captured, weighed, measured, and released at Punalu‘u (Balazs et al. 1994, Balazs & Chaloupka 2004) [@balazs1994;@balazs2004thirty].\ 
+Punalu’u is the site of the longest, continuous mark-recapture dataset in the Hawaiian Islands, beginning in 1976.\ 
+ The primary goal of this study was to analyze 40+ years of Hawaiian green turtle tagging data that were recorded at Punalu‘u Beach from 1976 to 2018, thus extending the work of @balazs2004thirty.\ 
+
+Our questions were: (1) Has the average growth rate changed over the 40 years at Punalu‘u? (2) Does the growth rate for Punalu‘u turtles fit a predictable pattern over their life time? and (3) At what age or size do Punalu‘u turtle growth rates slow and approach an asymptote?
+
+Examination of trends in straight carapace length (SCL), mass (kg), growth rate (cm/yr), and body condition index (BCI) provides long-term data on the population ecology of green turtles at Punalu’u.\ 
+A  ______what kind?model based on growth rates was used to predict the size at which individuals will reach sexual maturity, and can provide insight about the viability of this population
+
 
 ## Materials and Methods
 
