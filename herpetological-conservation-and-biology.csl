@@ -85,6 +85,25 @@
       </else>
     </choose>
   </macro>
+  <macro name="url">
+    <group delimiter=" ">
+      <text term="available at" text-case="capitalize-first"/>
+      <text variable="URL"/>
+      <text variable="note" prefix="[" suffix="]"/>
+    </group>
+  </macro>
+  <macro name="pages">
+    <group delimiter=" ">
+      <label variable="page" form="short"/>
+      <text variable="page"/>
+    </group>
+  </macro>
+  <macro name="num-pages">
+    <group delimiter=" ">
+      <text variable="page"/>
+      <label variable="page" form="short"/>
+    </group>
+  </macro>
   <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year-suffix" cite-group-delimiter=", ">
     <sort>
       <key variable="issued"/>
@@ -93,25 +112,17 @@
     <layout prefix="(" suffix=")" delimiter="; ">
       <group delimiter=". ">
         <choose>
-          <if type="manuscript">
-            <choose>
-              <if position="first">
-                <text macro="author"/>
-                <text macro="year-date"/>
-                <text macro="title"/>
-                <group delimiter=" ">
-                  <text term="available at" text-case="capitalize-first"/>
-                  <text variable="URL"/>
-                  <text variable="note" prefix="[" suffix="]"/>
-                </group>
-              </if>
-              <else>
-                <text macro="author-short"/>
-                <text macro="year-date"/>
-                <text term="op-cit" font-style="italic"/>
-              </else>
-            </choose>
+          <if type="manuscript" position="first">
+            <text macro="author"/>
+            <text macro="year-date"/>
+            <text macro="title"/>
+            <text macro="url"/>
           </if>
+          <else-if type="manuscript" position="subsequent">
+            <text macro="author-short"/>
+            <text macro="year-date"/>
+            <text term="op-cit" font-style="italic"/>
+          </else-if>
           <else>
             <text macro="author-short"/>
             <text macro="year-date"/>
@@ -130,90 +141,65 @@
     </sort>
     <layout>
       <choose>
-        <if type="manuscript"></if>
-        <else>
-          <text macro="author" suffix="."/>
-          <date variable="issued" prefix=" " suffix=".">
-            <date-part name="year"/>
-          </date>
-          <choose>
-            <if type="bill book graphic legal_case legislation motion_picture song thesis" match="any">
-              <group delimiter=". " prefix=" " suffix=".">
-                <text macro="title"/>
-                <text variable="volume"/>
-                <text macro="edition"/>
-                <text macro="editor"/>
-                <text macro="publisher" suffix="."/>
-                <text variable="number-of-pages" suffix=" pp"/>
-                <text variable="URL"/>
-              </group>
-            </if>
-            <else-if type="chapter paper-conference" match="any">
-              <group delimiter=". " prefix=" " suffix=".">
-                <text macro="title"/>
-                <group delimiter=" ">
+        <if type="manuscript webpage" match="none">
+          <group delimiter=". " suffix=".">
+            <text macro="author"/>
+            <date variable="issued" prefix=" ">
+              <date-part name="year"/>
+            </date>
+            <choose>
+              <if type="bill book graphic legal_case legislation motion_picture song thesis" match="any">
+                <group delimiter=". " prefix=" " suffix=". ">
+                  <text macro="title"/>
+                  <text variable="volume"/>
+                  <text macro="edition"/>
+                  <text macro="editor"/>
+                  <text macro="publisher" suffix="."/>
+                  <text macro="num-pages"/>
+                </group>
+              </if>
+              <else-if type="chapter paper-conference report" match="any">
+                <group delimiter=". " prefix=" " suffix=". ">
+                  <text macro="title"/>
                   <group delimiter=" ">
-                    <label variable="page" form="short" text-case="capitalize-first"/>
+                    <choose>
+                      <if type="report" match="none">
+                        <text macro="pages" text-case="capitalize-first"/>
+                      </if>
+                    </choose>
+                    <group delimiter=" " suffix=".">
+                      <text term="in" font-style="italic" text-case="capitalize-first"/>
+                      <text variable="container-title"/> 
+                      <text variable="collection-title"/>
+                    </group>
+                  </group>
+                  <text macro="editor"/>
+                  <group delimiter=" ">
+                    <text macro="publisher"/>
+                    <text variable="volume" prefix=" (" suffix=")"/>
+                  </group>
+                  <choose>
+                    <if type="report">
+                      <text macro="num-pages"/>
+                    </if>
+                  </choose>                
+                </group>
+              </else-if>
+              <else>
+                <group delimiter=". " prefix=" " suffix=". ">
+                  <text macro="title"/>
+                  <text variable="container-title" form="short"/>
+                  <group delimiter=":">
+                    <text variable="volume"/>
                     <text variable="page"/>
                   </group>
-                  <group delimiter=" " suffix=".">
-                    <text term="in" font-style="italic" text-case="capitalize-first"/>
-                    <text variable="container-title"/> 
-                    <text variable="collection-title"/>
-                  </group>
-                  <text macro="editor"/>
                 </group>
-                <group delimiter=" ">
-                  <text macro="publisher"/>
-                  <text variable="volume" prefix=" (" suffix=")"/>
-                </group>
-              </group>
-            </else-if>
-            <else-if type="report">
-              <group delimiter=". " prefix=" " suffix=".">
-                <text macro="title"/>
-                <group delimiter=" ">
-                  <group delimiter=" " suffix=".">
-                    <text term="in" font-style="italic" text-case="capitalize-first"/>
-                    <text variable="container-title"/> 
-                    <text variable="collection-title"/>
-                  </group>
-                  <text macro="editor"/>
-                </group>
-                <group delimiter=" ">
-                  <text macro="publisher"/>
-                  <text variable="volume" prefix=" (" suffix=")"/>
-                </group>
-                <group delimiter=" ">
-                  <text variable="page"/>
-                  <label variable="page" form="short"/>
-                </group>
-              </group>
-            </else-if>
-            <else-if type="webpage">
-              <group delimiter=". " prefix=" " suffix=".">
-                <text macro="title"/>
-                <text variable="container-title"/>
-                <group delimiter=" ">
-                  <text term="available from" text-case="capitalize-first"/>
-                  <text variable="URL"/>
-                </group>
-              </group>
-            </else-if>
-            <else>
-              <group delimiter=" " prefix=" " suffix=".">
-                <text macro="title" suffix="."/>
-                <text variable="container-title" form="short" suffix="."/>
-                <group delimiter=":" suffix=".">
-                  <text variable="volume"/>
-                  <text variable="page"/>
-                </group>
-                <text prefix="https://doi.org/" variable="DOI"/>
-                <text variable="URL"/>
-              </group>
-            </else>
-          </choose>
-        </else>
+              </else>
+            </choose>
+            <text prefix="https://doi.org/" variable="DOI"/>
+            <text variable="URL"/>
+          </group>
+        </if>
       </choose>
     </layout>
   </bibliography>
