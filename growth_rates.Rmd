@@ -16,7 +16,7 @@ nocite: ""
 # Long-term Growth Rates of Hawaiian Green Turtles (_Chelonia mydas_): Insights from Punalu‘u Beach, Hawai‘i Island (1976--2018)
 
 :::{custom-style="Author"}
-Madisen Coelho^1,4^, Karla J. McDermid^1,5^, Grady Weyenberg^2^, George H. Balazs^3^
+Madisen K. Coelho^1,4^, Karla J. McDermid^1,5^, Grady Weyenberg^2^, George H. Balazs^3^
 :::
 
 :::{custom-style="Body Text 2"}
@@ -152,12 +152,11 @@ see code for Tables \@ref(tab:carsTab) and \@ref(tab:loremTable).
 ## Introduction
 
 Somatic growth rates or changes over time in body size of green turtles (_Chelonia mydas_) provide insight into demographic and life history patterns that can inform conservation and management efforts 
-(Balazs 1982, Bjorndal & Bolten 1988, Van Houtan et al. 2014, Zárate et al. 2015, Labrada-Martagón et al. 2017)
-[@balazs1982; @bjorndal1988;@vanHoutan2014;@zarate2015;@labrada2017].\ 
+[@balazs1982; @Bjorndal1988;@VanHoutan2014;@Zarate2015;@Labrada2017].\ 
 Patterns of somatic growth rate can be calculated from long-term, mark-recapture (longitudinal) studies of individuals or determined from skeletochronological or osteohisotological analyses.\ 
-The “green turtle somatic growth model” a term coined by Bjorndal et al. 2000 @bjorndal2000) is characterized by a size-specific growth rate function based on straight carapace length (SCL).\ 
-This green turtle somatic growth model that follows a sigmoidal curve  is comparable to growth rate patterns documented in other hard-shelled sea turtles (Kemp’s ridley: Chaloupka and Zug 1997 @chaloupka1997), loggerhead: Baldi et al. 2003 @baldi2003, hawksbill: Turner Tomaszewicz et al. 2022, Mortimer et al. 2025 @tomaszewicz2022 and @mortimer2025).\ 
-Green turtles in most studies worldwide display a non-linear, non-monotomic growth curve with a pronounced growth spurt in juvenile to sub-adult turtles (Galápagos Islands: Green 1993, Zárate et al. 2015; Mexico: Seminoff et al. 2002, Labrada-Martagón et al. 2017; Hawaiian Islands: Balazs et al. 1994,Balazs and Chaloupka 2004, Chaloupka and Balazs 2005; Australia: Chaloupka et al. 2004: Florida: Kubis et al. 2009); however, a monotonically declining growth rate function was reported in the southern Bahamas for a population of immature green turtles (Bjorndal et al. 2000).\ 
+The “green turtle somatic growth model” a term coined by @Bjorndal2000 is characterized by a size-specific growth rate function based on straight carapace length (SCL).\ 
+This green turtle somatic growth model that follows a sigmoidal curve  is comparable to growth rate patterns documented in other hard-shelled sea turtles (Kemp’s ridley: @Chaloupka1997), loggerhead: @Baldi2023, hawksbill: @Turner2022 and @Mortimer2025).\ 
+Green turtles in most studies worldwide display a non-linear, non-monotomic growth curve with a pronounced growth spurt in juvenile to sub-adult turtles (Galápagos Islands: @Green1993, @Zarate2015; Mexico: @Seminoff2002, @Labrada2017; Hawaiian Islands: @Balazs1994, @Balazs2004, @Chaloupka2005; Australia: @Chaloupka2004: Florida: @Kubis2009); however, a monotonically declining growth rate function was reported in the southern Bahamas for a population of immature green turtles [@Bjorndal2000].\ 
 
 Green turtle growth rates vary among populations in different ocean basins, on different islands in an archipelago (Balazs 1982, Balazs and Chaloupka 2004) [@balazs1982;@balazs2004thirty], 
 at different foraging habitats along a coast (Kubis et al. 2009, Pilcher 2010) [@kubis2009;@pilcher2010].\ 
