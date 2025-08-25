@@ -114,7 +114,7 @@
       <key macro="author-short"/>
     </sort>
     <layout prefix="(" suffix=")" delimiter="; ">
-      <group delimiter=". ">
+      <group delimiter=" ">
         <choose>
           <if type="manuscript" position="first">
             <text macro="author"/>

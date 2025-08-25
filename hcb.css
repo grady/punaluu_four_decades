@@ -1,0 +1,26 @@
+body {
+  font-family: "Times New Roman";
+}
+
+h1, h2 {
+  font-variant: small-caps;
+  text-align: center;
+}
+
+div[custom-style="Author"]{
+  font-style: italic;
+  font-variant: small-caps;
+  text-align: center;
+}
+
+div[custom-style="Body Text 2"]{
+  text-align: center;
+  font-style: italic;
+}
+
+div[custom-style="Abstract"]{
+  font-weight: bold;
+}
+
+
+
