@@ -16,15 +16,14 @@ nocite: ""
 # Long-term Growth Rates of Hawaiian Green Turtles (_Chelonia mydas_): Insights from Punalu‘u Beach, Hawai‘i Island (1976--2018)
 
 :::{custom-style="Author"}
-Madisen K. Coelho^1,4^, Karla J. McDermid^1,5^, Grady Weyenberg^2^, George H. Balazs^3^
+Madisen K. Coelho^1^, Karla J. McDermid^1,4^, Grady Weyenberg^2^, George H. Balazs^3^
 :::
 
 :::{custom-style="Body Text 2"}
 ^1^Department of Marine Science, University of Hawaii at Hilo, Hilo, Hawaii, USA  
 ^2^Department of Mathematics, University of Hawaii at Hilo, Hilo, Hawaii, USA  
 ^3^Honu Services of Oceania, Honolulu, Hawaii, USA  
-^4^Current address: xxxx  
-^5^Corresponding author, e-mail: mcdermid@hawaii.edu
+^4^Corresponding author, e-mail: mcdermid@hawaii.edu
 :::
 
 ```{r setup, include=FALSE}
@@ -84,25 +83,26 @@ sizes <- drop_na(Turtles, Size, Mass_kg) |> group_by(Size) |>
 
 
 :::{custom-style="Abstract"}
-**_Abstract._**---Growth rates are essential for understanding the demographics and dynamics of sea turtle populations but may vary regionally due to variability in habitat quality, food availability, turtle density, and environmental conditions.\ 
-Punalu‘u Beach on Hawai‘i Island is a key foraging ground for Hawaiian Green Turtles (_Chelonia mydas_).\ 
-In the past decades, declining growth rates within the Hawaiian Archipelago have raised concerns about the long-term stability of turtle populations.\ 
-From `r year_range[1]` to `r year_range[2]`, green turtles were captured at Punalu‘u and measured for straight carapace length (SCL) and mass (kg).\ 
-Recaptured individuals were tracked over time to assess growth rates (GR\ =\ (SCL~final~\ -\ SCL~initial~)\ /\ Years) and the body condition index (BCI\ =\ Mass\ ×\ 10^4^\ /\ SCL^3^).\ 
+**_Abstract._**---Growth rates, essential for understanding the demographics of sea turtle populations, may vary regionally because of variability in habitat quality, food availability, turtle density, and environmental conditions.\ 
+In past decades, declining Green Turtle (_Chelonia mydas_) growth rates within the Hawaiian Archipelago raised concerns about long-term population stability.\ 
+From `r year_range[1]` to `r year_range[2]`, Green Turtles were captured at Punalu‘u, Hawai‘i Island, a key foraging ground, measured for straight carapace length (SCL) and mass, and released.\ 
+Recaptured individuals were monitored to assess growth rates and body condition index.\ 
 Of `r n_turtles` turtles captured, `r n_recap` were captured at least twice during the `r diff(year_range)` years, and `r n_recap2` were captured three or more times.\ 
 The average annual growth rate for `r total_growth$n_turtle` individuals was `r total_growth$gr_mean`\ ±\ `r total_growth$gr_se`\ cm/year.\ 
 Average growth rates declined 
 from `r decade_growth$gr_mean[1]`\ ±\ `r decade_growth$gr_se[1]`\ cm/year in the 1980s 
 to   `r decade_growth$gr_mean[4]`\ ±\ `r decade_growth$gr_se[4]`\ cm/year in the 2010s.\ 
 <!-- The average BCI across all observations was `r bci$BCI_mean`\ ±\ `r bci$BCI_se`\ cm.\  -->
-Size-specific data showed 
-juveniles averaged `r sizes$Mass_kg_mean[1]`\ ±\ `r sizes$Mass_kg_se[1]`\ kg in mass (SCL `r sizes$SCL_mean[1]`\ ±\ `r sizes$SCL_se[1]`\ cm), 
+Juveniles averaged `r sizes$Mass_kg_mean[1]`\ ±\ `r sizes$Mass_kg_se[1]`\ kg in mass (SCL `r sizes$SCL_mean[1]`\ ±\ `r sizes$SCL_se[1]`\ cm), 
 subadults  `r sizes$Mass_kg_mean[2]`\ ±\ `r sizes$Mass_kg_se[2]`\ kg (SCL `r sizes$SCL_mean[2]`\ ±\ `r sizes$SCL_se[2]`\ cm), 
 and adults `r sizes$Mass_kg_mean[3]`\ ±\ `r sizes$Mass_kg_se[3]`\ kg (SCL `r sizes$SCL_mean[3]`\ ±\ `r sizes$SCL_se[3]`\ cm).\ 
-Additionally, modeling projects SCL asymptotes around 80\ cm at 50\ years.
+Additionally, modeling projects SCL asymptotes around 80\ cm at 50\ years.\ 
+Punalu‘u Green Turtles followed the "Green Turtle somatic growth model," a size-specific sigmoidal growth rate function characteristic of the "primitive reptilian condition."\ 
+Growth trend analyses help develop management strategies and provide comparisons with Green Turtle populations locally and globally.
 :::
 
 ```{r keywords}
+# alphabetize keywords ...
 kws <- "straight carapace length, body condition index, somatic growth, growth model, capture–mark–recapture" |> 
   strsplit(", ") |> unlist() |> sort() |> paste(collapse="; ")
 ```
@@ -115,48 +115,48 @@ Notes on bib formatting:
 - collection titles title case
 
 
-## Instructions for Rmarkdown formatting to Journal Style
+<!-- ## Instructions for Rmarkdown formatting to Journal Style -->
 
-Citations and bibliography entries are generated from bibtex reference library files. 
-A parenthetical citation `[@balazs1980; @bennett2008]` produces [@balazs1980,@bennett2008].
-An inline citation drops the brackets and looks like `@balazs1980` according to @balazs1980.
-Multiple citation separated with semicolons both in code and in the cite text
-`[@balazs1980; @balazs2015; @balazs1991; @balazs2004]`. 
-Multiple cites should be grouped by short name, and should always be printed in chrono order
-no matter how specified [@balazs1980; @balazs2015; @balazs2004; @usfws2023; @noaa2023].
+<!-- Citations and bibliography entries are generated from bibtex reference library files.  -->
+<!-- A parenthetical citation `[@balazs1980; @bennett2008]` produces [@balazs1980,@bennett2008]. -->
+<!-- An inline citation drops the brackets and looks like `@balazs1980` according to @balazs1980. -->
+<!-- Multiple citation separated with semicolons both in code and in the cite text -->
+<!-- `[@balazs1980; @balazs2015; @balazs1991; @balazs2004]`.  -->
+<!-- Multiple cites should be grouped by short name, and should always be printed in chrono order -->
+<!-- no matter how specified [@balazs1980; @balazs2015; @balazs2004; @usfws2023; @noaa2023]. -->
 
-A website is cited differently [@nullet2023]. The subsequent citations should have _op. cit._ instead of title and 
-rest [@nullet2023]. Use the bibtex type "unpublished" for websites, according to @nullet2023. 
-These entries will not appear in the Literature Cited section. 
-Special exceptions for IUCN and R software packages, which should appear as normal journal-style citations in the bibliography. 
-See the @rcore2022 entry [@chaloupka2019].
+<!-- A website is cited differently [@nullet2023]. The subsequent citations should have _op. cit._ instead of title and  -->
+<!-- rest [@nullet2023]. Use the bibtex type "unpublished" for websites, according to @nullet2023.  -->
+<!-- These entries will not appear in the Literature Cited section.  -->
+<!-- Special exceptions for IUCN and R software packages, which should appear as normal journal-style citations in the bibliography.  -->
+<!-- See the @rcore2022 entry [@chaloupka2019]. -->
 
-All numbers in text should be inserted programmatically based on data [@bennett2008]. 
-See the abstract for examples of how to substitute numbers. 
-Integers from `r n2w(1)` through `r n2w(9)` should be spelled out, while 10 and above are written in digits.
-The `n2w` function from the `xfun` package can do this. See the help if you need to capitalize.
+<!-- All numbers in text should be inserted programmatically based on data [@bennett2008].  -->
+<!-- See the abstract for examples of how to substitute numbers.  -->
+<!-- Integers from `r n2w(1)` through `r n2w(9)` should be spelled out, while 10 and above are written in digits. -->
+<!-- The `n2w` function from the `xfun` package can do this. See the help if you need to capitalize. -->
 
-**Spacing around punctuation.**---A subsection should begin like this.\ 
-The style guide specifies that a period that ends a sentence should be followed by exactly two spaces.\ 
-This can be accomplished by following this example.\ 
-Place each sentence on one line (see numbers in the editor to the left).\ 
-At the end of each sentence, place a period, then a backslash, then a space, then a newline.\ 
-This will ensure exactly two space characters appear in the final output.
+<!-- **Spacing around punctuation.**---A subsection should begin like this.\  -->
+<!-- The style guide specifies that a period that ends a sentence should be followed by exactly two spaces.\  -->
+<!-- This can be accomplished by following this example.\  -->
+<!-- Place each sentence on one line (see numbers in the editor to the left).\  -->
+<!-- At the end of each sentence, place a period, then a backslash, then a space, then a newline.\  -->
+<!-- This will ensure exactly two space characters appear in the final output. -->
 
-A new paragraph starts by separating paragraphs with a blank line.\ 
-Periods at the end of paragraphs can be left naked.
+<!-- A new paragraph starts by separating paragraphs with a blank line.\  -->
+<!-- Periods at the end of paragraphs can be left naked. -->
 
-All number ranges should have an en-dash, formed with two hyphens like 5--134.\ 
-The em-dash is three hyphens---like so.\ 
-A single hyphen is for mid-word use.\ 
-No spaces are used around dashes---they should always immediately abut another character.
-All formatting and punctuation in the citations and bibliography are generated automatically from formatting described in the `.csl` file.
+<!-- All number ranges should have an en-dash, formed with two hyphens like 5--134.\  -->
+<!-- The em-dash is three hyphens---like so.\  -->
+<!-- A single hyphen is for mid-word use.\  -->
+<!-- No spaces are used around dashes---they should always immediately abut another character. -->
+<!-- All formatting and punctuation in the citations and bibliography are generated automatically from formatting described in the `.csl` file. -->
 
-Figures are created in the section at the end and referenced with code `\@ref(fig:lengthMass)` which substitutes the associated value in: 
-see Fig. \@ref(fig:lengthMass).\ 
-The `lengthMass` is set in the code where figure is generated below.\ 
-The creation of captions for tables works basically the same using the flextable package, the table refs are named `tab:tableName`:
-see code for Tables \@ref(tab:carsTab) and \@ref(tab:loremTable).
+<!-- Figures are created in the section at the end and referenced with code `\@ref(fig:lengthMass)` which substitutes the associated value in:  -->
+<!-- see Fig. \@ref(fig:lengthMass).\  -->
+<!-- The `lengthMass` is set in the code where figure is generated below.\  -->
+<!-- The creation of captions for tables works basically the same using the flextable package, the table refs are named `tab:tableName`: -->
+<!-- see code for Tables \@ref(tab:carsTab) and \@ref(tab:loremTable). -->
 
 ## Introduction
 
