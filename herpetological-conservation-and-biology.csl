@@ -110,7 +110,7 @@
   </macro>
   <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year-suffix" cite-group-delimiter=", ">
     <sort>
-      <key variable="year-date"/>
+      <key macro="year-date"/>
       <key macro="author-short"/>
     </sort>
     <layout prefix="(" suffix=")" delimiter="; ">
@@ -138,9 +138,9 @@
   </citation>
   <bibliography hanging-indent="true" et-al-min="10" et-al-use-first="10">
     <sort>
-      <key macro="author" names-use-first="1"/>
-      <key macro="author-count" names-use-first="3"/>
-      <key macro="author" names-use-first="10"/>
+      <key macro="author" names-min="1" names-use-first="1"/>
+      <key macro="author-count" names-min="3" names-use-first="3"/>
+      <key macro="author" names-min="10" names-use-first="10"/>
       <key macro="year-date"/>
     </sort>
     <layout>
@@ -173,8 +173,8 @@
                     </choose>
                     <group delimiter=" " suffix=".">
                       <text term="in" font-style="italic" text-case="capitalize-first"/>
-                      <text variable="container-title"/> 
-                      <text variable="collection-title"/>
+                      <text variable="container-title" text-case="title" /> 
+                      <text variable="collection-title" text-case="title" />
                     </group>
                   </group>
                   <text macro="editor"/>
