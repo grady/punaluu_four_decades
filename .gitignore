@@ -8,3 +8,7 @@
 !template*.docx
 
 Data.csv
+*.rds
+
+**/*_cache
+**/*_files

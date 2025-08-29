@@ -27,15 +27,19 @@ Madisen K. Coelho^1^, Karla J. McDermid^1,4^, Grady Weyenberg^2^, George H. Bala
 :::
 
 ```{r setup, include=FALSE}
+options(mc.cores=4, brms.plot_points=TRUE, brms.file_refit="on_change")
+
 .colwidth <- c(3.18, 6.5) # inches, for one and two-column figures
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = TRUE, fig.width=.colwidth[2], dpi=92)
-'xfun, ggplot2, flextable, dplyr, tidyr, lubridate' |> 
-  strsplit(', ?') |> unlist() |> xfun::pkg_attach()
+'brms,xfun,ggplot2,flextable,dplyr,tidyr,lubridate,tibble,forcats,magick' |> 
+  strsplit(',\\s*') |> unlist() |> xfun::pkg_attach()
+
 theme_set(theme_bw())
 theme_update(text=element_text(family="Times", size = 12), 
              axis.text=element_text(size=12, color="black"),
              legend.title=element_text(size=10), 
              legend.box.background=element_rect(color="black"))
+
 set_flextable_defaults(font.family = "Times New Roman", font.size = 12)
 ```
 
@@ -65,7 +69,10 @@ bci <- drop_na(Turtles,BCI) |> #filter(Date==max(Date), .by=Turtle.ID) |>
 
 growth_rates <- drop_na(Turtles, SCL) |> group_by(Turtle.ID) |>
   arrange(Turtle.ID, Date) |>
-  reframe(gr = diff(SCL) / time_length(diff(Date), unit = "years"), Date=Date[-1], decade=decade_bins[-1])
+  reframe(gr = diff(SCL) / time_length(diff(Date), unit = "years"),
+          StartDate=Date[-length(Date)], 
+          Date=Date[-1],
+          decade=decade_bins[-1])
 
 total_growth <- growth_rates |> summarize(across(gr, mean_se), n_turtle = n_distinct(Turtle.ID)) |> round2()
 
@@ -196,40 +203,111 @@ The best-fit model based on growth rates can predict the size at which Green Tur
 
 ## Materials and Methods
 
-Data were collected at Punalu‘u Beach on Hawaiʻi Island, an exposed shoreline facing south with a subtidal substratum composed of basalt rock and sand.\ 
+Data were collected at Punalu‘u Beach on Hawaiʻi Island, an exposed shoreline facing south with a subtidal substratum composed of basalt rock and sand (Fig. \@ref(fig:punaluu)).\ 
 Green Turtles were captured and released in the nearshore waters of Punaluʻu at depths of 2 to 8 m.\ 
 Measurements were recorded by George H. Balazs (National Marine Fisheries Service, Marine Turtle Research Program), assisted by student volunteers from the University of Hawai‘i at Hilo and Hawai‘i Preparatory Academy.\ 
-Sampling occurred from August 1976 to July 2018, sunset to sunrise in the early years, and in recent years, between 1000 and 1600 HST (Fig. 1).\ 
+Sampling occurred from August 1976 to July 2018, sunset to sunrise in the early years, and in recent years, between 1000 and 1600 HST.\ 
 The shift in sampling time was made in response to changes that took place in time-of-day foraging [@balazs1996].
 
 Capture methods have evolved over the past four decades, transitioning from the use of tangle nets at night to the current standard protocol of hand-capture by teams of swimmers and snorkelers [@balazs1982; @balazs1994; @balazs2004].\ 
 For each captured Green Turtle, researchers recorded tag number, date, sex when possible via external examination, straight carapace length (SCL), curved carapace length (CCL), mass (kg), tumor presence, and capture method.\ 
 Straight carapace length is a more accurate measurement for growth rate analysis [@balazs1982; @eguchi2012].\ 
 In instances with no record of SCL, but only CCL measured, the linear regression function SCL = 1.245 + 0.913 * CCL, R² = 0.996 [@chaloupka2008; @dentlinger2024] was used to convert CCL to SCL.\ 
-Size standards for Hawaiian Green Turtles were used: juveniles range from post-hatchling to 65 cm SCL, subadults 65 to 81 cm SCL, and adults 81 cm and larger [@balazs1980].\ 
-Growth rate was calculated using the equation: GR = (SCL final - SCL initial) / years and/or GR = (biomass final - biomass initial)/ years.\ 
-Body condition index was calculated as BCI = (kg / SCL³) x 10,000) which is a modified Fulton’s condition index used in numerous Green Turtle studies [@bjorndal2000; @nishizawa2022].\ 
+Size standards for Hawaiian Green Turtles were used: juveniles range from post-hatchling to 65 cm SCL, subadults 65 to 81 cm SCL, and adults 81 cm and larger [@balazs1980].
+
+Average growth rate between captures is calculated as the change in length (or mass) divided by the time interval in years.\ 
+<!-- GR = (SCL final - SCL initial) / years and/or GR = (biomass final - biomass initial)/ years.\  -->
+Body condition index is computed as BCI = (kg / SCL³) x 10,000), which is a modified Fulton’s condition index used in numerous Green Turtle studies [@bjorndal2000; @nishizawa2022].\ 
 However, the Fulton’s index assumes isometric growth, and does not factor in changing relationships between mass and length as body size changes and growth occurs; therefore, comparing values among different size classes, age classes, or sexes should be done with caution [@peig2010].
 
-Kruskal-Wallis and Dunn’s tests were used to determine whether there were significant differences among 5-y intervals in terms of length-based growth rate (cm) for 167 of the individuals that were recaptured one or more times, biomass-based growth rate (kg) for the 159 recaptured individuals for which biomass had been recorded at capture, straight carapace length (SCL) for the 318 individuals with length reported at capture, and body condition index (BCI) for 290 individuals for which body-mass were recorded.\ 
+Kruskal-Wallis and Dunn’s tests are used to determine whether there were significant differences among 5-y intervals in terms of length-based growth rate (cm) for 167 of the individuals that were recaptured one or more times, biomass-based growth rate (kg) for the 159 recaptured individuals for which biomass had been recorded at capture, straight carapace length (SCL) for the 318 individuals with length reported at capture, and body condition index (BCI) for 290 individuals for which body-mass were recorded.\ 
 Somatic growth rate was compared among 10-y intervals using Kruskal-Wallis and Dunn’s tests.\ 
 The Shapiro Wilks test was used to determine normality of distributions.\ 
 A Pearson correlation was used for normal distributions and Spearman for non-normal distributions.\ 
 A Spearman correlation test was used to assess the relationships between growth rate and SCL for 168 individuals; growth rate and mass for 155  individuals with records of both values; mass and SCL for 290 individuals; and SCL and year for three of the four turtles with the highest number of recaptures: R90, 8922, and F12.\ 
 A Pearson correlation test was used to assess the linear relationship between SCL and year for one of the four turtles with the highest number of recaptures: Turtle Q223.
 
-Several models were tested and the best …A 4-parameter Bayesian model was used to project SCL over the years for 62 individuals, chosen because ….I can ask Grady too.\ 
-with parameters set at A (20, 20), B (70, 20), K (0, 5), and t0 (3, 20, 20).\ 
-All statistical tests were analyzed in R statistical computing software [@rcore2022], R v.4.2.2, with an alpha value = 0.05.
 
+**Bayesian Modeling.**---We fit a four-parameter logistic curve with normal error distribution to turtle SCL measurements:
+$$\text{SCL} = A + \frac{B-A}{1+\exp(-e^K(t - t_0))} + N(0,\sigma^2).$$
+The parameters $A$ and $B$ are the asymptotic sizes at early and late times, respectively.\ 
+The parameter $K$ is a growth rate expressed on a logarithmic scale.\ 
+Parameter $t_0$ represents the time at which the size is halfway between $A$ and $B$, and captures the unknown date of recruitment for the turtle.\ 
+The error variance $\sigma^2$ captures the deviations of turtle growth from the ideal curve, as well as errors in the measurement process.
 
-**Subsection.**---`r lorem::ipsum(1)`
+Hierarchical structure was added by allowing allowing all parameters except $\sigma^2$ to vary by individual.\ 
+The size and growth-rate parameters are modeled as independent draws from Normally-distributed population-level hyper-parameter distributions.\ 
+Conversely, the time-shift parameters $t_0$ are not given this extra level of structure, as recruitment is assumed to be a approximately-Poisson process.
+
+The Stan Hamiltonian Monte Carlo sampling engine [@rstan] was used to carry out Bayesian inference on all turtles with SCL data from at least 4 captures and observed SCL change of at least 5 cm.\ 
+Parameters were given moderately-informative prior distributions that constrain parameters within broadly plausible ranges.\ 
+The population-level size-at-recruitment parameter $A$ was assigned a Normal prior with mean and standard deviation both set to 20 cm.\ 
+The population-level full-size parameter $B$ was assigned a Normal prior with mean 70 cm and standard deviation 20 cm.\ 
+The population-level logarithmic growth-rate parameter $K$ was given a mean-zero normal prior with standard deviation 2.
+
+The time-shift parameters $t_0$ were given a heavy-tailed t-distribution with 3 degrees of freedom and a scale parameter of 20 years.\ 
+This prior constrains turtle ages to plausible values, while remaining relatively uninformative over the range of most-reasonable years.
+
+All statistical analysis was carried out using the R statistical computing software [@rcore].
 
 ## Results
 
+```{r bayes, cache=TRUE, include=FALSE}
+fpl_bf2 <- brmsformula(
+  SCL ~ A + (B-A) / (1 + exp(exp(K)*(t0 - Year))),
+  B + K + A ~ 1 + (1|Turtle.ID),
+  t0 ~ Turtle.ID,
+  nl = TRUE)
+
+Turtles_Recap <- Turtles |> select(Turtle.ID, Date, SCL) |>
+  #filter(n() > 4, .by=Turtle.ID) |>
+  filter(n() > 4, max(SCL)-min(SCL) > 5, .by = Turtle.ID) |> 
+  mutate(across( c(Turtle.ID), as_factor), 
+         Year=year(Date)-1970,
+         ID=unclass(Turtle.ID)) |> drop_na()
+
+fplfit2 <- brm(fpl_bf2,
+               data = Turtles_Recap,
+               iter = 4000, warmup = 2000,
+               prior = 
+                 prior(normal(20,20), nlpar = "A") + 
+                 prior(normal(70,20), nlpar = "B") + 
+                 prior(normal(0,2), nlpar = "K") + 
+                 prior(student_t(3, 20, 20), nlpar = "t0"), 
+               control=list(max_treedepth = 11),
+               file = "fplfit2"
+)
+
+
+fplfit_coefs <- coef(fplfit2, probs=c(0.5))$Turtle.ID[,1,] 
+
+find_t0 <- function(M){
+  M[,1] + c(0,diag(M)[-1]) 
+}
+
+fpl_coef_df <- data.frame(fplfit_coefs[,1:3]) |> 
+  mutate(t0=find_t0(fplfit_coefs[,-(1:3)])) |>
+  rename(B=B_Intercept, A=A_Intercept, K=K_Intercept) |> 
+  rownames_to_column("Turtle.ID") |>
+  mutate(t50 = t0 + exp(-K) * log((50-A)/(B-50)))
+
+fpl2_coefs <- fixef(fplfit2)[1:3,1]
+fpl2_t50 <- exp(-fpl2_coefs[2]) * log((50-fpl2_coefs[3]) / (fpl2_coefs[1]-50))
+
+fpl2_func <- function(t) fpl2_coefs[3] +  ( fpl2_coefs[1] - fpl2_coefs[3] ) / (1 + exp(exp(fpl2_coefs[2])*(-fpl2_t50-t)))
+#fpl2_func(0) # ==50
+cep2 <- conditional_effects(fplfit2, "Year", prob=0.8,
+                           conditions=make_conditions(Turtles_Recap, "Turtle.ID"), 
+                           re_formula=NULL, method="posterior_predict")$Year
+```
+
+
+
+
 A total of `r n_turtles` Green Turtles were captured between `r start_year` and `r end_year`, all were measured for size, except one.\ 
-Of the `r n_turtles` Green Turtles sampled, `r n_turtles - n_recap` were never recaptured, `r n_recap` were recaptured at least once, and of those, `r n_recap2` were recaptured three or more times.\ 
-The highest growth rate recorded was 8.3 cm/y for a juvenile, Turtle Y193, from 1989 to 1990.\ 
+Of the `r n_turtles` Green Turtles sampled, `r n_turtles - n_recap` were never recaptured, `r n_recap` were recaptured at least once, and of those, `r n_recap2` were captured three or more times.\ 
+The highest SCL growth rates recorded are presented in Table \@ref(tab:topGR).\ 
+Observed growth rates are summarized across 10-year intervals in Fig. \@ref(fig:grYear).\ 
 A significant difference in length-based growth rate (cm/year) was detected among 10-y intervals (H(3) = 30.81, p < 0.001), with an average growth rate of 1.07 ± 0.05 cm/y.\ 
 During the intervals of the 1980s, 1990s, 2000s, and 2010s, the average growth rates are 2.30 ± 0.37 cm/y, 1.26 ± 0.08 cm/y,  0.90 ± 0.08 cm/y, and 0.62 ± 0.07 cm/y.\ 
 Green Turtles in the 1980s showed higher average growth rates compared to those from the 1990s (p = 0.028), 2000s (p = 0.001), and 2010s (p < 0.0001).\ 
@@ -288,11 +366,11 @@ Over the 40+ years at Punalu‘u, the average growth rate for all Green Turtles 
 The mean Green Turtle growth rate at Punalu‘u, listed as Kaʻū (the district of Punalu‘u) by @balazs1982 was 0.44 cm/month or 5.28 cm/y; however, this rather high value was based on only four turtles measured at an interval of 7.5-17.5 months.\ 
 Perhaps these four Green Turtles were experiencing their juvenile growth spurt.\ 
 Another analysis of Hawaiian Green Turtle data projected an average growth rate of 3.8 cm/y and the age of sexual maturity as 23 years for Hawaiian Green Turtles [@vanhoutan2014].\ 
-Using skeletochronology, Murakawa and Snover (2018) calculated mean growth rates of 1.66−2.05 cm/y for 40-80 cm SCL Hawaiian Green Turtles, similar to Zug et al. (2002) skeltochronology-derived mean growth rates of 2.1−2.3 cm/y for Hawaiian Green Turtles [@zug2002].\ 
+Using skeletochronology, @murakawa2018 calculated mean growth rates of 1.66−2.05 cm/y for 40-80 cm SCL Hawaiian Green Turtles, similar to @zug2002 skeltochronology-derived mean growth rates of 2.1−2.3 cm/y for Hawaiian Green Turtles.\ 
 The methodology used, the sample size, the size of turtles sampled, and the interval of measurements may contribute to the variation among results in these studies.\ 
 Osteohistological measurements of cyclical growth marks can be a powerful tool to determine bone growth in sea turtles and to corroborate mark-recapture data, but not every researcher has access to turtle tissue or the expertise to process the samples.\ 
 Thus, long-term mark-recapture studies remain extremely valuable for growth rate analyses, maturity estimates, and understanding of turtle population dynamics.\ 
-This long-term, longitudinal study included 186 Green Turtles that were recaptured at least once, and of those, 98 that were recaptured three or more times.\ 
+This long-term, longitudinal study included 186 Green Turtles that were recaptured at least once, and of those, 98 that were captured three or more times.\ 
 Repeatedly recaptured turtles over decades are the benchmark of excellence in growth rate research.\ 
 Short-term studies with data primarily on immature Green Turtles often show high average growth rates; whereas, studies, such as this long-term study at Punalu‘u, that include measurements of larger turtles whose growth has slowed (Figs. 10-13) show lower average growth rates.
 
@@ -313,7 +391,7 @@ The increase in population of Green Turtles in the Hawaiian Islands [@balazs2004
 
 Green Turtles at Punalu‘u displayed a non-linear, non-monotonic growth, dome-shaped length-based growth curve (Fig. 7) with a gentle growth spurt in juvenile turtles (40-60 cm SCL), in contrast to the more prominent increase in immature turtle growth rates followed by a steep growth rate decline for larger turtles (>60 cm SCL) reported in other Green Turtle populations [@green1993; @balazs1994; @limpus1997; @seminooff2002; @balazs2004; @chaloupka2004; @chaloupka2005; @kubis2009; @zarate2015; @labrada2017].\ 
 Elsewhere in the Hawaiian Archipelago, Green Turtle growth rate has been reported to peak at 50–53 cm SCL (18–23 kg) or about 13–19 years old, except at Midway Atoll where the increase in growth rate starts later at 65 cm SCL [@balazs2004].\ 
-Murakawa and Snover (2018) described “growth spurts” in Hawaiian Green Turtle bone development that occurred in males 50-59.9 cm SCL and in females 70-79.9 cm SCL.\ 
+@murakawa2018 described “growth spurts” in Hawaiian Green Turtle bone development that occurred in males 50-59.9 cm SCL and in females 70-79.9 cm SCL.\ 
 Growth rates in Caribbean Green Turtles begin to decline after turtles reach 60 cm SCL [@labrada2017], while for Florida Green Turtles, this decline occurs earlier, around 50 to 55 cm SCL [@kubis2009].\ 
 Thus, although populations of Green Turtles worldwide follow the Green Turtle somatic growth model characterized by a size-specific growth rate function, different populations show different average growth rates, as well as different timing of the growth spurt in immature turtles which could be influenced by food availability, food quality, sea surface temperature, and possibly reproductive hormone levels during gonad development [@balazs2004; @murakawa2018].
 
@@ -346,9 +424,13 @@ The future of Green Turtles in the Hawaiian Islands depends on their growth rate
 \newpage 
 ## Tables
 
-```{r carsTab, tab.cap='A table of the first 10 rows of the Turtles dataset.'}
-select(Turtles, Turtle.ID, Date, SCL, Mass_kg, BCI) |> mutate(across(where(is.numeric), round2)) |>
-  head(10) |> flextable() |> width(1:2, width=1.5)
+```{r topGR, tab.cap='The five largest SCL growth rates recorded. Growth rate has units of centimeters per year.'}
+arrange(growth_rates, desc(gr)) |> 
+  transmute(Turtle=Turtle.ID,
+            Capture=StartDate, 
+            Recapture=Date,
+            "Growth Rate (cm/y)"=round(gr,1)) |>
+  head(5) |> flextable() |> width(2:4, width=1)
 ```
 \newpage
 ```{r loremTable, tab.cap=lorem::ipsum(1)}
@@ -358,6 +440,32 @@ flextable(mtcars[1:4,1:5])
 
 \newpage
 ## Figures
+
+
+```{r punaluu, fig.cap="Study site at Punalu'u Beach Park, Hawai'i Island. The top of the photo is oriented approximately north-west and the horizontal extent of the photograph spans a distance of approximately 0.25 miles. Photo: Andrew Meyer/Spatial Data Analysis and Visualization Lab, University of Hawaii at Hilo. Inset: Hawaii Statewide GIS Program."}
+asp <- knitr::opts_current$get('fig.width') / knitr::opts_current$get('fig.height')
+scale_geom <- formatC(knitr::opts_current$get('fig.width') * knitr::opts_current$get('dpi'), format = "d")
+punaluu <- image_read("G0019695.JPG") 
+crop_geom <- with(image_info(punaluu), paste0(height, "x", round(height/asp), "+0+950", collapse=""))
+punaluu_cropped <- punaluu |> 
+  image_rotate(-90) |> 
+  image_crop(crop_geom)
+#punaluu_cropped
+
+hawaii <- image_read("HawaiiIsland.png") |> image_border("white") |> 
+  image_composite(image_blank(50,50) |> image_border("white"), offset="+485+860") |> 
+  image_scale(geometry = "80%x80%")
+
+ggpunaluu <- punaluu_cropped |> 
+  image_composite(hawaii , offset = "+25+25") |> 
+  #image_scale(scale_geom) |> 
+  image_ggplot() 
+
+ggpunaluu
+#image_ggplot(punaluu_cropped)
+```
+
+
 
 ```{r}
 length_mass_cap <- "Relationship between straight carapace length and mass. Turtle size categories are indicated by dashed lines at 65 and 81 cm."
@@ -398,7 +506,7 @@ pval.str <- function(pv, digits=2, minpow=-10){
   }
 }
 
-gr_cap <- c("Average growth rate between subsequent captures, by decade of following measurement. \\ Horizontal lines indicate first through third quartile values. \\ (Kruskall-Wallis test for equal medians: *n*=", nrow(gr_no_70s), 
+gr_cap <- c("Average growth rate between subsequent captures, by decade of recapture measurement. \\ Boxes illustrate first through third quartile values, and whiskers extend to a maxiumum of 1.5 times the interquartile range. \\ (Kruskall-Wallis test for equal medians: *n*=", nrow(gr_no_70s), 
             ", df=", gr_kr$parameter, 
             ", *H*=", round(gr_kr$statistic,1), 
             ", ", pval.str(gr_kr$p.value),")") |> paste(collapse="")
@@ -409,7 +517,7 @@ gr_cap <- c("Average growth rate between subsequent captures, by decade of follo
 ```{r grYear, fig.cap=gr_cap, fig.height=3.5}
 ggplot(gr_no_70s) + aes(decade, gr) + #geom_violin(draw_quantiles=c(0.25,0.5,0.75)) + 
   geom_boxplot() + 
-  labs(x="Decade of follow-up capture", y="Average growth rate (cm/yr)") + 
+  labs(x="Decade of recapture", y="Average growth rate (cm/yr)") + 
   scale_x_discrete(labels=decade_labels) #+ coord_cartesian(ylim=c(-2,8)) #+ 
   #annotate("label", 3.5, 7, label=gr_inset, hjust=0, vjust=1, family="Times", lineheight=0.9, size=12/.pt)
 ```
@@ -426,5 +534,39 @@ ggplot(long_series) + aes(Date, SCL, color=Turtle.ID, shape=Turtle.ID) +
   scale_shape_manual(values=c(0:2,15:18)) + 
   scale_x_date(expand=expansion(0.07)) + 
   theme(legend.position = "inside", legend.position.inside = c(0.95,0.05), legend.justification = c(1,0))
+```
+
+```{r fplPlotCap}
+fpl_cap = "A four parameter logistic model, with hierarchical structure on all parameters by individual turtle. Shown are 80% posterior prediction bands for all turtles with at least 4 captures and an observed size change of at least 5 cm. In black is the model associated with the posterior parameter medians at the population level. The time shift parameter estimates have been used to normalize the dates of observation into a time relative to when the turtle had a 50 cm SCL."
+```
+
+
+```{r fplPlot, fig.cap=fpl_cap}
+ggplot(left_join(Turtles_Recap, fpl_coef_df, by = join_by(Turtle.ID))) + 
+  aes(x=Year-t50, y=SCL, color=Turtle.ID, fill=Turtle.ID) + 
+  guides(color="none", fill="none") + 
+  geom_ribbon(mapping = aes(y=estimate__, ymin=lower__, ymax=upper__, fill=cond__), 
+            alpha=0.04, linewidth=0.1,
+            data = left_join(cep2, fpl_coef_df, by = join_by(Turtle.ID)),
+            ) + 
+  stat_function(aes(color=NULL, fill=NULL), fun=fpl2_func, color="black") +
+  labs(x="Years from 50 cm SCL", y="Scaled Carapace Length (cm)")
+```
+
+
+```{r abDists, fig.cap="Comparison of prior and posterior distributions for the population-level parameters for the asymptotic sizes."}
+tidybayes::gather_draws(fplfit2, `b_[AB]_Intercept`, regex=TRUE) |> 
+  mutate(.variable=stringr::str_extract(.variable, "_(.+)_", group = 1)) |> 
+  ggplot(aes(fill=.variable, x=.value)) + 
+  ggdist::stat_slab(aes(xdist=.dist_obj, color=nlpar), 
+                    fplfit2$prior |> 
+                      filter(stringr::str_detect(source, "default", negate = TRUE)) |> 
+                      ggdist::parse_dist() |> {\(x)(x[c(2,1),])}(), fill=NA, inherit.aes = FALSE, p_limits=c(0.05,0.95)) + 
+  ggdist::stat_slab() +
+  ggdist::scale_thickness_shared() +
+  coord_cartesian(ylim=c(0,0.12)) + 
+  labs(fill="Parameter", color="Distribution") + 
+  theme(legend.position = "inside", legend.position.inside = c(0.95,0.95), legend.justification = c(1,1)) +
+  guides(color=guide_legend(override.aes = list(fill=c(NA, 1), color=1))) + scale_color_discrete(labels=c("Prior", "Posterior"))
 ```
 
