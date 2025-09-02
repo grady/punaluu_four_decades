@@ -16,7 +16,7 @@ nocite: ""
 # Long-term Growth Rates of Hawaiian Green Turtles (_Chelonia mydas_): Insights from Punalu‘u Beach, Hawai‘i Island (1976--2018)
 
 :::{custom-style="Author"}
-Madisen K. Coelho^1^, Karla J. McDermid^1,4^, Grady Weyenberg^2^, George H. Balazs^3^
+Madisen K. Coelho^1^, Karla J. McDermid^1,5^, Grady Weyenberg^2^, Marc Rice^3^, George H. Balazs^4^
 :::
 
 :::{custom-style="Body Text 2"}
@@ -31,7 +31,7 @@ options(mc.cores=4, brms.plot_points=TRUE, brms.file_refit="on_change")
 
 .colwidth <- c(3.18, 6.5) # inches, for one and two-column figures
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = TRUE, fig.width=.colwidth[2], dpi=92)
-'brms,xfun,ggplot2,flextable,dplyr,tidyr,lubridate,tibble,forcats,magick' |> 
+'brms,tidybayes,xfun,ggplot2,flextable,dplyr,tidyr,lubridate,tibble,forcats,ggdist,magick' |> 
   strsplit(',\\s*') |> unlist() |> xfun::pkg_attach()
 
 theme_set(theme_bw())
@@ -360,7 +360,7 @@ This study documents the growth rates based on straight carapace length (SCL) an
 The Punalu‘u Green Turtles followed the “Green Turtle somatic growth model” of @bjorndal2000, and showed a size-specific growth rate function resembling a sigmoidal curve (Fig. 14), similar to growth rate patterns documented in other hard-shelled sea turtles [@chaloupka1997a; @chaloupka1997b; @turner2022; @baldi2023; @mortimer2025].\ 
 This sea turtle somatic growth model is similar to the “primitive reptilian condition” [@erickson2007] in which growth rate slows after a period of rapid juvenile growth and sexual maturity is reached as the organism approaches adult size, that has been described for extant species of alligators, crocodiles, snakes, lizards, and land tortoises, as well as for extinct non-avian dinosaurs [@erickson2001; @erickson2007; @lee2013; @edmonds2020; @edmonds2021].\ 
 However, this typical “reptilian growth model” demonstrating long generation times and relatively slow rates of growth even during the juvenile period, was not apparent in the Late Cretaceous sea turtle, Protostega gigas (~2.0 m SCL), second in size only to Archelon.\ 
-Protostega displayed sustained rapid growth especially early in ontogeny, large adult size, and sexual maturity within 10 years—characteristics shared with extant Leatherback Turtles, Dermochelys coriacea [@wilson2023] and extinct saurischian dinosaurs, e.g. Tyrannosaurus rex [@lee2008; @padian2013]—but not Green Turtles nor any other living sea turtles in the family Cheloniidae.
+_Protostega_ displayed sustained rapid growth especially early in ontogeny, large adult size, and sexual maturity within 10 years—characteristics shared with extant Leatherback Turtles, Dermochelys coriacea [@wilson2023] and extinct saurischian dinosaurs, e.g. Tyrannosaurus rex [@lee2008; @padian2013]—but not Green Turtles nor any other living sea turtles in the family Cheloniidae.
 
 Over the 40+ years at Punalu‘u, the average growth rate for all Green Turtles that were captured, tagged, and recaptured was 1.07 ± 0.05 cm/y, which is within the range of growth rates of 0 to 2.5 cm/y reported from Punalu‘u based on mark-recapture data from 106 Green Turtles from 1976-2000 [@balazs2004].\ 
 The mean Green Turtle growth rate at Punalu‘u, listed as Kaʻū (the district of Punalu‘u) by @balazs1982 was 0.44 cm/month or 5.28 cm/y; however, this rather high value was based on only four turtles measured at an interval of 7.5-17.5 months.\ 
@@ -375,7 +375,7 @@ Repeatedly recaptured turtles over decades are the benchmark of excellence in gr
 Short-term studies with data primarily on immature Green Turtles often show high average growth rates; whereas, studies, such as this long-term study at Punalu‘u, that include measurements of larger turtles whose growth has slowed (Figs. 10-13) show lower average growth rates.
 
 The results of this study at Punalu‘u can be compared to those from other Green Turtle populations.\ 
-In Thalassia testudinum seagrass meadows in Union Creek, Bahamas, Green Turtle growth rates over an 18 y period ranged from 0.1 to 10.8 cm/y with an average of 4.2 cm/y [@bjorndal2000], higher than the average rate (1.07 cm/y) reported in this study at Punaluʻu Beach.\ 
+In _Thalassia testudinum_ seagrass meadows in Union Creek, Bahamas, Green Turtle growth rates over an 18 y period ranged from 0.1 to 10.8 cm/y with an average of 4.2 cm/y [@bjorndal2000], higher than the average rate (1.07 cm/y) reported in this study at Punaluʻu Beach.\ 
 Juvenile, immature Green Turtles at several sites in Florida [@mendonca1981; @kubis2009] also displayed higher growth rates than Punaluʻu Green Turtles.\ 
 However, in the Galápagos Islands, Green Turtle average growth rates were generally lower (0.03 to 1.6 cm/y) than Hawaiian Green Turtle growth rates in this study [@green1993; @zarate2015].\ 
 These comparisons underscore the conclusion that Green Turtle growth rates vary among populations at different geographical locations that have been documented in other studies [@balazs1982; @balazs2004; @chaloupka2004; @kubis2009].\ 
@@ -387,10 +387,10 @@ In this study at Punaluʻu, during the 1980s, the average length-based Green Tur
 These higher Green Turtle growth rates observed in the 1980s may reflect lower Green Turtle densities at Punaluʻu, resulting in less competition for food and more favorable foraging conditions, or the fact that more juvenile turtles in their growth spurt years were sampled in the 1980s at Punaluʻu.\ 
 Growth rates are key indicators of habitat quality and overall population health, influenced by environmental factors such as temperature, diet, and turtle density [@bjorndal2000; @zarate2015].\ 
 Similar trends have been recorded in the Chagos Archipelago, where increasing Hawksbill Turtle density over time was linked to declining growth, suggesting a density-dependent effect [@mortimer2025].\ 
-The increase in population of Green Turtles in the Hawaiian Islands [@balazs2004] following the ban on commercial harvesting in 1974 by the State of Hawaii and then in 1978 under the US Endangered Species Act [@bennett2008] may be contributing to the observed decline in growth rates and possible achievement of Green Turtle carrying capacity at some foraging sites [@wabnitz2010].
+The increase in population of Green Turtles in the Hawaiian Islands [@balazs2004] following the ban on commercial harvesting in 1974 by the State of Hawaii and then in 1978 under the US Endangered Species Act may be contributing to the observed decline in growth rates and possible achievement of Green Turtle carrying capacity at some foraging sites [@wabnitz2010].
 
-Green Turtles at Punalu‘u displayed a non-linear, non-monotonic growth, dome-shaped length-based growth curve (Fig. 7) with a gentle growth spurt in juvenile turtles (40-60 cm SCL), in contrast to the more prominent increase in immature turtle growth rates followed by a steep growth rate decline for larger turtles (>60 cm SCL) reported in other Green Turtle populations [@green1993; @balazs1994; @limpus1997; @seminooff2002; @balazs2004; @chaloupka2004; @chaloupka2005; @kubis2009; @zarate2015; @labrada2017].\ 
-Elsewhere in the Hawaiian Archipelago, Green Turtle growth rate has been reported to peak at 50–53 cm SCL (18–23 kg) or about 13–19 years old, except at Midway Atoll where the increase in growth rate starts later at 65 cm SCL [@balazs2004].\ 
+Green Turtles at Punalu‘u displayed a non-linear, non-monotonic growth, dome-shaped length-based growth curve (Fig. 7) with a gentle growth spurt in juvenile turtles (40--60 cm SCL), in contrast to the more prominent increase in immature turtle growth rates followed by a steep growth rate decline for larger turtles (>60 cm SCL) reported in other Green Turtle populations [@green1993; @balazs1994; @limpus1997; @seminooff2002; @balazs2004; @chaloupka2004; @chaloupka2005; @kubis2009; @zarate2015; @labrada2017].\ 
+Elsewhere in the Hawaiian Archipelago, Green Turtle growth rate has been reported to peak at 50--53 cm SCL (18--23 kg) or about 13–19 years old, except at Midway Atoll where the increase in growth rate starts later at 65 cm SCL [@balazs2004].\ 
 @murakawa2018 described “growth spurts” in Hawaiian Green Turtle bone development that occurred in males 50-59.9 cm SCL and in females 70-79.9 cm SCL.\ 
 Growth rates in Caribbean Green Turtles begin to decline after turtles reach 60 cm SCL [@labrada2017], while for Florida Green Turtles, this decline occurs earlier, around 50 to 55 cm SCL [@kubis2009].\ 
 Thus, although populations of Green Turtles worldwide follow the Green Turtle somatic growth model characterized by a size-specific growth rate function, different populations show different average growth rates, as well as different timing of the growth spurt in immature turtles which could be influenced by food availability, food quality, sea surface temperature, and possibly reproductive hormone levels during gonad development [@balazs2004; @murakawa2018].
@@ -554,19 +554,45 @@ ggplot(left_join(Turtles_Recap, fpl_coef_df, by = join_by(Turtle.ID))) +
 ```
 
 
-```{r abDists, fig.cap="Comparison of prior and posterior distributions for the population-level parameters for the asymptotic sizes."}
+```{r abDists, eval=FALSE, fig.cap="Comparison of prior and posterior distributions for the population-level parameters for the asymptotic sizes.", include=FALSE}
 tidybayes::gather_draws(fplfit2, `b_[AB]_Intercept`, regex=TRUE) |> 
   mutate(.variable=stringr::str_extract(.variable, "_(.+)_", group = 1)) |> 
   ggplot(aes(fill=.variable, x=.value)) + 
   ggdist::stat_slab(aes(xdist=.dist_obj, color=nlpar), 
                     fplfit2$prior |> 
                       filter(stringr::str_detect(source, "default", negate = TRUE)) |> 
-                      ggdist::parse_dist() |> {\(x)(x[c(2,1),])}(), fill=NA, inherit.aes = FALSE, p_limits=c(0.05,0.95)) + 
+                      ggdist::parse_dist() |> 
+                      {\(x)(x[c(2,1),])}(), fill=NA, inherit.aes = FALSE, p_limits=c(0.05,0.95)) + 
   ggdist::stat_slab() +
   ggdist::scale_thickness_shared() +
   coord_cartesian(ylim=c(0,0.12)) + 
   labs(fill="Parameter", color="Distribution") + 
   theme(legend.position = "inside", legend.position.inside = c(0.95,0.95), legend.justification = c(1,1)) +
-  guides(color=guide_legend(override.aes = list(fill=c(NA, 1), color=1))) + scale_color_discrete(labels=c("Prior", "Posterior"))
+  guides(color=guide_legend(override.aes = list(fill=c(NA, 1), color=1))) + scale_color_discrete(labels=c("Prior", "Posterior")) + 
+  facet_grid(rows=vars(.variable))
+```
+
+```{r priorPosterior, fig.cap="Comparison of prior (gray) and posterior (blue) distributions for the population-level parameters. The observed data is quite informative about the parameters B and K, but contains much less information about the initial size parameter A."}
+#get_variables(fplfit2)
+draws_df <- spread_draws(fplfit2, `b_[ABK]_Intercept`, `sd_.+_[ABK]_Intercept`, regex=TRUE) |>
+  pivot_longer(-1:-3, names_to=c("class", "nlpar"), names_pattern="(b|sd).+([ABK])_Intercept")
+prior_df <- fplfit2$prior |> filter(stringr::str_detect(nlpar, "[ABK]"), coef=="", group=="") |> parse_dist()
+#this is hacky to get a per=panel scaling
+scale_df <- expand.grid(class=c("b","sd"), nlpar=c("A","B","K")) |> mutate(scale=c(5,2,5,2,1,2))
+ggplot(draws_df |> left_join(scale_df), aes(value)) + 
+  facet_wrap(vars(class,nlpar), scales="free", 
+             labeller=labeller(class=as_labeller(c(`b`="population mean", `sd`="std dev of individuals")),
+                               .default = label_value, .multi_line = FALSE)) +
+  labs(x="parameter value", y="density")+
+  theme(axis.text.y=element_blank(), 
+        axis.ticks.y=element_blank(), 
+        panel.grid.minor.y=element_blank(),
+        panel.grid.major.y=element_blank()) +
+  stat_slab(aes(x=NULL, xdist=.dist_obj), 
+            data=prior_df , p_limits = c(0.05,0.95), normalize="none", scale=0.5) + 
+  #scale_thickness_shared(renormalize = FALSE) + 
+  #geom_density()  
+  stat_slab(fill="blue", normalize="none") # + 
+  coord_cartesian(ylim=c(0,0.2))
 ```
 
