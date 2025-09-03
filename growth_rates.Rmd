@@ -11,19 +11,20 @@ csl: herpetological-conservation-and-biology.csl
 nocite: ""
 ---
 
-*Short Title.*---Coelho et al.---Growth rates of Hawaiian Green Turtles.
+*Short Title.*---Coelho et al.---Forty Year Hawaiian Green Turtle Somatic Growth.
 
-# Long-term Growth Rates of Hawaiian Green Turtles (_Chelonia mydas_): Insights from Punalu‘u Beach, Hawai‘i Island (1976--2018)
+# Long-term Somatic Growth Rates of Hawaiian Green Turtles (_Chelonia mydas_): Insights from Punalu‘u Beach, Hawai‘i Island (1976--2018)
 
 :::{custom-style="Author"}
-Madisen K. Coelho^1^, Karla J. McDermid^1,5^, Grady Weyenberg^2^, Marc Rice^3^, George H. Balazs^4^
+Madisen K. Coelho^1^, Karla J. McDermid^1,5^, Grady Weyenberg^2^, Marc R. Rice^3^, George H. Balazs^4^
 :::
 
 :::{custom-style="Body Text 2"}
 ^1^Department of Marine Science, University of Hawaii at Hilo, Hilo, Hawaii, USA  
 ^2^Department of Mathematics, University of Hawaii at Hilo, Hilo, Hawaii, USA  
-^3^Honu Services of Oceania, Honolulu, Hawaii, USA  
-^4^Corresponding author, e-mail: mcdermid@hawaii.edu
+^3^Sea Turtle Research Program, Hawai‘i Preparatory Academy, Kamuela, HI 96743, USA  
+^4^Honu Services of Oceania, Honolulu, Hawaii, USA  
+^5^Corresponding author, e-mail: mcdermid@hawaii.edu
 :::
 
 ```{r setup, include=FALSE}
@@ -90,7 +91,7 @@ sizes <- drop_na(Turtles, Size, Mass_kg) |> group_by(Size) |>
 
 
 :::{custom-style="Abstract"}
-**_Abstract._**---Growth rates, essential for understanding the demographics of sea turtle populations, may vary regionally because of variability in habitat quality, food availability, turtle density, and environmental conditions.\ 
+**_Abstract._**---Growth rates, essential for understanding the demographics of sea turtle populations, may vary regionally because of variability in habitat quality, food availability, turtle density, environmental conditions, and possible genetic variation.\ 
 In past decades, declining Green Turtle (_Chelonia mydas_) growth rates within the Hawaiian Archipelago raised concerns about long-term population stability.\ 
 From `r year_range[1]` to `r year_range[2]`, Green Turtles were captured at Punalu‘u, Hawai‘i Island, a key foraging ground, measured for straight carapace length (SCL) and mass, and released.\ 
 Recaptured individuals were monitored to assess growth rates and body condition index.\ 
@@ -103,7 +104,7 @@ to   `r decade_growth$gr_mean[4]`\ ±\ `r decade_growth$gr_se[4]`\ cm/year in th
 Juveniles averaged `r sizes$Mass_kg_mean[1]`\ ±\ `r sizes$Mass_kg_se[1]`\ kg in mass (SCL `r sizes$SCL_mean[1]`\ ±\ `r sizes$SCL_se[1]`\ cm), 
 subadults  `r sizes$Mass_kg_mean[2]`\ ±\ `r sizes$Mass_kg_se[2]`\ kg (SCL `r sizes$SCL_mean[2]`\ ±\ `r sizes$SCL_se[2]`\ cm), 
 and adults `r sizes$Mass_kg_mean[3]`\ ±\ `r sizes$Mass_kg_se[3]`\ kg (SCL `r sizes$SCL_mean[3]`\ ±\ `r sizes$SCL_se[3]`\ cm).\ 
-Additionally, modeling projects SCL asymptotes around 80\ cm at 50\ years.\ 
+Modeling projects SCL asymptotes around 80\ cm at 50\ years.\ 
 Punalu‘u Green Turtles followed the "Green Turtle somatic growth model," a size-specific sigmoidal growth rate function characteristic of the "primitive reptilian condition."\ 
 Growth trend analyses help develop management strategies and provide comparisons with Green Turtle populations locally and globally.
 :::
@@ -190,7 +191,7 @@ Illegal hunting of Green Turtles at Punalu‘u continued sporadically until the 
 In 2019, the Green Turtle subpopulation in the Hawaiian Islands was listed as “least concern” on the International Union of Conservation Red List of Threatened Species [@chaloupka2019].\ 
 Green Turtles have been captured, weighed, measured, tagged, and released at Punalu‘u since 1976 [@balazs1994; @balazs2004], thus creating the longest, continuous, and most robust mark-recapture dataset in the Hawaiian Islands.\ 
 Not only does Punalu‘u have scientific value, but also great cultural significance because it is the site of the legend of supernatural sea turtles and their daughter, a shape-shifting turtle-girl named Kauila, who watched over human children at the shore and lived in the freshwater spring-fed pool dug by her mother [@balazs1994; @pukui1996].\ 
-Now, Punalu‘u Beach Park is a popular sightseeing location for residents and tourists to observe Green Turtles foraging on seaweed or macroalgae (limu in Hawaiian)  and basking on the black sand beach.
+Now, Punalu‘u Beach Park is a popular sightseeing location for residents and tourists to observe Green Turtles foraging on seaweed or macroalgae (_limu_ in Hawaiian) and basking on the black sand beach.
 
 The primary goal of this study was to analyze 40+ years of Hawaiian Green Turtle tagging data that were recorded at Punalu‘u Beach from 1976 to 2018, thus extending the work of @balazs2004.\ 
 Our questions were (1) has the average growth rate of Green Turtles changed over the 40 years at Punalu‘u?;\ 
@@ -206,10 +207,10 @@ The best-fit model based on growth rates can predict the size at which Green Tur
 Data were collected at Punalu‘u Beach on Hawaiʻi Island, an exposed shoreline facing south with a subtidal substratum composed of basalt rock and sand (Fig. \@ref(fig:punaluu)).\ 
 Green Turtles were captured and released in the nearshore waters of Punaluʻu at depths of 2 to 8 m.\ 
 Measurements were recorded by George H. Balazs (National Marine Fisheries Service, Marine Turtle Research Program), assisted by student volunteers from the University of Hawai‘i at Hilo and Hawai‘i Preparatory Academy.\ 
-Sampling occurred from August 1976 to July 2018, sunset to sunrise in the early years, and in recent years, between 1000 and 1600 HST.\ 
+Sampling occurred at variable intervals from August 1976 to July 2018, sunset to sunrise in the early years, and in recent years, between 1000 and 1600 HST.\ 
 The shift in sampling time was made in response to changes that took place in time-of-day foraging [@balazs1996].
 
-Capture methods have evolved over the past four decades, transitioning from the use of tangle nets at night to the current standard protocol of hand-capture by teams of swimmers and snorkelers [@balazs1982; @balazs1994; @balazs2004].\ 
+Capture methods have evolved over the past four decades, transitioning from the use of tangle nets at night to the current standard protocol of hand-capture by teams of daytime swimmers and snorkelers [@balazs1982; @balazs1994; @balazs2004].\ 
 For each captured Green Turtle, researchers recorded tag number, date, sex when possible via external examination, straight carapace length (SCL), curved carapace length (CCL), mass (kg), tumor presence, and capture method.\ 
 Straight carapace length is a more accurate measurement for growth rate analysis [@balazs1982; @eguchi2012].\ 
 In instances with no record of SCL, but only CCL measured, the linear regression function SCL = 1.245 + 0.913 * CCL, R² = 0.996 [@chaloupka2008; @dentlinger2024] was used to convert CCL to SCL.\ 
@@ -218,13 +219,13 @@ Size standards for Hawaiian Green Turtles were used: juveniles range from post-h
 Average growth rate between captures is calculated as the change in length (or mass) divided by the time interval in years.\ 
 <!-- GR = (SCL final - SCL initial) / years and/or GR = (biomass final - biomass initial)/ years.\  -->
 Body condition index is computed as BCI = (kg / SCL³) x 10,000), which is a modified Fulton’s condition index used in numerous Green Turtle studies [@bjorndal2000; @nishizawa2022].\ 
-However, the Fulton’s index assumes isometric growth, and does not factor in changing relationships between mass and length as body size changes and growth occurs; therefore, comparing values among different size classes, age classes, or sexes should be done with caution [@peig2010].
+However, the Fulton’s index assumes isometric growth and does not factor in changing relationships between mass and length as body size changes and growth occurs; therefore, comparing values among different size classes, age classes, or sexes should be done with caution [@peig2010].
 
 Kruskal-Wallis and Dunn’s tests are used to determine whether there were significant differences among 5-y intervals in terms of length-based growth rate (cm) for 167 of the individuals that were recaptured one or more times, biomass-based growth rate (kg) for the 159 recaptured individuals for which biomass had been recorded at capture, straight carapace length (SCL) for the 318 individuals with length reported at capture, and body condition index (BCI) for 290 individuals for which body-mass were recorded.\ 
 Somatic growth rate was compared among 10-y intervals using Kruskal-Wallis and Dunn’s tests.\ 
 The Shapiro Wilks test was used to determine normality of distributions.\ 
 A Pearson correlation was used for normal distributions and Spearman for non-normal distributions.\ 
-A Spearman correlation test was used to assess the relationships between growth rate and SCL for 168 individuals; growth rate and mass for 155  individuals with records of both values; mass and SCL for 290 individuals; and SCL and year for three of the four turtles with the highest number of recaptures: R90, 8922, and F12.\ 
+A Spearman correlation test was used to assess the relationships between growth rate and SCL for 168 individuals; growth rate and mass for 155 individuals with records of both values; mass and SCL for 290 individuals; and SCL and year for three of the four turtles with the highest number of recaptures: R90, 8922, and F12.\ 
 A Pearson correlation test was used to assess the linear relationship between SCL and year for one of the four turtles with the highest number of recaptures: Turtle Q223.
 
 
@@ -326,10 +327,10 @@ During the intervals of 1976, 1980, 1985, 1990, 1995, 2000, 2005, 2010, and 2015
 Green Turtles captured in the 1976 interval had smaller SCLs compared to all other 5-y intervals.
 
 The body condition index (BCI) showed some variation among 5-y intervals (H(8) = 48.464, p < 0.001), with an average BCI of 1.40 ± 0.005 (Table 1).\ 
-Green Turtles captured in the 2015-2018 interval had the lowest average BCI compared to other time intervals.
+Green Turtles captured in the 2015--2018 interval had the lowest average BCI compared to other time intervals.
 
 A negative correlation was found between growth rate (cm/y) and SCL (cm) (rho = –0.385, p < 0.001).\ 
-In the juvenile size category, average growth rate equalled 2.04 ± 0.13 cm/y and average SCL was 56.11 ± 0.57 cm.\ 
+In the juvenile size category, average growth rate equaled 2.04 ± 0.13 cm/y and average SCL was 56.11 ± 0.57 cm.\ 
 The subadult group average growth rate was 1.79 ± 0.22 cm/y with average SCL 70.0 ± 0.52 cm.\ 
 Among adults, the average growth rate was 0.24 ± 0.23 cm/y with an average SCL of 87.50 ± 0.76 cm (Fig. 7).\ 
 The best-fit curve is non-linear with a slight rise in the curve evident during the juvenile years.\ 
@@ -348,7 +349,7 @@ Turtle 8922 had an initial SCL of 48.7 cm and a final SCL of 73.8 cm (rho = 0.93
 Turtle F12 had an initial SCL of 63.7 cm and a final SCL of 72.7 cm (rho = 0.867, p < 0.001) (Fig. 12).\ 
 Turtle Q223 had an initial SCL of 50.6 cm and a final SCL of 70.6 cm (r = 0.947, p < 0.001) (Fig. 13).
 
-The 4-parameter Bayesian model projects SCL asymptotes around 80 cm.\ 
+The four-parameter Bayesian model projects SCL asymptotes around 80 cm.\ 
 Parameter A had an average initial size of 34.14 cm ± 1.31 and an 80% confidence interval range from 31.33 to 36.42.\ 
 Parameter B had an average final size of 68.87 cm ± 0.70 and an 80% confidence interval range from 67.54 to 70.23.\ 
 Parameter K had an average growth rate constant of -1.08 cm/year ± 0.07 and an 80% confidence interval range from -1.23 to -0.93.\ 
@@ -359,25 +360,25 @@ Parameter t0 had an average growth rate constant of 9.41 cm/y ± 0.63 and an 80%
 This study documents the growth rates based on straight carapace length (SCL) and body mass of Hawaiian Green Turtles at Punalu‘u Beach on Hawai‘i Island from 1976 to 2018 and contributes to a growing body of literature on sea turtle demographic patterns.\ 
 The Punalu‘u Green Turtles followed the “Green Turtle somatic growth model” of @bjorndal2000, and showed a size-specific growth rate function resembling a sigmoidal curve (Fig. 14), similar to growth rate patterns documented in other hard-shelled sea turtles [@chaloupka1997a; @chaloupka1997b; @turner2022; @baldi2023; @mortimer2025].\ 
 This sea turtle somatic growth model is similar to the “primitive reptilian condition” [@erickson2007] in which growth rate slows after a period of rapid juvenile growth and sexual maturity is reached as the organism approaches adult size, that has been described for extant species of alligators, crocodiles, snakes, lizards, and land tortoises, as well as for extinct non-avian dinosaurs [@erickson2001; @erickson2007; @lee2013; @edmonds2020; @edmonds2021].\ 
-However, this typical “reptilian growth model” demonstrating long generation times and relatively slow rates of growth even during the juvenile period, was not apparent in the Late Cretaceous sea turtle, Protostega gigas (~2.0 m SCL), second in size only to Archelon.\ 
-_Protostega_ displayed sustained rapid growth especially early in ontogeny, large adult size, and sexual maturity within 10 years—characteristics shared with extant Leatherback Turtles, Dermochelys coriacea [@wilson2023] and extinct saurischian dinosaurs, e.g. Tyrannosaurus rex [@lee2008; @padian2013]—but not Green Turtles nor any other living sea turtles in the family Cheloniidae.
+However, this typical “reptilian growth model” demonstrating long generation times and relatively slow rates of growth even during the juvenile period, was not apparent in the Late Cretaceous sea turtle, _Protostega gigas_ (~2.0 m SCL), second in size only to _Archelon_.\ 
+_Protostega_ displayed sustained rapid growth especially early in ontogeny, large adult size, and sexual maturity within 10 years—characteristics shared with extant Leatherback Turtles, _Dermochelys coriacea_ [@wilson2023] and extinct saurischian dinosaurs, e.g. _Tyrannosaurus rex_ [@lee2008; @padian2013]—but not Green Turtles nor any other living sea turtles in the family Cheloniidae.
 
-Over the 40+ years at Punalu‘u, the average growth rate for all Green Turtles that were captured, tagged, and recaptured was 1.07 ± 0.05 cm/y, which is within the range of growth rates of 0 to 2.5 cm/y reported from Punalu‘u based on mark-recapture data from 106 Green Turtles from 1976-2000 [@balazs2004].\ 
-The mean Green Turtle growth rate at Punalu‘u, listed as Kaʻū (the district of Punalu‘u) by @balazs1982 was 0.44 cm/month or 5.28 cm/y; however, this rather high value was based on only four turtles measured at an interval of 7.5-17.5 months.\ 
+Over the 40+ years at Punalu‘u, the average growth rate for all Green Turtles that were captured, tagged, and recaptured was 1.07 ± 0.05 cm/y, which is within the range of growth rates of 0 to 2.5 cm/y reported from Punalu‘u based on mark-recapture data from 106 Green Turtles from 1976--2000 [@balazs2004].\ 
+The mean Green Turtle growth rate at Punalu‘u, listed as Kaʻū (the district of Punalu‘u) by @balazs1982 was 0.44 cm/month or 5.28 cm/y; however, this rather high value was based on only four turtles measured at an interval of 7.5--17.5 months.\ 
 Perhaps these four Green Turtles were experiencing their juvenile growth spurt.\ 
 Another analysis of Hawaiian Green Turtle data projected an average growth rate of 3.8 cm/y and the age of sexual maturity as 23 years for Hawaiian Green Turtles [@vanhoutan2014].\ 
-Using skeletochronology, @murakawa2018 calculated mean growth rates of 1.66−2.05 cm/y for 40-80 cm SCL Hawaiian Green Turtles, similar to @zug2002 skeltochronology-derived mean growth rates of 2.1−2.3 cm/y for Hawaiian Green Turtles.\ 
+Using skeletochronology, @murakawa2018 calculated mean growth rates of 1.66−-2.05 cm/y for 40--80 cm SCL Hawaiian Green Turtles, similar to @zug2002 skeltochronology-derived mean growth rates of 2.1−-2.3 cm/y for Hawaiian Green Turtles.\ 
 The methodology used, the sample size, the size of turtles sampled, and the interval of measurements may contribute to the variation among results in these studies.\ 
 Osteohistological measurements of cyclical growth marks can be a powerful tool to determine bone growth in sea turtles and to corroborate mark-recapture data, but not every researcher has access to turtle tissue or the expertise to process the samples.\ 
 Thus, long-term mark-recapture studies remain extremely valuable for growth rate analyses, maturity estimates, and understanding of turtle population dynamics.\ 
 This long-term, longitudinal study included 186 Green Turtles that were recaptured at least once, and of those, 98 that were captured three or more times.\ 
 Repeatedly recaptured turtles over decades are the benchmark of excellence in growth rate research.\ 
-Short-term studies with data primarily on immature Green Turtles often show high average growth rates; whereas, studies, such as this long-term study at Punalu‘u, that include measurements of larger turtles whose growth has slowed (Figs. 10-13) show lower average growth rates.
+Short-term studies with data primarily on immature Green Turtles often show high average growth rates; whereas, studies, such as this long-term study at Punalu‘u, that include measurements of larger turtles whose growth has slowed (Figs. 10--13) show lower average growth rates.
 
 The results of this study at Punalu‘u can be compared to those from other Green Turtle populations.\ 
 In _Thalassia testudinum_ seagrass meadows in Union Creek, Bahamas, Green Turtle growth rates over an 18 y period ranged from 0.1 to 10.8 cm/y with an average of 4.2 cm/y [@bjorndal2000], higher than the average rate (1.07 cm/y) reported in this study at Punaluʻu Beach.\ 
 Juvenile, immature Green Turtles at several sites in Florida [@mendonca1981; @kubis2009] also displayed higher growth rates than Punaluʻu Green Turtles.\ 
-However, in the Galápagos Islands, Green Turtle average growth rates were generally lower (0.03 to 1.6 cm/y) than Hawaiian Green Turtle growth rates in this study [@green1993; @zarate2015].\ 
+However, in the Galápagos Islands, Green Turtle average growth rates were generally lower (0.03--1.6 cm/y) than Hawaiian Green Turtle growth rates in this study [@green1993; @zarate2015].\ 
 These comparisons underscore the conclusion that Green Turtle growth rates vary among populations at different geographical locations that have been documented in other studies [@balazs1982; @balazs2004; @chaloupka2004; @kubis2009].\ 
 Slower growth observed in Punalu‘u Green Turtles compared to the Bahamas and Florida Green Turtles raises important questions about habitat quality and/or resource availability that could influence growth rates [@vanhoutan2014].\ 
 Factors such as food type (seagrass vs. macroalgae), food availability, and food quality could be affecting Green Turtle growth at the Punalu‘u foraging ground.\ 
@@ -390,8 +391,8 @@ Similar trends have been recorded in the Chagos Archipelago, where increasing Ha
 The increase in population of Green Turtles in the Hawaiian Islands [@balazs2004] following the ban on commercial harvesting in 1974 by the State of Hawaii and then in 1978 under the US Endangered Species Act may be contributing to the observed decline in growth rates and possible achievement of Green Turtle carrying capacity at some foraging sites [@wabnitz2010].
 
 Green Turtles at Punalu‘u displayed a non-linear, non-monotonic growth, dome-shaped length-based growth curve (Fig. 7) with a gentle growth spurt in juvenile turtles (40--60 cm SCL), in contrast to the more prominent increase in immature turtle growth rates followed by a steep growth rate decline for larger turtles (>60 cm SCL) reported in other Green Turtle populations [@green1993; @balazs1994; @limpus1997; @seminooff2002; @balazs2004; @chaloupka2004; @chaloupka2005; @kubis2009; @zarate2015; @labrada2017].\ 
-Elsewhere in the Hawaiian Archipelago, Green Turtle growth rate has been reported to peak at 50--53 cm SCL (18--23 kg) or about 13–19 years old, except at Midway Atoll where the increase in growth rate starts later at 65 cm SCL [@balazs2004].\ 
-@murakawa2018 described “growth spurts” in Hawaiian Green Turtle bone development that occurred in males 50-59.9 cm SCL and in females 70-79.9 cm SCL.\ 
+Elsewhere in the Hawaiian Archipelago, Green Turtle growth rate has been reported to peak at 50--53 cm SCL (18--23 kg) or about 13–-19 years old, except at Midway Atoll where the increase in growth rate starts later at 65 cm SCL [@balazs2004].\ 
+@murakawa2018 described “growth spurts” in Hawaiian Green Turtle bone development that occurred in males 50--59.9 cm SCL and in females 70--79.9 cm SCL.\ 
 Growth rates in Caribbean Green Turtles begin to decline after turtles reach 60 cm SCL [@labrada2017], while for Florida Green Turtles, this decline occurs earlier, around 50 to 55 cm SCL [@kubis2009].\ 
 Thus, although populations of Green Turtles worldwide follow the Green Turtle somatic growth model characterized by a size-specific growth rate function, different populations show different average growth rates, as well as different timing of the growth spurt in immature turtles which could be influenced by food availability, food quality, sea surface temperature, and possibly reproductive hormone levels during gonad development [@balazs2004; @murakawa2018].
 
@@ -403,7 +404,7 @@ Body condition index is based on Fulton’s index (K = Mass ⁄ Length^3^) and m
 A scaled mass index [@peig2010] may be more appropriate in future studies of Green Turtles.
 
 The four-parameter Bayesian growth model projected an asymptotic straight carapace length (SCL) of approximately 80 cm at 50 y, with initial and final sizes averaging 34.14 cm ± 1.31 cm and 68.87 cm ± 0.70 cm.\ 
-This range is consistent with global patterns in which Green Turtles recruit to foraging grounds around 25 to 35 cm at age 5-6 y and mature between 70 to 89.7 cm [@frazer1985; @bjorndal1988; @zug2002; @balazs2004; @balazs2015].\ 
+This range is consistent with global patterns in which Green Turtles recruit to foraging grounds around 25 to 35 cm at age 5--6 y and mature between 70 to 89.7 cm [@frazer1985; @bjorndal1988; @zug2002; @balazs2004; @balazs2015].\ 
 Green Turtles at Punaluʻu do not appear to exhibit indeterminate growth after maturity, unlike Common Snapping Turtles (_Chelydra serpentina_) and Spotted Turtles (_Clemmys guttata_) [@edmonds2021].\ 
 Even small increments of post-maturity growth could bestow greater fecundity and size-defense from predation.\ 
 Growth after maturity in long-lived species, such as Green Turtles, may be important, but has not been adequately studied.\ 
@@ -412,8 +413,7 @@ Large, mature Punaluʻu-tagged Green Turtles foraging on other islands or nestin
 Growth rate pattern analyses of Hawaiian Green Turtles at specific foraging sites from the time of their recruitment at nearshore habitats to nesting are critical in determining population demography, conservation efforts, and management policies because size matters—sea turtle body size is positively correlated with survival, sexual maturity, mating success, reproductive output, and fitness.\ 
 The future of Green Turtles in the Hawaiian Islands depends on their growth rates and body size.
 
-*Acknowledgements.*---We thank Dr. Jason Turner and student volunteers from the University of Hawaii at Hilo for capturing and releasing turtles, and Olivia Jarvis for sharing her Marine Option Program project data analysis.
-
+*Acknowledgements.*---We thank those who have helped make this research possible: student volunteers from the University of Hawai‘i at Hilo who helped capture and release turtles, the Marine Turtle Biology and Assessment Program of NOAA’s Pacific Islands Fisheries Science Center, Olivia Jarvis for sharing her Marine Option Program project, as well as Jason Turner, Walter Dudley, Leon Hallacher, John Coney, Lisa Parr, and Matt Connelly of UH Hilo, Thierry Work of USGS, Laura Jim and HPA students, and Puna community members: Jeanette and Arnold Howard, and Guy and Julie Enriques.
 
 ## Literature Cited
 
