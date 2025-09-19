@@ -68,11 +68,14 @@ round2 <- function(x) round(x, 2)
 bci <- drop_na(Turtles,BCI) |> #filter(Date==max(Date), .by=Turtle.ID) |> 
   summarize(across(BCI, mean_se)) |> round(3)
 
-growth_rates <- drop_na(Turtles, SCL) |> group_by(Turtle.ID) |>
+growth_rates <- drop_na(Turtles, SCL) |> 
+  group_by(Turtle.ID) |>
   arrange(Turtle.ID, Date) |>
   reframe(gr = diff(SCL) / time_length(diff(Date), unit = "years"),
           StartDate=Date[-length(Date)], 
           Date=Date[-1],
+          SCL=SCL[-1],
+          Mass=Mass_kg[-1],
           decade=decade_bins[-1])
 
 total_growth <- growth_rates |> summarize(across(gr, mean_se), n_turtle = n_distinct(Turtle.ID)) |> round2()
@@ -236,6 +239,10 @@ The error variance $\sigma^2$ captures the deviations of turtle growth from the 
 Hierarchical structure was added by allowing allowing all parameters except $\sigma^2$ to vary by individual.\ 
 The size and growth-rate parameters are modeled as independent draws from Normally-distributed population-level hyper-parameter distributions.\ 
 Conversely, the time-shift parameters $t_0$ are not given this extra level of structure, as recruitment is assumed to be a approximately-Poisson process.
+
+Differentiating fitted curve above with respect to time yields an instantaneous growth rate
+$$GR = \frac{B-A}{2} \cdot \frac{e^K}{1+\cosh(e^K(t-t_0))}$$
+This expression can be used to compute estimated instantaneous growth rates in the natural units at any point in time along the logistic growth curve. In particular, the growth rate is maximized when $t = t_0$ and the SCL is halfway between the asymptotic values $A$ and $B$. This maximum instantaneous growth rate is $(B-A) \cdot e^K / 4$.
 
 The Stan Hamiltonian Monte Carlo sampling engine [@rstan] was used to carry out Bayesian inference on all turtles with SCL data from at least 4 captures and observed SCL change of at least 5 cm.\ 
 Parameters were given moderately-informative prior distributions that constrain parameters within broadly plausible ranges.\ 
@@ -510,6 +517,20 @@ ggplot(gr_no_70s) + aes(decade, gr) + #geom_violin(draw_quantiles=c(0.25,0.5,0.7
   #annotate("label", 3.5, 7, label=gr_inset, hjust=0, vjust=1, family="Times", lineheight=0.9, size=12/.pt)
 ```
 
+
+```{r gr-vs-size, fig.height=3.25, fig.cap="Relationships between average growth rate and mass at recapture (left) and SCL at recapture (right). A local quadratic polynomial fit (LOESS) is overlaid, showing the characteristic growth spurt."}
+plotA <- drop_na(growth_rates, Mass) |> ggplot(aes(Mass, gr)) + 
+  geom_point(alpha=0.2) + 
+  geom_smooth( formula=y~x, method="loess") +
+  labs(x="Mass at recapture (kg)", y="Average Growth Rate (cm/yr)")
+plotB <- drop_na(growth_rates, Mass) |> ggplot(aes(SCL, gr)) + 
+  geom_point(alpha=0.2) + 
+  geom_smooth( formula=y~x, method="loess") +
+  labs(x="SCL at recapture (cm)", y="Average Growth Rate (cm/yr)")
+gridExtra::grid.arrange(plotA, plotB, ncol=2)
+```
+
+
 ```{r}
 long_series_cap = "Straight Carapace Length (SCL) measurement series for all turtles with 20 or more observations."
 ```
@@ -577,10 +598,23 @@ ggplot(draws_df |> left_join(scale_df), aes(value)) +
         panel.grid.minor.y=element_blank(),
         panel.grid.major.y=element_blank()) +
   stat_slab(aes(x=NULL, xdist=.dist_obj), 
-            data=prior_df , p_limits = c(0.05,0.95), normalize="none", scale=0.5) + 
+            data=prior_df , 
+            p_limits = c(0.05,0.95), 
+            normalize="none", scale=0.5) + 
   #scale_thickness_shared(renormalize = FALSE) + 
   #geom_density()  
   stat_slab(fill="blue", normalize="none") # + 
-  coord_cartesian(ylim=c(0,0.2))
+  #coord_cartesian(ylim=c(0,0.2))
+```
+
+```{r t50-vs-B, fig.cap="Relationship between posterior median parameter estimates across individual turtles. Turtles who attained a 50cm SCL size in recent years are predicted to attain smaller final sizes (parameter *B*).A classical 95% linear regression band is overlaid for reference."}
+ggplot(fpl_coef_df, aes(1970+t50,B)) + geom_point() + 
+  geom_smooth(formula=y~x, method="lm") + 
+  labs(x="Estimated year of 50cm SCL", y="Estimated maximum SCL (cm)")
+```
+
+
+```{r year-vs-max-gr, fig.cap="Relationship between estimates of year of 50 cm SCL and maximum growth rate attained during logistic growth phase. A classical 95% linear regression band is overlaid for reference."}
+ggplot(fpl_coef_df, aes(1970+t50, (B-A)*exp(K)/4)) + geom_point() + geom_smooth(method=lm, formula=y~x) + labs(x="Estimated year of 50 cm SCL", y="Estimated maximum growth rate (cm/yr)")
 ```
 
