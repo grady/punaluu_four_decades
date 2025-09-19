@@ -172,7 +172,7 @@ Somatic growth rates or changes over time in body size of Green Turtles (_Chelon
 Patterns of somatic growth rate can be calculated from long-term, mark-recapture (longitudinal) studies of individual Green Turtles or determined from skeletochronological or osteohistological analyses.\ 
 The “Green Turtle somatic growth model,” a phrase conceived by @bjorndal2000, is characterized by a size-specific growth rate function based on straight carapace length (SCL).\ 
 This Green Turtle somatic growth model follows a sigmoidal curve and is comparable to growth rate patterns documented in other hard-shelled sea turtles:  Kemp’s Ridley [@chaloupka1997b], Loggerhead [@baldi2023], and Hawksbill [@chaloupka1997a; @turner2022; @mortimer2025].\ 
-Green Turtles in most studies worldwide display a non-linear, non-monotonic growth curve with a pronounced growth spurt in immature turtles (Galápagos Islands: [@green1993; @zarate2015]; Mexico: [@seminooff2002; @labrada2017]; Hawaiian Islands: [@balazs1994; @balazs2004; @chaloupka2005; @murakawa2018]; Australia: [@limpus1997; @chaloupka2004]; Florida: [@mendonca1981; @kubis2009]).\ 
+Green Turtles in most studies worldwide display a non-linear, non-monotonic growth curve with a pronounced growth spurt in immature turtles, including Galápagos Islands: [@green1993; @zarate2015]; Mexico: [@seminooff2002; @labrada2017]; Hawaiian Islands: [@balazs1994; @balazs2004; @chaloupka2005; @murakawa2018]; Australia: [@limpus1997; @chaloupka2004]; Florida: [@mendonca1981; @kubis2009].\ 
 However, a monotonically declining growth rate function was reported in the southern Bahamas for a population of immature Green Turtles [@bjorndal2000].
 
 Green Turtle growth rates can vary among populations at different geographical locations from large-scale to small-scale:  in different ocean basins, on different islands within an archipelago [@balazs1982; @balazs2004], and at different foraging habitats along a single coast [@kubis2009; @pilcher2010].\ 
@@ -356,7 +356,7 @@ This study documents the growth rates based on straight carapace length (SCL) an
 The Punalu‘u Green Turtles followed the “Green Turtle somatic growth model” of @bjorndal2000, and showed a size-specific growth rate function resembling a sigmoidal curve (Figs. 6 and 7), similar to growth rate patterns documented in other hard-shelled sea turtles [@chaloupka1997a; @chaloupka1997b; @turner2022; @baldi2023; @mortimer2025].\ 
 This sea turtle somatic growth model is similar to the “primitive reptilian condition” [@erickson2007] in which growth rate slows after a period of rapid juvenile growth and sexual maturity is reached as the organism approaches adult size, that has been described for extant species of alligators, crocodiles, snakes, lizards, and land tortoises, as well as for extinct non-avian dinosaurs [@erickson2001; @erickson2007; @lee2013; @edmonds2020; @edmonds2021].\ 
 However, this typical “reptilian growth model” demonstrating long generation times and relatively slow rates of growth even during the juvenile period, was not apparent in the Late Cretaceous sea turtle, _Protostega gigas_ (~2.0 m SCL), second in size only to _Archelon_.\ 
-_Protostega_ displayed sustained rapid growth especially early in ontogeny, large adult size, and sexual maturity within 10 years—characteristics shared with extant Leatherback Turtles, _Dermochelys coriacea_ [@wilson2023] and extinct saurischian dinosaurs, e.g. _Tyrannosaurus rex_ [@lee2008; @padian2013]—but not Green Turtles nor any other living sea turtles in the family Cheloniidae.
+_Protostega_ displayed sustained rapid growth especially early in ontogeny, large adult size, and sexual maturity within 10 years—characteristics shared with extant Leatherback Turtles (_Dermochelys coriacea_) [@wilson2023] and extinct saurischian dinosaurs, e.g. _Tyrannosaurus rex_ [@lee2008; @padian2013]—but not Green Turtles nor any other living sea turtles in the family Cheloniidae.
 
 Over the 40+ years at Punalu‘u, the average growth rate for all Green Turtles that were captured, tagged, and recaptured was 1.07 ± 0.05 cm/y, which is within the range of growth rates of 0 to 2.5 cm/y reported from Punalu‘u based on mark-recapture data from 106 Green Turtles from 1976--2000 [@balazs2004].\ 
 The mean Green Turtle growth rate at Punalu‘u, listed as Kaʻū (the district of Punalu‘u) by @balazs1982 was 0.44 cm/month or 5.28 cm/y; however, this rather high value was based on only four turtles measured at an interval of 7.5--17.5 months.\ 
@@ -467,7 +467,7 @@ ggpunaluu
 
 
 ```{r}
-length_mass_cap <- "Relationship between straight carapace length and mass. Turtle size categories are indicated by dashed lines at 65 and 81 cm."
+length_mass_cap <- "Relationship between straight carapace length and mass. Turtle size categories are indicated by dashed lines at 65 and 81 cm based on Balazs (1980)."
 ```
 
 
@@ -516,7 +516,7 @@ gr_cap <- c("Average growth rate based on SCL between subsequent captures, by de
 ```{r grYear, fig.cap=gr_cap, fig.height=3.5}
 ggplot(gr_no_70s) + aes(decade, gr) + #geom_violin(draw_quantiles=c(0.25,0.5,0.75)) + 
   geom_boxplot() + 
-  labs(x="Decade of recapture", y="Average growth rate (cm/yr)") + 
+  labs(x="Decade of recapture", y="Average growth rate (cm SCL/yr)") + 
   scale_x_discrete(labels=decade_labels) #+ coord_cartesian(ylim=c(-2,8)) #+ 
   #annotate("label", 3.5, 7, label=gr_inset, hjust=0, vjust=1, family="Times", lineheight=0.9, size=12/.pt)
 ```
@@ -526,11 +526,11 @@ ggplot(gr_no_70s) + aes(decade, gr) + #geom_violin(draw_quantiles=c(0.25,0.5,0.7
 plotA <- drop_na(growth_rates, Mass) |> ggplot(aes(Mass, gr)) + 
   geom_point(alpha=0.2) + 
   geom_smooth( formula=y~x, method="loess") +
-  labs(x="Mass at recapture (kg)", y="Average Growth Rate (cm/yr)")
+  labs(x="Mass at recapture (kg)", y="Average Growth Rate (cm SCL/yr)")
 plotB <- drop_na(growth_rates, Mass) |> ggplot(aes(SCL, gr)) + 
   geom_point(alpha=0.2) + 
   geom_smooth( formula=y~x, method="loess") +
-  labs(x="SCL at recapture (cm)", y="Average Growth Rate (cm/yr)")
+  labs(x="SCL at recapture (cm)", y="Average Growth Rate (cm SCL/yr)")
 gridExtra::grid.arrange(plotA, plotB, ncol=2)
 ```
 
@@ -611,14 +611,14 @@ ggplot(draws_df |> left_join(scale_df), aes(value)) +
   #coord_cartesian(ylim=c(0,0.2))
 ```
 
-```{r t50-vs-B, fig.cap="Relationship between posterior median parameter estimates across individual turtles. Turtles who attained a 50cm SCL size in recent years are predicted to attain smaller final sizes (parameter *B*).A classical 95% linear regression band is overlaid for reference."}
+```{r t50-vs-B, fig.cap="Relationship between posterior median parameter estimates across individual turtles. Turtles who attained a 50 cm SCL size in recent years are predicted to attain smaller final sizes (parameter *B*).A classical 95% linear regression band is overlaid for reference."}
 ggplot(fpl_coef_df, aes(1970+t50,B)) + geom_point() + 
   geom_smooth(formula=y~x, method="lm") + 
-  labs(x="Estimated year of 50cm SCL", y="Estimated maximum SCL (cm)")
+  labs(x="Estimated year of 50 cm SCL", y="Estimated maximum SCL (cm)")
 ```
 
 
 ```{r year-vs-max-gr, fig.cap="Relationship between estimates of year of 50 cm SCL and maximum growth rate attained during logistic growth phase. A classical 95% linear regression band is overlaid for reference."}
-ggplot(fpl_coef_df, aes(1970+t50, (B-A)*exp(K)/4)) + geom_point() + geom_smooth(method=lm, formula=y~x) + labs(x="Estimated year of 50 cm SCL", y="Estimated maximum growth rate (cm/yr)")
+ggplot(fpl_coef_df, aes(1970+t50, (B-A)*exp(K)/4)) + geom_point() + geom_smooth(method=lm, formula=y~x) + labs(x="Estimated year of 50 cm SCL", y="Estimated maximum growth rate (cm SCL/yr)")
 ```
 
