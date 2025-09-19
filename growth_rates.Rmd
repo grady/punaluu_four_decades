@@ -324,7 +324,7 @@ Green Turtles in the 1980s showed higher average growth rates compared to those 
 Green Turtles from the 1990s showed higher growth rates than those from the 2010s (p < 0.001).
 
 
-The body condition index (BCI) showed some variation among 5-y intervals (H(8) = 48.464, p < 0.001), with an average BCI of 1.40 ± 0.005 (Table 2). 
+The body condition index (BCI) showed some variation among 5-y intervals (H(8) = 48.464, p < 0.001), with an average BCI of 1.40 ± 0.005 (Table \@ref(tab:bciTable)). 
 
 
 A negative correlation was found between growth rate (cm/y) and SCL (cm) (rho = –0.385, p < 0.001).\ 
@@ -335,20 +335,20 @@ The best-fit curve is non-linear with a slight rise in the curve evident during 
 Additionally, a negative correlation was observed between growth rate (cm/y) and mass (kg) (r = –0.104, p < 0.05) (Fig. 5).\ 
 The best-fit trend line shows a non-monotonic curve.
 
-Seven Green Turtles were recaptured 20 or more times during the four decades of this study (Fig. 6).\ 
-For all of these turtles, a positive correlation exists between SCL (cm) and years.\ 
-For example, Turtle R90 had an initial SCL of 40.4 cm and a final SCL of 66.2 cm (rho = 0.958, p < 0.001).\ 
-Turtle 8922 had an initial SCL of 48.7 cm and a final SCL of 73.8 cm (rho = 0.938, p < 0.001).\ 
-Turtle F12 had an initial SCL of 63.7 cm and a final SCL of 72.7 cm (rho = 0.867, p < 0.001).\ 
-Turtle Q223 had an initial SCL of 50.6 cm and a final SCL of 70.6 cm (r = 0.947, p < 0.001).
+Seven Green Turtles were recaptured 20 or more times during the four decades of this study. The SCL measurement history of these turtles is shown in Fig. \@ref(fig:longSeries).\ 
+<!-- For all of these turtles, a positive correlation exists between SCL (cm) and years.\  -->
+<!-- For example, Turtle R90 had an initial SCL of 40.4 cm and a final SCL of 66.2 cm (rho = 0.958, p < 0.001).\  -->
+<!-- Turtle 8922 had an initial SCL of 48.7 cm and a final SCL of 73.8 cm (rho = 0.938, p < 0.001).\  -->
+<!-- Turtle F12 had an initial SCL of 63.7 cm and a final SCL of 72.7 cm (rho = 0.867, p < 0.001).\  -->
+<!-- Turtle Q223 had an initial SCL of 50.6 cm and a final SCL of 70.6 cm (r = 0.947, p < 0.001). -->
 
 The four-parameter Bayesian model projects SCL asymptotes at 68.6 cm SCL, and that individuals will achieve close to their final size approximately 15 years after reaching 50 cm SCL.\ 
 Parameter A had an average initial size of 34.14 cm ± 1.31 and an 80% confidence interval range from 31.33 to 36.42.\ 
 Parameter B had an average final size of 68.87 cm ± 0.70 and an 80% confidence interval range from 67.54 to 70.23.\ 
 Parameter K had an average growth rate constant of -1.08 cm/year ± 0.07 and an 80% confidence interval range from -1.23 to -0.93.\ 
-Parameter t0 had an average growth rate constant of 9.41 cm/y ± 0.63 and an 80% confidence interval range from 8.48 to 10.84 (Fig. 7).
+Parameter t0 had an average growth rate constant of 9.41 cm/y ± 0.63 and an 80% confidence interval range from 8.48 to 10.84 (Fig. \@ref(fig:fplPlot)).
 
-Comparison of prior and posterior distributions for population-level parameters show... (Fig. 8).\
+Comparison of prior and posterior distributions for population-level parameters show... (Fig. \@ref(fig:priorPosterior)).\
 
 ## Discussion
 
@@ -419,7 +419,7 @@ The future of Green Turtles in the Hawaiian Islands depends on their growth rate
 \newpage 
 ## Tables
 
-```{r topGR, tab.cap='The five greatest SCL growth rates recorded. Growth rate has units of centimeters per year.'}
+```{r topGR, tab.cap='The five largest average SCL growth rates (cm/yr) recorded between recaptures.'}
 arrange(growth_rates, desc(gr)) |> 
   transmute(Turtle=Turtle.ID,
             Capture=StartDate, 
@@ -428,8 +428,12 @@ arrange(growth_rates, desc(gr)) |>
   head(5) |> flextable() |> width(2:4, width=1)
 ```
 \newpage
-```{r loremTable, tab.cap=lorem::ipsum(1)}
-flextable(mtcars[1:4,1:5])
+
+(ref:bciTabCap) Values for average body condition (BCI) of Green Turtles, calculated as (kg / SCL^3^) x 10^4^.
+
+```{r bciTable, tab.cap="(ref:bciTabCap)"}
+summarize(Turtles, "mean BCI"=mean(BCI,na.rm=TRUE), "std dev"=sd(BCI, TRUE) ,.by=decade_bins,) |> rename(Decade=decade_bins) |> arrange(Decade) |> flextable() |> colformat_double(j=c("mean BCI", "std dev"), digits=2) |>
+  width(2,width = 1)
 ```
 
 
