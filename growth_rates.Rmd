@@ -117,11 +117,6 @@ kws <- "straight carapace length, body condition index, somatic growth, growth m
 
 *Key words.*---`r kws`
 
-Notes on bib formatting:
-
-- book titles should be title case
-- collection titles title case
-
 
 <!-- ## Instructions for Rmarkdown formatting to Journal Style -->
 
@@ -356,7 +351,7 @@ This study documents the growth rates based on straight carapace length (SCL) an
 The Punalu‘u Green Turtles followed the “Green Turtle somatic growth model” of @bjorndal2000, and showed a size-specific growth rate function resembling a sigmoidal curve (Figs. 6 and 7), similar to growth rate patterns documented in other hard-shelled sea turtles [@chaloupka1997a; @chaloupka1997b; @turner2022; @baldi2023; @mortimer2025].\ 
 This sea turtle somatic growth model is similar to the “primitive reptilian condition” [@erickson2007] in which growth rate slows after a period of rapid juvenile growth and sexual maturity is reached as the organism approaches adult size, that has been described for extant species of alligators, crocodiles, snakes, lizards, and land tortoises, as well as for extinct non-avian dinosaurs [@erickson2001; @erickson2007; @lee2013; @edmonds2020; @edmonds2021].\ 
 However, this typical “reptilian growth model” demonstrating long generation times and relatively slow rates of growth even during the juvenile period, was not apparent in the Late Cretaceous sea turtle, _Protostega gigas_ (~2.0 m SCL), second in size only to _Archelon_.\ 
-_Protostega_ displayed sustained rapid growth especially early in ontogeny, large adult size, and sexual maturity within 10 years—characteristics shared with extant Leatherback Turtles (_Dermochelys coriacea_) [@wilson2023] and extinct saurischian dinosaurs, e.g. _Tyrannosaurus rex_ [@lee2008; @padian2013]—but not Green Turtles nor any other living sea turtles in the family Cheloniidae.
+_Protostega_ displayed sustained rapid growth especially early in ontogeny, large adult size, and sexual maturity within 10 years—characteristics shared with extant Leatherback Turtles (_Dermochelys coriacea_) [@price2004; @zug1996; @wilson2023] and extinct saurischian dinosaurs, e.g. _Tyrannosaurus rex_ [@lee2008; @padian2013]—but not Green Turtles nor any other living sea turtles in the family Cheloniidae.
 
 Over the 40+ years at Punalu‘u, the average growth rate for all Green Turtles that were captured, tagged, and recaptured was 1.07 ± 0.05 cm/y, which is within the range of growth rates of 0 to 2.5 cm/y reported from Punalu‘u based on mark-recapture data from 106 Green Turtles from 1976--2000 [@balazs2004].\ 
 The mean Green Turtle growth rate at Punalu‘u, listed as Kaʻū (the district of Punalu‘u) by @balazs1982 was 0.44 cm/month or 5.28 cm/y; however, this rather high value was based on only four turtles measured at an interval of 7.5--17.5 months.\ 
@@ -549,12 +544,12 @@ ggplot(long_series) + aes(Date, SCL, color=Turtle.ID, shape=Turtle.ID) +
   theme(legend.position = "inside", legend.position.inside = c(0.95,0.05), legend.justification = c(1,0))
 ```
 
-```{r fplPlotCap}
-fpl_cap = "A four parameter logistic model, with hierarchical structure on all parameters by individual turtle. Shown are 80% posterior prediction bands for all turtles with at least 4 captures and an observed size change of at least 5 cm. In black is the model associated with the posterior parameter medians at the population level. The time shift parameter estimates have been used to normalize the dates of observation into a time relative to when the turtle had a 50 cm SCL."
-```
+
+(ref:fpl-cap) A four parameter logistic model, with hierarchical structure on all parameters by individual turtle. Shown are 80% posterior prediction bands for all turtles with at least 4 captures and an observed size change of at least 5 cm. In black is the model associated with the posterior parameter medians at the population level. The time shift parameter estimates have been used to normalize the dates of observation into a time relative to when the turtle had a 50 cm SCL.
 
 
-```{r fplPlot, fig.cap=fpl_cap}
+
+```{r fplPlot, fig.cap="(ref:fpl-cap)"}
 ggplot(left_join(Turtles_Recap, fpl_coef_df, by = join_by(Turtle.ID))) + 
   aes(x=Year-t50, y=SCL, color=Turtle.ID, fill=Turtle.ID) + 
   guides(color="none", fill="none") + 
