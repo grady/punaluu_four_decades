@@ -611,7 +611,7 @@ ggplot(draws_df |> left_join(scale_df), aes(value)) +
   #coord_cartesian(ylim=c(0,0.2))
 ```
 
-```{r t50-vs-B, fig.cap="Relationship between posterior median parameter estimates across individual turtles. Turtles who attained a 50 cm SCL size in recent years are predicted to attain smaller final sizes (parameter *B*).A classical 95% linear regression band is overlaid for reference."}
+```{r t50-vs-B, fig.cap="Relationship between posterior median parameter estimates across individual turtles. Turtles who attained a 50 cm SCL size in recent years are predicted to attain smaller final sizes (parameter *B*). A classical 95% linear regression band is overlaid for reference."}
 ggplot(fpl_coef_df, aes(1970+t50,B)) + geom_point() + 
   geom_smooth(formula=y~x, method="lm") + 
   labs(x="Estimated year of 50 cm SCL", y="Estimated maximum SCL (cm)")
