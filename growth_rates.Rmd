@@ -62,6 +62,13 @@ n_recap <- n_cap |> filter(n>1) |> nrow()
 n_recap2 <- n_cap |> filter(n>2) |> nrow()
 n_recap3 <- n_cap |> filter(n>3) |> nrow()
 
+with_scl <- Turtles |> select(Turtle.ID, Date, SCL) |> drop_na()
+
+n_scl <- nrow(with_scl)
+n_juv <- filter(with_scl, SCL < 65) |> nrow()
+n_sub <- filter(with_scl, SCL >= 65, SCL<81) |> nrow()
+n_adlt <- filter(with_scl, SCL >= 81) |> nrow()
+
 mean_se <- list(n=~n(), mean=mean, se=~sd(.x)/sqrt(n())) # functions for use with across()
 round2 <- function(x) round(x, 2)
 
@@ -92,6 +99,81 @@ sizes <- drop_na(Turtles, Size, Mass_kg) |> group_by(Size) |>
   summarize(across(c(Mass_kg, SCL), mean_se)) |> mutate(across(where(is.numeric), round2))
 ```
 
+```{r bayes, cache=TRUE, include=FALSE}
+fpl_bf2 <- brmsformula(
+  SCL ~ A + (B-A) / (1 + exp(exp(K)*(t0 - Year))),
+  B + K + A ~ 1 + (1|Turtle.ID),
+  t0 ~ Turtle.ID,
+  nl = TRUE)
+
+Turtles_Recap <- Turtles |> select(Turtle.ID, Date, SCL) |>
+  filter(n() > 4, max(SCL)-min(SCL) > 5, .by = Turtle.ID) |> 
+  mutate(across( c(Turtle.ID), as_factor), 
+         Year=year(Date)-1970,
+         ID=unclass(Turtle.ID)) |> drop_na()
+
+fplfit2 <- brm(fpl_bf2,
+               data = Turtles_Recap,
+               iter = 4000, warmup = 2000,
+               prior = 
+                 prior(normal(20,20), nlpar = "A") + 
+                 prior(normal(70,20), nlpar = "B") + 
+                 prior(normal(0,2), nlpar = "K") + 
+                 prior(student_t(3, 20, 20), nlpar = "t0"), 
+               control=list(max_treedepth = 11),
+               file = "fplfit2"
+)
+
+
+  fplfit_coefs <- coef(fplfit2, probs=c(0.5))$Turtle.ID[,1,] 
+
+find_t0 <- function(M){
+  M[,1] + c(0,diag(M)[-1]) 
+}
+
+fpl_coef_df <- data.frame(fplfit_coefs[,1:3]) |> 
+  mutate(t0=find_t0(fplfit_coefs[,-(1:3)])) |>
+  rename(B=B_Intercept, A=A_Intercept, K=K_Intercept) |> 
+  rownames_to_column("Turtle.ID") |>
+  mutate(t50 = t0 + exp(-K) * log((50-A)/(B-50)))
+
+#fpl2_coefs <- fixef(fplfit2)[1:3, 1]
+#fpl2_coefs <- fixef(fplfit2)[]
+
+## the population model
+fpl2_coefs <- fixef(fplfit2, 
+                    pars=paste0(c("A","B","K"), "_Intercept"), 
+                    summary=FALSE) |> 
+  data.frame() |> 
+  summarize(across(everything(), mean)) |>
+  rename_with(~stringr::str_remove(.x, "_Intercept"))
+
+#fpl2_t50 <- exp(-fpl2_coefs[2]) * log((50-fpl2_coefs[3]) / (fpl2_coefs[1]-50))
+#fpl2_t50 <- with(fpl2_coefs, exp(-K)*log((50-A)/(B-50)))
+
+fpl2_coefs_2 <- fixef(fplfit2, 
+                    summary = FALSE, 
+                    pars=paste0(c("A","B","K"), "_Intercept")) |>
+  data.frame() |> 
+  rename_with(~stringr::str_remove(.x, "_Intercept")) |>
+  mutate(t50=exp(-K)*log((50-A)/(B-50)))
+
+#fpl2_func <- summarize(fpl2_coefs_2, across(everything(), mean)) |> 
+#  with(function(t) A + (B-A)/(1+exp(-exp(K)*(t+t50))))
+
+
+#fpl2_func <- function(t) fpl2_coefs[3] +  ( fpl2_coefs[1] - fpl2_coefs[3] ) / (1 + exp(exp(fpl2_coefs[2])*(-fpl2_t50-t)))
+
+fpl2_func_2 <- fpl2_coefs_2 |> 
+  with(function(t) sapply(t, \(x) A + (B-A) / (1+exp(-exp(K)*(x+t50)))))
+
+#fpl2_func_2(0)
+#fpl2_func(0) # ==50
+
+cep2 <- conditional_effects(fplfit2, "Year", prob=0.8,
+                           conditions=make_conditions(Turtles_Recap, "Turtle.ID"), 
+                           re_formula=NULL, method="posterior_predict")$Year
+```
 
 :::{custom-style="Abstract"}
 **_Abstract._**---Growth rates, essential for understanding the demographics of sea turtle populations, vary regionally because of variability in habitat quality, food availability, turtle density, environmental conditions, and genotype.\ 
@@ -104,7 +186,7 @@ Average growth rates declined
 from `r decade_growth$gr_mean[1]`\ ±\ `r decade_growth$gr_se[1]`\ cm SCL/year in the 1980s 
 to   `r decade_growth$gr_mean[4]`\ ±\ `r decade_growth$gr_se[4]`\ cm SCL/year in the 2010s.\ 
 <!-- The average BCI was `r bci$BCI_mean`\ ±\ `r bci$BCI_se`\ cm.\  -->
-A four-parameter Bayesian growth model predicts population SCL asymptotes at 68.6 cm, and that individuals will achieve close to their final size approximately 15 years after reaching 50 cm SCL.\ 
+A four-parameter Bayesian growth model predicts individual turtle SCL maximum-size asymptotes are drawn from a distribution with mean `r round2(summary(fplfit2)$fixed[1,1])` cm, and standard deviation of `r round2(summary(fplfit2)$rand$Turtle.ID[1,1])` cm.\ 
 Punalu‘u Green Turtles followed the "Green Turtle somatic growth model," a size-specific sigmoidal growth rate function characteristic of the "primitive reptilian condition" seen in extant species of Crocodilians, Squamata, land tortoises, and some extinct non-avian dinosaurs.\ 
 Growth trend analyses help develop management strategies and provide comparisons with Green Turtle populations locally and globally.
 :::
@@ -155,7 +237,7 @@ kws <- "straight carapace length, body condition index, somatic growth, growth m
 <!-- No spaces are used around dashes---they should always immediately abut another character. -->
 <!-- All formatting and punctuation in the citations and bibliography are generated automatically from formatting described in the `.csl` file. -->
 
-<!-- Figures are created in the section at the end and referenced with code `\@ref(fig:lengthMass)` which substitutes the associated value in -->
+<!-- Figures are created in the section at the end and referenced with code `\@ref(fig:length-mass)` which substitutes the associated value in -->
 
 ## Introduction
 
@@ -253,125 +335,51 @@ All statistical analysis was carried out using the R statistical computing softw
 
 ## Results
 
-```{r bayes, cache=TRUE, include=FALSE}
-fpl_bf2 <- brmsformula(
-  SCL ~ A + (B-A) / (1 + exp(exp(K)*(t0 - Year))),
-  B + K + A ~ 1 + (1|Turtle.ID),
-  t0 ~ Turtle.ID,
-  nl = TRUE)
-
-Turtles_Recap <- Turtles |> select(Turtle.ID, Date, SCL) |>
-  #filter(n() > 4, .by=Turtle.ID) |>
-  filter(n() > 4, max(SCL)-min(SCL) > 5, .by = Turtle.ID) |> 
-  mutate(across( c(Turtle.ID), as_factor), 
-         Year=year(Date)-1970,
-         ID=unclass(Turtle.ID)) |> drop_na()
-
-fplfit2 <- brm(fpl_bf2,
-               data = Turtles_Recap,
-               iter = 4000, warmup = 2000,
-               prior = 
-                 prior(normal(20,20), nlpar = "A") + 
-                 prior(normal(70,20), nlpar = "B") + 
-                 prior(normal(0,2), nlpar = "K") + 
-                 prior(student_t(3, 20, 20), nlpar = "t0"), 
-               control=list(max_treedepth = 11),
-               file = "fplfit2"
-)
 
 
-  fplfit_coefs <- coef(fplfit2, probs=c(0.5))$Turtle.ID[,1,] 
-
-find_t0 <- function(M){
-  M[,1] + c(0,diag(M)[-1]) 
-}
-
-fpl_coef_df <- data.frame(fplfit_coefs[,1:3]) |> 
-  mutate(t0=find_t0(fplfit_coefs[,-(1:3)])) |>
-  rename(B=B_Intercept, A=A_Intercept, K=K_Intercept) |> 
-  rownames_to_column("Turtle.ID") |>
-  mutate(t50 = t0 + exp(-K) * log((50-A)/(B-50)))
-
-#fpl2_coefs <- fixef(fplfit2)[1:3, 1]
-#fpl2_coefs <- fixef(fplfit2)[]
-
-## the population model
-fpl2_coefs <- fixef(fplfit2, 
-                    pars=paste0(c("A","B","K"), "_Intercept"), 
-                    summary=FALSE) |> 
-  data.frame() |> 
-  summarize(across(everything(), mean)) |>
-  rename_with(~stringr::str_remove(.x, "_Intercept"))
-
-#fpl2_t50 <- exp(-fpl2_coefs[2]) * log((50-fpl2_coefs[3]) / (fpl2_coefs[1]-50))
-#fpl2_t50 <- with(fpl2_coefs, exp(-K)*log((50-A)/(B-50)))
-
-fpl2_coefs_2 <- fixef(fplfit2, 
-                    summary = FALSE, 
-                    pars=paste0(c("A","B","K"), "_Intercept")) |>
-  data.frame() |> 
-  rename_with(~stringr::str_remove(.x, "_Intercept")) |>
-  mutate(t50=exp(-K)*log((50-A)/(B-50)))
-
-#fpl2_func <- summarize(fpl2_coefs_2, across(everything(), mean)) |> 
-#  with(function(t) A + (B-A)/(1+exp(-exp(K)*(t+t50))))
-
-
-#fpl2_func <- function(t) fpl2_coefs[3] +  ( fpl2_coefs[1] - fpl2_coefs[3] ) / (1 + exp(exp(fpl2_coefs[2])*(-fpl2_t50-t)))
-
-fpl2_func_2 <- fpl2_coefs_2 |> 
-  with(function(t) sapply(t, \(x) A + (B-A) / (1+exp(-exp(K)*(x+t50)))))
-
-#fpl2_func_2(0)
-#fpl2_func(0) # ==50
-
-cep2 <- conditional_effects(fplfit2, "Year", prob=0.8,
-                           conditions=make_conditions(Turtles_Recap, "Turtle.ID"), 
-                           re_formula=NULL, method="posterior_predict")$Year
-```
-
+A total of `r n_scl` observations were recorded consisting of at least the date, tag identifier, and either SCL or CCL.\ 
+Of these, `r n_juv` observations were at the juvenile stage of development, `r n_sub` were at the sub-adult stage, and `r n_adlt` were of adult turtles.\ 
+A strong correlation exists between mass (kg) and SCL (cm) in the `r Turtles |> select(Turtle.ID, Date, SCL, Mass_kg) |> drop_na() |> nrow()` observations which also record a mass measurement, see Figure \@ref(fig:length-mass).\ 
 A total of `r n_turtles` Green Turtles were captured between `r start_year` and `r end_year`, all were measured for size, except one.\ 
 Of the `r n_turtles` Green Turtles sampled, `r n_turtles - n_recap` were never recaptured, `r n_recap` were recaptured at least once, and of those, `r n_recap2` were captured three or more times.\ 
-A strong positive correlation exists between mass (kg) and SCL (cm) (rho = 0.976, p < 0.001).\ 
-In the juvenile size category, average mass was 24.53 ± 0.69 kg and average SCL was 54.62 ± 0.60 cm.\ 
-The subadult group had an average mass of 48.54 ± 1.05 kg and average SCL of 70.33 ± 0.38 cm.\ 
-Among adults, the average mass was 89.89 ± 3.17 kg with an average SCL of 86.35 ± 0.87 cm (Fig. 2).
 The highest average SCL growth rates recorded are presented in Table \@ref(tab:topGR).\ 
-Observed growth rates are summarized across 10-year intervals in Fig. \@ref(fig:grYear).\ 
 
-A significant difference in length-based growth rate (cm SCL/year) was detected among 10-y intervals (H(3) = 30.81, p < 0.001), with an average growth rate of 1.16 ± 0.05 cm SCL/y (Fig. 3).\ 
-During the intervals of the 1980s, 1990s, 2000s, and 2010s, the average growth rates are 2.30 ± 0.37 cm SCL/y, 1.26 ± 0.08 cm SCL/y,  0.90 ± 0.08 cm SCL/y, and 0.62 ± 0.07 cm SCL/y.\ 
-Green Turtles in the 1980s showed higher average growth rates compared to those from the 1990s (p = 0.028), 2000s (p = 0.001), and 2010s (p < 0.0001).\ 
-Green Turtles from the 1990s showed higher growth rates than those from the 2010s (p < 0.001).
+Observed average growth rates are summarized across 10-year intervals in Fig. \@ref(fig:grYear).\ 
+Classical statistical methods, such as ANOVA and the non-parametric Kruskall-Wallace test suggest highly-significant differences in the average growth rates across the decades.\ 
+However, these test results are of questionable validity, due to the non-independent structure of the longitudinal data.
+Similarly, the body condition index (BCI) appears to vary across decades, see Table \@ref(tab:bciTable). 
 
+Fig. \@ref(fig:gr-vs-size) displays the relationships between the average growth rate and the two size-related observations, mass and SCL. Local polynomial regression trend lines (LOESS) are overlaid, and suggest the presence of the juvenile growth spurt reported by previous studies, displaying a non-monotonic relationship between size and measured growth rates.
 
-The body condition index (BCI) showed some variation among 5-y intervals (H(8) = 48.464, p < 0.001), with an average BCI of 1.40 ± 0.005 (Table \@ref(tab:bciTable)). 
-
-
-A negative correlation was found between growth rate (cm SCL/y) and SCL (cm) (rho = –0.385, p < 0.001).\ 
-In the juvenile size category, average growth rate equaled 2.04 ± 0.13 cm SCL/y and average SCL was 56.11 ± 0.57 cm.\ 
-The subadult group average growth rate was 1.79 ± 0.22 cm SCL/y with average SCL 70.0 ± 0.52 cm.\ 
-Among adults, the average growth rate was 0.24 ± 0.23 cm SCL/y with an average SCL of 87.50 ± 0.76 cm (Fig. 4).\ 
-The best-fit curve is non-linear with a slight rise in the curve evident during the juvenile years.\ 
-Additionally, a negative correlation was observed between growth rate (cm SCL/y) and mass (kg) (r = –0.104, p < 0.05) (Fig. 5).\ 
-The best-fit trend line shows a non-monotonic curve.
+<!-- A negative correlation was found between growth rate (cm SCL/y) and SCL (cm) (rho = –0.385, p < 0.001).\  -->
+<!-- In the juvenile size category, average growth rate equaled 2.04 ± 0.13 cm SCL/y and average SCL was 56.11 ± 0.57 cm.\  -->
+<!-- The subadult group average growth rate was 1.79 ± 0.22 cm SCL/y with average SCL 70.0 ± 0.52 cm.\  -->
+<!-- Among adults, the average growth rate was 0.24 ± 0.23 cm SCL/y with an average SCL of 87.50 ± 0.76 cm (Fig. 4).\  -->
+<!-- The best-fit curve is non-linear with a slight rise in the curve evident during the juvenile years.\  -->
+<!-- Additionally, a negative correlation was observed between growth rate (cm SCL/y) and mass (kg) (r = –0.104, p < 0.05) (Fig. 5).\  -->
+<!-- The best-fit trend line shows a non-monotonic curve. -->
 
 Seven Green Turtles were recaptured 20 or more times during the four decades of this study. The SCL measurement history of these turtles is shown in Fig. \@ref(fig:longSeries).\ 
+The remaining turtle growth histories are generally of a similar qualitative nature to these curves, and are most informative about later phases of development and the asymptotic maximum size of the individual.\ 
+However, a small number of turtles have observation histories extending to earlier times and smaller sizes and contain some information about the left side of the growth curve.\ 
+
 <!-- For all of these turtles, a positive correlation exists between SCL (cm) and years.\  -->
 <!-- For example, Turtle R90 had an initial SCL of 40.4 cm and a final SCL of 66.2 cm (rho = 0.958, p < 0.001).\  -->
 <!-- Turtle 8922 had an initial SCL of 48.7 cm and a final SCL of 73.8 cm (rho = 0.938, p < 0.001).\  -->
 <!-- Turtle F12 had an initial SCL of 63.7 cm and a final SCL of 72.7 cm (rho = 0.867, p < 0.001).\  -->
 <!-- Turtle Q223 had an initial SCL of 50.6 cm and a final SCL of 70.6 cm (r = 0.947, p < 0.001). -->
 
-The four-parameter Bayesian model projects SCL asymptotes at 68.6 cm SCL, and that individuals will achieve close to their final size approximately 15 years after reaching 50 cm SCL.\ 
-Parameter A had an average initial size of 34.14 cm ± 1.31 and an 80% confidence interval range from 31.33 to 36.42.\ 
-Parameter B had an average final size of 68.87 cm ± 0.70 and an 80% confidence interval range from 67.54 to 70.23.\ 
-Parameter K had an average growth rate constant of -1.08 cm/year ± 0.07 and an 80% confidence interval range from -1.23 to -0.93.\ 
-Parameter t0 had an average growth rate constant of 9.41 cm/y ± 0.63 and an 80% confidence interval range from 8.48 to 10.84 (Fig. \@ref(fig:fplPlot)).
+The hierarchical four-parameter logistic model curves fitted to individual turtles are summarized in \@ref(fig:fplPlot), and are displayed as 80% prediction bands for new observations.\ 
+The computed quantity $t_0$ for each model is used to translate the curves to pass through a common point, when the turtle is estimated to have a 50 cm SCL.\ 
 
-The estimated instantaneous growth rate curves show great variation with the highest estimated growth rates occurring in the 1980s (Fig. 7) which corroborates the measured  decadal averages of growth rates (Fig. 3).\ 
-Based on population-level mean parameters values, instantaneous growth rate decreased steeply in Punalu‘u Green Turtles after reaching its maximum (Fig. 8).\
-Data suggest that turtles who reached 50 cm SCL within the last 20 years will attain smaller final sizes; however, estimated maximum growth rates have a less pronounced relationship with the year when 50 cm SCL size was reached (Fig. 8).\ 
+At the population level, the posterior mean of the maximum size parameter $B$ is `r round2(summary(fplfit2)$fixed[1,1])` cm, with a 95\% credible interval of (`r round2(summary(fplfit2)$fixed[1,3])`, `r round2(summary(fplfit2)$fixed[1,4])`).\ 
+Individual turtles have maximum size parameters that vary about this population mean with an estimated standard deviation of `r round2(summary(fplfit2)$rand$Turtle.ID[1,1])` cm, 95% credible interval (`r round2(summary(fplfit2)$rand$Turtle.ID[1,3])`, `r round2(summary(fplfit2)$rand$Turtle.ID[1,4])`).\ 
+The minimum size parameters $A$ are much less informed by the data, with a population level mean estimated to be `r round2(summary(fplfit2)$fixed[3,1])` cm, credible interval (`r round2(summary(fplfit2)$fixed[3,3])`, `r round2(summary(fplfit2)$fixed[3,4])`).  Individual variation is estimated to have standard deviation `r round2(summary(fplfit2)$rand$Turtle.ID[3,1])` cm, credible interval (`r round2(summary(fplfit2)$rand$Turtle.ID[3,3])`, `r round2(summary(fplfit2)$rand$Turtle.ID[3,4])`).\ 
+
+For the growth-rate parameter $K$, population level mean is estimated to be `r round2(summary(fplfit2)$fixed[2,1])`, credible interval (`r round2(summary(fplfit2)$fixed[2,3])`, `r round2(summary(fplfit2)$fixed[2,4])`).  Individual variation of this parameter is estimated to have standard deviation `r round2(summary(fplfit2)$rand$Turtle.ID[2,1])` about the population mean, credible interval (`r round2(summary(fplfit2)$rand$Turtle.ID[2,3])`, `r round2(summary(fplfit2)$rand$Turtle.ID[2,4])`).\ 
+This dimensionless parameter is difficult to interpret directly, but the supplementary material contains an exported R object with all posterior draws, which can be used to compute more easily-interpreted model properties, such as the instantaneous growth rate curves shown in Fig. \@ref(fig:gr-plot).\ 
+
+Fig. \@ref(fig:t50-vs-B) displays relationships at the individual level between key model properties and the estimated year in which the turtle is predicted to have a 50 cm SCL.
 
 ## Discussion
 
@@ -497,7 +505,7 @@ ggpunaluu
 (ref:length-mass-cap) Relationship between straight carapace length and mass.\  Turtle size categories are indicated by dashed lines at 65 and 81 cm, per Balazs (1980).
 
 
-```{r lengthMass, fig.cap="(ref:length-mass-cap)", fig.height=3.65}
+```{r length-mass, fig.cap="(ref:length-mass-cap)", fig.height=3.65}
 ggplot(drop_na(Turtles, SCL, Mass_kg)) + aes(SCL, Mass_kg) + geom_point(alpha=0.3) + 
   geom_vline(xintercept = c(65,81), lty=2) + 
   annotate("text", x=c(57,73,87), y=110, label=levels(Turtles$Size), family="Times", size=12/.pt) +
@@ -535,14 +543,14 @@ ggplot(gr_no_70s) + aes(decade, gr) + #geom_violin(draw_quantiles=c(0.25,0.5,0.7
   #annotate("label", 3.5, 7, label=gr_inset, hjust=0, vjust=1, family="Times", lineheight=0.9, size=12/.pt)
 ```
 
-(ref:gr-vs-size-cap) Relationships between average growth rate and mass at recapture (left) and SCL at recapture (right).\  A local quadratic polynomial fit (LOESS) is overlaid, showing the characteristic growth spurt.
+(ref:gr-vs-size-cap) Relationships between average growth rate and mass at recapture (left) and SCL at recapture (right).\  The left plot only includes those observations for which a mass measurement was completed at the time of recapture.\  Local quadratic polynomial fits (LOESS) are overlaid, showing the characteristic growth spurt. 
 
 ```{r gr-vs-size, fig.height=3.25, fig.cap="(ref:gr-vs-size-cap)"}
 plotA <- drop_na(growth_rates, Mass) |> ggplot(aes(Mass, gr)) + 
   geom_point(alpha=0.2) + 
   geom_smooth( formula=y~x, method="loess") +
   labs(x="Mass at recapture (kg)", y="Average Growth Rate (cm SCL/yr)")
-plotB <- drop_na(growth_rates, Mass) |> ggplot(aes(SCL, gr)) + 
+plotB <- drop_na(growth_rates, SCL) |> ggplot(aes(SCL, gr)) + 
   geom_point(alpha=0.2) + 
   geom_smooth( formula=y~x, method="loess") +
   labs(x="SCL at recapture (cm)", y="Average Growth Rate (cm SCL/yr)")
