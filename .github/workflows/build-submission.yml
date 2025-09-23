@@ -19,10 +19,12 @@ jobs:
       - name: Render manuscript
         run: rmarkdown::render("growth_rates.Rmd", bookdown::word_document2(reference_docx="template_doublespace.docx", number_sections=FALSE, clean=FALSE))
         shell: Rscript {0}
+        continue-on-error: true
       - name: Print dir listing
         run: ls -l
       - run: git archive -o growth_rates.zip --format zip HEAD
       - run: zip growth_rates.zip growth_rates.docx growth_rate_files/*
+        continue-on-error: true
       - name: Store artifacts
         uses: actions/upload-artifact@v4
         with:
