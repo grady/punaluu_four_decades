@@ -2,10 +2,11 @@
 output:
   bookdown::html_document2: 
     number_sections: false
-    css: ""
+    clean: false
   bookdown::word_document2: 
     reference_docx: "template_doublespace.docx"
     number_sections: false
+    clean: false
 bibliography: turtles.bib
 csl: herpetological-conservation-and-biology.csl
 nocite: ""
