@@ -38,6 +38,7 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = TRUE, fig.width=.
 theme_set(theme_bw())
 theme_update(text=element_text(family="Times", size = 12), 
              axis.text=element_text(size=12, color="black"),
+             plot.title=element_text(size=12),
              legend.title=element_text(size=10), 
              legend.box.background=element_rect(color="black"))
 
@@ -181,10 +182,10 @@ In past decades, declining Green Turtle (_Chelonia mydas_) growth rates within t
 From `r year_range[1]` to `r year_range[2]`, at Punalu‘u, Hawai‘i Island, a key foraging ground, Green Turtles were captured, measured for straight carapace length (SCL) and mass, and released.\ 
 Recaptured individuals were monitored to assess growth rates and body condition index.\ 
 Of `r n_turtles` turtles captured, `r n_recap` were captured at least twice during the `r diff(year_range)` years, and `r n_recap2` were captured three or more times.\ 
-The average annual growth rate based on `r total_growth$n_turtle` individuals was `r total_growth$gr_mean`\ ±\ `r total_growth$gr_se`\ cm SCL/year.\ 
+The average annual growth rate based on `r total_growth$n_turtle` individuals was `r total_growth$gr_mean`\ ±\ (SE)\ `r total_growth$gr_se`\ cm SCL/year.\ 
 Average growth rates declined 
-from `r decade_growth$gr_mean[1]`\ ±\ `r decade_growth$gr_se[1]`\ cm SCL/year in the 1980s 
-to   `r decade_growth$gr_mean[4]`\ ±\ `r decade_growth$gr_se[4]`\ cm SCL/year in the 2010s.\ 
+from `r decade_growth$gr_mean[1]`\ ±\ (SE)\ `r decade_growth$gr_se[1]`\ cm SCL/year in the 1980s 
+to   `r decade_growth$gr_mean[4]`\ ±\ (SE)\ `r decade_growth$gr_se[4]`\ cm SCL/year in the 2010s.\ 
 <!-- The average BCI was `r bci$BCI_mean`\ ±\ `r bci$BCI_se`\ cm.\  -->
 A four-parameter Bayesian growth model predicts individual turtle SCL maximum-size asymptotes are drawn from a distribution with mean `r round2(summary(fplfit2)$fixed[1,1])` cm, and standard deviation of `r round2(summary(fplfit2)$rand$Turtle.ID[1,1])` cm.\ 
 Punalu‘u Green Turtles followed the "Green Turtle somatic growth model," a size-specific sigmoidal growth rate function characteristic of the "primitive reptilian condition" seen in extant species of Crocodilians, Squamata, land tortoises, and some extinct non-avian dinosaurs.\ 
@@ -339,7 +340,7 @@ All statistical analysis was carried out using the R statistical computing softw
 
 A total of `r n_scl` observations were recorded consisting of at least the date, tag identifier, and either SCL or CCL.\ 
 Of these, `r n_juv` observations were at the juvenile stage of development, `r n_sub` were at the sub-adult stage, and `r n_adlt` were of adult turtles.\ 
-A strong correlation exists between mass (kg) and SCL (cm) in the `r Turtles |> select(Turtle.ID, Date, SCL, Mass_kg) |> drop_na() |> nrow()` observations which also record a mass measurement, see Figure \@ref(fig:length-mass).\ 
+A strong correlation exists between mass (kg) and SCL (cm) in the `r Turtles |> select(Turtle.ID, Date, SCL, Mass_kg) |> drop_na() |> nrow()` observations which also record a mass measurement, see Fig. \@ref(fig:length-mass).\ 
 A total of `r n_turtles` Green Turtles were captured between `r start_year` and `r end_year`, all were measured for size, except one.\ 
 Of the `r n_turtles` Green Turtles sampled, `r n_turtles - n_recap` were never recaptured, `r n_recap` were recaptured at least once, and of those, `r n_recap2` were captured three or more times.\ 
 The highest average SCL growth rates recorded are presented in Table \@ref(tab:topGR).\ 
@@ -369,14 +370,16 @@ However, a small number of turtles have observation histories extending to earli
 <!-- Turtle F12 had an initial SCL of 63.7 cm and a final SCL of 72.7 cm (rho = 0.867, p < 0.001).\  -->
 <!-- Turtle Q223 had an initial SCL of 50.6 cm and a final SCL of 70.6 cm (r = 0.947, p < 0.001). -->
 
-The hierarchical four-parameter logistic model curves fitted to individual turtles are summarized in \@ref(fig:fplPlot), and are displayed as 80% prediction bands for new observations.\ 
-The computed quantity $t_0$ for each model is used to translate the curves to pass through a common point, when the turtle is estimated to have a 50 cm SCL.\ 
+The hierarchical four-parameter logistic model curves fitted to individual turtles are summarized in Fig. \@ref(fig:fplPlot), and are displayed as 80% prediction bands for new observations.\ 
+The parameter $t_0$ and computed quantity $t_{50}$ for each turtle is used to translate the curves to pass through a common point, when the turtle is estimated to have a 50 cm SCL.\ 
 
-At the population level, the posterior mean of the maximum size parameter $B$ is `r round2(summary(fplfit2)$fixed[1,1])` cm, with a 95\% credible interval of (`r round2(summary(fplfit2)$fixed[1,3])`, `r round2(summary(fplfit2)$fixed[1,4])`).\ 
-Individual turtles have maximum size parameters that vary about this population mean with an estimated standard deviation of `r round2(summary(fplfit2)$rand$Turtle.ID[1,1])` cm, 95% credible interval (`r round2(summary(fplfit2)$rand$Turtle.ID[1,3])`, `r round2(summary(fplfit2)$rand$Turtle.ID[1,4])`).\ 
-The minimum size parameters $A$ are much less informed by the data, with a population level mean estimated to be `r round2(summary(fplfit2)$fixed[3,1])` cm, credible interval (`r round2(summary(fplfit2)$fixed[3,3])`, `r round2(summary(fplfit2)$fixed[3,4])`).  Individual variation is estimated to have standard deviation `r round2(summary(fplfit2)$rand$Turtle.ID[3,1])` cm, credible interval (`r round2(summary(fplfit2)$rand$Turtle.ID[3,3])`, `r round2(summary(fplfit2)$rand$Turtle.ID[3,4])`).\ 
+At the population level, the posterior mean of the maximum size parameter $B$ is `r round2(summary(fplfit2)$fixed[1,1])` cm, with a 95\% credible interval of `r round2(summary(fplfit2)$fixed[1,3])`--`r round2(summary(fplfit2)$fixed[1,4])` cm.\ 
+Individual turtles have maximum size parameters that vary about this population mean with an estimated standard deviation of `r round2(summary(fplfit2)$rand$Turtle.ID[1,1])` cm, 95% credible interval `r round2(summary(fplfit2)$rand$Turtle.ID[1,3])`--`r round2(summary(fplfit2)$rand$Turtle.ID[1,4])` cm.\ 
+The minimum size parameters $A$ are much less informed by the data, with a population level mean estimated to be `r round2(summary(fplfit2)$fixed[3,1])` cm, credible interval `r round2(summary(fplfit2)$fixed[3,3])`--`r round2(summary(fplfit2)$fixed[3,4])` cm.\ 
+Individual variation is estimated to have standard deviation `r round2(summary(fplfit2)$rand$Turtle.ID[3,1])` cm, credible interval `r round2(summary(fplfit2)$rand$Turtle.ID[3,3])`--`r round2(summary(fplfit2)$rand$Turtle.ID[3,4])` cm.\ 
 
-For the growth-rate parameter $K$, population level mean is estimated to be `r round2(summary(fplfit2)$fixed[2,1])`, credible interval (`r round2(summary(fplfit2)$fixed[2,3])`, `r round2(summary(fplfit2)$fixed[2,4])`).  Individual variation of this parameter is estimated to have standard deviation `r round2(summary(fplfit2)$rand$Turtle.ID[2,1])` about the population mean, credible interval (`r round2(summary(fplfit2)$rand$Turtle.ID[2,3])`, `r round2(summary(fplfit2)$rand$Turtle.ID[2,4])`).\ 
+For the growth-rate parameter $K$, population level mean is estimated to be `r round2(summary(fplfit2)$fixed[2,1])`, credible interval `r round2(summary(fplfit2)$fixed[2,3])`--(`r round2(summary(fplfit2)$fixed[2,4])`).\ 
+Individual variation of this parameter is estimated to have standard deviation `r round2(summary(fplfit2)$rand$Turtle.ID[2,1])` about the population mean, credible interval `r round2(summary(fplfit2)$rand$Turtle.ID[2,3])`--`r round2(summary(fplfit2)$rand$Turtle.ID[2,4])`.\ 
 This dimensionless parameter is difficult to interpret directly, but the supplementary material contains an exported R object with all posterior draws, which can be used to compute more easily-interpreted model properties, such as the instantaneous growth rate curves shown in Fig. \@ref(fig:gr-plot).\ 
 
 Fig. \@ref(fig:t50-vs-B) displays relationships at the individual level between key model properties and the estimated year in which the turtle is predicted to have a 50 cm SCL.
@@ -389,7 +392,7 @@ This sea turtle somatic growth model is similar to the “primitive reptilian co
 However, this typical “reptilian growth model” demonstrating long generation times and relatively slow rates of growth even during the juvenile period, was not apparent in the Late Cretaceous sea turtle, _Protostega gigas_ (~2.0 m SCL), second in size only to _Archelon_.\ 
 _Protostega_ displayed sustained rapid growth especially early in ontogeny, large adult size, and sexual maturity within 10 years—characteristics shared with extant Leatherback Turtles (_Dermochelys coriacea_) [@price2004; @zug1996; @wilson2023] and extinct saurischian dinosaurs, e.g. _Tyrannosaurus rex_ [@lee2008; @padian2013]—but not Green Turtles nor any other living sea turtles in the family Cheloniidae.
 
-Over the 40+ years at Punalu‘u, the average growth rate for all Green Turtles that were captured, tagged, and recaptured was 1.16 ± 0.05 cm SCL/y, which is within the range of growth rates of 0 to 2.5 cm SCL/y reported from Punalu‘u based on mark-recapture data from 106 Green Turtles from 1976--2000 [@balazs2004].\ 
+Over the 40+ years at Punalu‘u, the average growth rate for all Green Turtles that were captured, tagged, and recaptured was 1.16 ± (SE) 0.05 cm SCL/y, which is within the range of growth rates of 0 to 2.5 cm SCL/y reported from Punalu‘u based on mark-recapture data from 106 Green Turtles from 1976--2000 [@balazs2004].\ 
 The mean Green Turtle growth rate at Punalu‘u, listed as Kaʻū (the district of Punalu‘u) by @balazs1982 was 0.44 cm SCL/month or 5.28 cm SCL/y; however, this rather high value was based on only four turtles measured at an interval of 7.5--17.5 months.\ 
 Perhaps these four Green Turtles were experiencing their juvenile growth spurt.\ 
 Another analysis of Hawaiian Green Turtle data projected an average growth rate of 3.8 cm SCL/y and the age of sexual maturity as 23 years for Hawaiian Green Turtles [@vanhoutan2014].\ 
@@ -422,7 +425,7 @@ Elsewhere in the Hawaiian Archipelago, Green Turtle growth rate has been reporte
 Growth rates in Caribbean Green Turtles begin to decline after turtles reach 60 cm SCL [@labrada2017], while for Florida Green Turtles, this decline occurs earlier, around 50 to 55 cm SCL [@kubis2009].\ 
 Thus, although populations of Green Turtles worldwide follow the Green Turtle somatic growth model characterized by a size-specific growth rate function, different populations show different average growth rates, as well as different timing of the growth spurt in immature turtles which could be influenced by food availability, food quality, sea surface temperature, and possibly reproductive hormone levels during gonad development [@balazs2004; @murakawa2018].
 
-The average body condition index (BCI) for Green Turtles at Punaluʻu was 1.40 ± 0.01.\ 
+The average body condition index (BCI) for Green Turtles at Punaluʻu was 1.40 ± (SE) 0.01.\ 
 In Malaysia, Green Turtles from two foraging sites had average BCI values of 1.49 and 1.40 [@nishizawa2023]; however, these values were not significantly related to the abundance of seagrass in the two habitats.\ 
 The Punaluʻu average BCI falls within the broader BCI range of 1.26--2.24 reported among life stages for Green Turtles [@nishizawa2022].\ 
 However, the use of body weight to assess growth or to calculate BCI may have limited value because the amount of food present in the gastrointestinal tract can vary with feeding events and defecation rates, and can comprise up to 18% of the weight of immature Hawaiian Green Turtles [@balazs1982].\ 
@@ -478,7 +481,7 @@ summarize(Turtles, "mean BCI"=mean(BCI,na.rm=TRUE),
 ## Figures
 
 
-```{r punaluu, fig.cap="Study site at Punalu'u Beach Park, Hawai'i Island. The top of the photo is oriented approximately north-west and the horizontal extent of the photograph spans a distance of approximately 0.25 miles. Photo: Andrew Meyer/Spatial Data Analysis and Visualization Lab, University of Hawaii at Hilo. Inset: Hawaii Statewide GIS Program."}
+```{r punaluu, fig.cap="Study site at Punalu'u Beach Park, Hawai'i Island. The top of the photo is oriented approximately north-west and the horizontal extent of the photograph spans approximately 0.25 miles. Photo: Andrew Meyer/Spatial Data Analysis and Visualization Lab, University of Hawaii at Hilo. Inset: Hawaii Statewide GIS Program."}
 asp <- knitr::opts_current$get('fig.width') / knitr::opts_current$get('fig.height')
 scale_geom <- formatC(knitr::opts_current$get('fig.width') * knitr::opts_current$get('dpi'), format = "d")
 punaluu <- image_read("G0019695.JPG") 
@@ -543,17 +546,17 @@ ggplot(gr_no_70s) + aes(decade, gr) + #geom_violin(draw_quantiles=c(0.25,0.5,0.7
   #annotate("label", 3.5, 7, label=gr_inset, hjust=0, vjust=1, family="Times", lineheight=0.9, size=12/.pt)
 ```
 
-(ref:gr-vs-size-cap) Relationships between average growth rate and mass at recapture (left) and SCL at recapture (right).\  The left plot only includes those observations for which a mass measurement was completed at the time of recapture.\  Local quadratic polynomial fits (LOESS) are overlaid, showing the characteristic growth spurt. 
+(ref:gr-vs-size-cap) Relationships between average growth rate and mass at recapture (A) and SCL at recapture (B).\  Figure A includes only those observations for which a mass measurement was completed at the time of recapture.\  Local quadratic polynomial fits (LOESS) are overlaid, showing the characteristic growth spurt. 
 
 ```{r gr-vs-size, fig.height=3.25, fig.cap="(ref:gr-vs-size-cap)"}
 plotA <- drop_na(growth_rates, Mass) |> ggplot(aes(Mass, gr)) + 
   geom_point(alpha=0.2) + 
   geom_smooth( formula=y~x, method="loess") +
-  labs(x="Mass at recapture (kg)", y="Average Growth Rate (cm SCL/yr)")
+  labs(x="Mass at recapture (kg)", y="Average Growth Rate (cm SCL/yr)", title="(A)")
 plotB <- drop_na(growth_rates, SCL) |> ggplot(aes(SCL, gr)) + 
   geom_point(alpha=0.2) + 
   geom_smooth( formula=y~x, method="loess") +
-  labs(x="SCL at recapture (cm)", y="Average Growth Rate (cm SCL/yr)")
+  labs(x="SCL at recapture (cm)", y="Average Growth Rate (cm SCL/yr)", title="(B)")
 gridExtra::grid.arrange(plotA, plotB, ncol=2)
 ```
 
@@ -588,7 +591,7 @@ left_join(cep2, fpl_coef_df, join_by(Turtle.ID)) |>
   labs(x="Years from 50 cm SCL", y="Scaled Carapace Length (cm)")
 ```
 
-(ref:gr-plot-cap) Left: Estimated instantaneous growth rate curves for all 51 turtles used in model fitting.\ Right: Instantaneous growth rate curve using population-level mean parameter values.
+(ref:gr-plot-cap) (A) Estimated instantaneous growth rate curves for all 51 turtles used in model fitting.\  (B) Instantaneous growth rate curve using population-level mean parameter values.
 
 ```{r gr-plot, fig.cap="(ref:gr-plot-cap)", fig.height=3.25}
 foo <- coef(fplfit2, FALSE)$Turtle.ID |> apply(2:3,mean) 
@@ -601,10 +604,10 @@ plotC <- make_gr_df(seq(5,45, by=0.25)) |>
   ggplot(aes(1970+Year, GR, color=Turtle.ID)) + 
   geom_line(alpha=0.6) + 
   guides(color="none") + 
-  labs(x="Year", y="Estimated growth rates (cm SCL / yr)")
+  labs(x="Year", y="Instantaneous growth rate (cm SCL / yr)", title="(A)")
 plotD <- ggplot(data.frame(x=-5:20), aes(x)) + 
   stat_function(fun=with(fpl2_coefs, function(t) (B-A)/2*exp(K)/(1+cosh(-exp(K)*t)))) +
-  labs(x="Years from maximum growth rate", y="Instantaneous growth rate (cm SCL/yr)")
+  labs(x="Years from maximum growth rate", y="Instantaneous growth rate (cm SCL/yr)", title="(B)")
 gridExtra::grid.arrange(plotC, plotD, ncol=2)
 ```
 
@@ -669,13 +672,15 @@ draws_df |> left_join(scale_df) |> ggplot(aes(value)) +
 ```
 
 
-(ref:params-cap) Relationship between posterior median parameter estimates across individual turtles.\  A classical 95% linear regression band is overlaid for reference.\  Left: Turtles who attained a 50 cm SCL size in recent years are predicted to attain smaller final sizes (parameter *B*).\  Right: The estimated maxiumum growth rates have a less pronounced relationship with the year of 50 cm SCL.
+(ref:params-cap) Relationship between posterior median parameter estimates across individual turtles.\  A classical 95% linear regression band is overlaid for reference.\  (A) Turtles who attained a 50 cm SCL size in recent years are predicted to attain smaller final sizes (parameter *B*).\  (B) The estimated maxiumum growth rates have a less pronounced relationship with the year of 50 cm SCL.
 
 ```{r t50-vs-B, fig.cap="(ref:params-cap)", fig.height=3.25}
 plotE <- ggplot(fpl_coef_df, aes(1970+t50,B)) + geom_point() + 
   geom_smooth(formula=y~x, method="lm") + 
-  labs(x="Estimated year of 50 cm SCL", y="Estimated maximum SCL (cm)")
-plotF <- ggplot(fpl_coef_df, aes(1970+t50, (B-A)*exp(K)/4)) + geom_point() + geom_smooth(method=lm, formula=y~x) + labs(x="Estimated year of 50 cm SCL", y="Estimated maximum growth rate (cm SCL/yr)")
+  labs(x="Year of 50 cm SCL", y="Maximum SCL (cm)", title="(A)") +
+  theme(plot.margin=margin(r=10))
+plotF <- ggplot(fpl_coef_df, aes(1970+t50, (B-A)*exp(K)/4)) + geom_point() + geom_smooth(method=lm, formula=y~x) + labs(x="Year of 50 cm SCL", y="Maximum growth rate (cm SCL/yr)", title="(B)") +
+  theme(plot.margin=margin(r=10))
 gridExtra::grid.arrange(plotE, plotF, ncol=2)
 ```
 
