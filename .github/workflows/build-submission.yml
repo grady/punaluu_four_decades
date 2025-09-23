@@ -20,7 +20,7 @@ jobs:
       - run: git archive -o growth_rates.zip --format zip HEAD
       - run: zip growth_rates.zip growth_rates.docx growth_rate_files/*
       - name: Store artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: submission-files
           path: growth_rates.zip
