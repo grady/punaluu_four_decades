@@ -21,9 +21,9 @@ Madisen K. Coelho^1^, Karla J. McDermid^1,5^, Grady Weyenberg^2^, Marc R. Rice^3
 :::
 
 :::{custom-style="Body Text 2"}
-^1^Department of Marine Science, University of Hawaii at Hilo, Hilo, Hawaii, USA  
-^2^Department of Mathematics, University of Hawaii at Hilo, Hilo, Hawaii, USA  
-^3^Sea Turtle Research Program, Hawai‘i Preparatory Academy, Kamuela, HI 96743, USA  
+^1^Department of Marine Science, University of Hawaiʻi at Hilo, Hilo, Hawaii, USA  
+^2^Department of Mathematics, University of Hawaiʻi at Hilo, Hilo, Hawaii, USA  
+^3^Sea Turtle Research Program, Hawai‘i Preparatory Academy, Kamuela, Hawaii 96743, USA  
 ^4^Honu Services of Oceania, Honolulu, Hawaii, USA  
 ^5^Corresponding author, e-mail: mcdermid@hawaii.edu
 :::
@@ -482,7 +482,7 @@ summarize(Turtles, "mean BCI"=mean(BCI,na.rm=TRUE),
 ## Figures
 
 
-```{r punaluu, fig.cap="Study site at Punalu'u Beach Park, Hawai'i Island. The top of the photo is oriented approximately north-west and the horizontal extent of the photograph spans approximately 0.25 miles. Photo: Andrew Meyer/Spatial Data Analysis and Visualization Lab, University of Hawaii at Hilo. Inset: Hawaii Statewide GIS Program."}
+```{r punaluu, fig.cap="Study site at Punalu'u Beach Park, Hawaiʻi Island. The top of the photo is oriented approximately north-west and the horizontal extent of the photograph spans approximately 0.25 miles. Photo: Andrew Meyer/Spatial Data Analysis and Visualization Lab, University of Hawaiʻi at Hilo. Inset: Hawaii Statewide GIS Program."}
 asp <- knitr::opts_current$get('fig.width') / knitr::opts_current$get('fig.height')
 scale_geom <- formatC(knitr::opts_current$get('fig.width') * knitr::opts_current$get('dpi'), format = "d")
 punaluu <- image_read("G0019695.JPG") 
