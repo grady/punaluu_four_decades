@@ -47,7 +47,7 @@ set_flextable_defaults(font.family = "Times New Roman", font.size = 12)
 ```
 
 ```{r abstract, include=FALSE}
-Turtles <- readr::read_csv("Data.csv") |> 
+Turtles <- readr::read_csv("punaluu.csv") |> 
   mutate(Date=mdy(Date), 
          across(c(SCL, CCL, Mass_kg), ~na_if(.x, 0)),
          SCL=coalesce(SCL, 1.245 + 0.913 * CCL),
