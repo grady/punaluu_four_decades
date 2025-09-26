@@ -9,7 +9,8 @@ output:
     clean: false
 bibliography: turtles.bib
 csl: herpetological-conservation-and-biology.csl
-nocite: ""
+params:
+  dpi: 92
 ---
 
 *Short Title.*---Coelho et al.---Four Decades: Hawaiian Green Turtle Somatic Growth.
@@ -32,9 +33,24 @@ Madisen K. Coelho^1^, Karla J. McDermid^1,5^, Grady Weyenberg^2^, Marc R. Rice^3
 options(mc.cores=4, brms.plot_points=TRUE, brms.file_refit="on_change")
 
 .colwidth <- c(3.18, 6.5) # inches, for one and two-column figures
-knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = TRUE, fig.width=.colwidth[2], dpi=92)
-'brms,tidybayes,xfun,ggplot2,flextable,dplyr,tidyr,lubridate,tibble,forcats,ggdist,magick' |> 
-  strsplit(',\\s*') |> unlist() |> xfun::pkg_attach()
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = TRUE, 
+                      fig.width=.colwidth[2], 
+                      dpi=params$dpi)
+
+library(brms)
+library(tidybayes)
+library(xfun)
+library(ggplot2)
+library(flextable)
+library(dplyr)
+library(tidyr)
+library(lubridate)
+library(tibble)
+library(forcats)
+library(ggdist)
+library(magick)
+#'brms,tidybayes,xfun,ggplot2,flextable,dplyr,tidyr,lubridate,tibble,forcats,ggdist,magick' |> 
+#  strsplit(',\\s*') |> unlist() |> xfun::pkg_attach()
 
 theme_set(theme_bw())
 theme_update(text=element_text(family="Times", size = 12), 
@@ -46,7 +62,7 @@ theme_update(text=element_text(family="Times", size = 12),
 set_flextable_defaults(font.family = "Times New Roman", font.size = 12)
 ```
 
-```{r abstract, include=FALSE}
+```{r import-data, include=FALSE}
 Turtles <- readr::read_csv("punaluu.csv") |> 
   mutate(Date=mdy(Date), 
          across(c(SCL, CCL, Mass_kg), ~na_if(.x, 0)),
@@ -74,8 +90,7 @@ n_adlt <- filter(with_scl, SCL >= 81) |> nrow()
 mean_se <- list(n=~n(), mean=mean, se=~sd(.x)/sqrt(n())) # functions for use with across()
 round2 <- function(x) round(x, 2)
 
-bci <- drop_na(Turtles,BCI) |> #filter(Date==max(Date), .by=Turtle.ID) |> 
-  summarize(across(BCI, mean_se)) |> round(3)
+bci <- drop_na(Turtles,BCI) |> summarize(across(BCI, mean_se)) |> round(3)
 
 growth_rates <- drop_na(Turtles, SCL) |> 
   group_by(Turtle.ID) |>
@@ -89,16 +104,14 @@ growth_rates <- drop_na(Turtles, SCL) |>
 
 total_growth <- growth_rates |> summarize(across(gr, mean_se), n_turtle = n_distinct(Turtle.ID)) |> round2()
 
-decade_growth <- growth_rates |> summarize(across(gr, mean_se), n_turtle = n_distinct(Turtle.ID), .by=decade) |> 
+decade_growth <- growth_rates |> 
+  summarize(across(gr, mean_se), n_turtle = n_distinct(Turtle.ID), .by=decade) |> 
   arrange(decade) |> drop_na() |> mutate(across(where(is.numeric), round2))
 
-# decade_growth <- drop_na(Turtles, SCL) |> group_by(Turtle.ID, decade_bins) |> arrange(Turtle.ID, Date) |>
-#   reframe(gr = diff(SCL) / time_length(diff(Date), unit = "years")) |>
-#   summarize(across(gr, mean_se), n_turtle = n_distinct(Turtle.ID), .by=decade_bins) |> 
-#   arrange(decade_bins) |> mutate(across(where(is.numeric), round2))
-
-sizes <- drop_na(Turtles, Size, Mass_kg) |> group_by(Size) |> 
-  summarize(across(c(Mass_kg, SCL), mean_se)) |> mutate(across(where(is.numeric), round2))
+sizes <- drop_na(Turtles, Size, Mass_kg) |> 
+  group_by(Size) |> 
+  summarize(across(c(Mass_kg, SCL), mean_se)) |> 
+  mutate(across(where(is.numeric), round2))
 ```
 
 ```{r bayes, cache=TRUE, include=FALSE}
@@ -127,7 +140,7 @@ fplfit2 <- brm(fpl_bf2,
 )
 
 
-  fplfit_coefs <- coef(fplfit2, probs=c(0.5))$Turtle.ID[,1,] 
+fplfit_coefs <- coef(fplfit2, probs=c(0.5))$Turtle.ID[,1,] 
 
 find_t0 <- function(M){
   M[,1] + c(0,diag(M)[-1]) 
@@ -139,9 +152,6 @@ fpl_coef_df <- data.frame(fplfit_coefs[,1:3]) |>
   rownames_to_column("Turtle.ID") |>
   mutate(t50 = t0 + exp(-K) * log((50-A)/(B-50)))
 
-#fpl2_coefs <- fixef(fplfit2)[1:3, 1]
-#fpl2_coefs <- fixef(fplfit2)[]
-
 ## the population model
 fpl2_coefs <- fixef(fplfit2, 
                     pars=paste0(c("A","B","K"), "_Intercept"), 
@@ -150,9 +160,6 @@ fpl2_coefs <- fixef(fplfit2,
   summarize(across(everything(), mean)) |>
   rename_with(~stringr::str_remove(.x, "_Intercept"))
 
-#fpl2_t50 <- exp(-fpl2_coefs[2]) * log((50-fpl2_coefs[3]) / (fpl2_coefs[1]-50))
-#fpl2_t50 <- with(fpl2_coefs, exp(-K)*log((50-A)/(B-50)))
-
 fpl2_coefs_2 <- fixef(fplfit2, 
                     summary = FALSE, 
                     pars=paste0(c("A","B","K"), "_Intercept")) |>
@@ -160,17 +167,8 @@ fpl2_coefs_2 <- fixef(fplfit2,
   rename_with(~stringr::str_remove(.x, "_Intercept")) |>
   mutate(t50=exp(-K)*log((50-A)/(B-50)))
 
-#fpl2_func <- summarize(fpl2_coefs_2, across(everything(), mean)) |> 
-#  with(function(t) A + (B-A)/(1+exp(-exp(K)*(t+t50))))
-
-
-#fpl2_func <- function(t) fpl2_coefs[3] +  ( fpl2_coefs[1] - fpl2_coefs[3] ) / (1 + exp(exp(fpl2_coefs[2])*(-fpl2_t50-t)))
-
 fpl2_func_2 <- fpl2_coefs_2 |> 
   with(function(t) sapply(t, \(x) A + (B-A) / (1+exp(-exp(K)*(x+t50)))))
-
-#fpl2_func_2(0)
-#fpl2_func(0) # ==50
 
 cep2 <- conditional_effects(fplfit2, "Year", prob=0.8,
                            conditions=make_conditions(Turtles_Recap, "Turtle.ID"), 
@@ -187,7 +185,6 @@ The average annual growth rate based on `r total_growth$n_turtle` individuals wa
 Average growth rates declined 
 from `r decade_growth$gr_mean[1]`\ ±\ (SE)\ `r decade_growth$gr_se[1]`\ cm SCL/year in the 1980s 
 to   `r decade_growth$gr_mean[4]`\ ±\ (SE)\ `r decade_growth$gr_se[4]`\ cm SCL/year in the 2010s.\ 
-<!-- The average BCI was `r bci$BCI_mean`\ ±\ `r bci$BCI_se`\ cm.\  -->
 A four-parameter Bayesian growth model predicts individual turtle SCL maximum-size asymptotes are drawn from a distribution with mean `r round2(summary(fplfit2)$fixed[1,1])` cm, and standard deviation of `r round2(summary(fplfit2)$rand$Turtle.ID[1,1])` cm.\ 
 Punalu‘u Green Turtles followed the "Green Turtle somatic growth model," a size-specific sigmoidal growth rate function characteristic of the "primitive reptilian condition" seen in extant species of Crocodilians, Squamata, land tortoises, and some extinct non-avian dinosaurs.\ 
 Growth trend analyses help develop management strategies and provide comparisons with Green Turtle populations locally and globally.
@@ -200,7 +197,6 @@ kws <- "straight carapace length, body condition index, somatic growth, growth m
 ```
 
 *Key words.*---`r kws`
-
 
 <!-- ## Instructions for Rmarkdown formatting to Journal Style -->
 
@@ -292,17 +288,8 @@ In instances with no record of SCL, but only CCL measured, the function $SCL = 1
 Size standards for Hawaiian Green Turtles were used: juveniles range from post-hatchling to 65 cm SCL, subadults 65 to 81 cm SCL, and adults 81 cm and larger [@balazs1980].
 
 Average growth rate between captures is calculated as the change in length (or mass) divided by the time interval in years.\ 
-<!-- GR = (SCL final - SCL initial) / years and/or GR = (biomass final - biomass initial)/ years.\  -->
 Body condition index is computed as $BCI = (kg / SCL^3) \times 10^4$, which is a modified Fulton’s condition index used in numerous Green Turtle studies [@bjorndal2000; @nishizawa2022].\ 
 However, the Fulton’s index assumes isometric growth and does not factor in changing relationships between mass and length as body size changes and growth occurs; therefore, comparing values among different size classes, age classes, or sexes should be done with caution [@peig2010].
-
-
-<!-- Somatic growth rate was compared among 10-y intervals using Kruskal-Wallis and Dunn’s tests.\  -->
-<!-- The Shapiro Wilks test was used to determine normality of distributions.\  -->
-<!-- A Pearson correlation was used for normal distributions and Spearman for non-normal distributions.\  -->
-<!-- A Spearman correlation test was used to assess the relationships between growth rate and SCL for 168 individuals, growth rate and mass for 155 individuals, and mass and SCL for 290 individuals with records of both values.\  -->
-<!-- The patterns of SCL and year for the turtles with 20 or more recaptures were compared. -->
-
 
 **Bayesian Modeling.**---We fit a four-parameter logistic curve with normal error distribution to turtle SCL measurements:
 $$\text{SCL} = A + \frac{B-A}{1+\exp(-e^K(t - t_0))} + N(0,\sigma^2).$$
@@ -337,8 +324,6 @@ All statistical analysis was carried out using the R statistical computing softw
 
 ## Results
 
-
-
 A total of `r n_scl` observations were recorded consisting of at least the date, tag identifier, and either SCL or CCL.\ 
 Of these, `r n_juv` observations were at the juvenile stage of development, `r n_sub` were at the sub-adult stage, and `r n_adlt` were of adult turtles.\ 
 A strong correlation exists between mass (kg) and SCL (cm) in the `r Turtles |> select(Turtle.ID, Date, SCL, Mass_kg) |> drop_na() |> nrow()` observations which also record a mass measurement, see Fig. \@ref(fig:length-mass).\ 
@@ -351,25 +336,13 @@ Classical statistical methods, such as ANOVA and the non-parametric Kruskall-Wal
 However, these test results are of questionable validity, due to the non-independent structure of the longitudinal data.
 Similarly, the body condition index (BCI) appears to vary across decades, see Table \@ref(tab:bciTable). 
 
-Fig. \@ref(fig:gr-vs-size) displays the relationships between the average growth rate and the two size-related observations, mass and SCL. Local polynomial regression trend lines (LOESS) are overlaid, and suggest the presence of the juvenile growth spurt reported by previous studies, displaying a non-monotonic relationship between size and measured growth rates.
+Fig. \@ref(fig:gr-vs-size) displays the relationships between the average growth rate and the two size-related observations, mass and SCL.\ 
+Local polynomial regression trend lines (LOESS) are overlaid, and suggest the presence of the juvenile growth spurt reported by previous studies, displaying a non-monotonic relationship between size and measured growth rates.
 
-<!-- A negative correlation was found between growth rate (cm SCL/y) and SCL (cm) (rho = –0.385, p < 0.001).\  -->
-<!-- In the juvenile size category, average growth rate equaled 2.04 ± 0.13 cm SCL/y and average SCL was 56.11 ± 0.57 cm.\  -->
-<!-- The subadult group average growth rate was 1.79 ± 0.22 cm SCL/y with average SCL 70.0 ± 0.52 cm.\  -->
-<!-- Among adults, the average growth rate was 0.24 ± 0.23 cm SCL/y with an average SCL of 87.50 ± 0.76 cm (Fig. 4).\  -->
-<!-- The best-fit curve is non-linear with a slight rise in the curve evident during the juvenile years.\  -->
-<!-- Additionally, a negative correlation was observed between growth rate (cm SCL/y) and mass (kg) (r = –0.104, p < 0.05) (Fig. 5).\  -->
-<!-- The best-fit trend line shows a non-monotonic curve. -->
-
-Seven Green Turtles were recaptured 20 or more times during the four decades of this study. The SCL measurement history of these turtles is shown in Fig. \@ref(fig:longSeries).\ 
+Seven Green Turtles were recaptured 20 or more times during the four decades of this study.\ 
+The SCL measurement history of these turtles is shown in Fig. \@ref(fig:longSeries).\ 
 The remaining turtle growth histories are generally of a similar qualitative nature to these curves, and are most informative about later phases of development and the asymptotic maximum size of the individual.\ 
 However, a small number of turtles have observation histories extending to earlier times and smaller sizes and contain some information about the left side of the growth curve.\ 
-
-<!-- For all of these turtles, a positive correlation exists between SCL (cm) and years.\  -->
-<!-- For example, Turtle R90 had an initial SCL of 40.4 cm and a final SCL of 66.2 cm (rho = 0.958, p < 0.001).\  -->
-<!-- Turtle 8922 had an initial SCL of 48.7 cm and a final SCL of 73.8 cm (rho = 0.938, p < 0.001).\  -->
-<!-- Turtle F12 had an initial SCL of 63.7 cm and a final SCL of 72.7 cm (rho = 0.867, p < 0.001).\  -->
-<!-- Turtle Q223 had an initial SCL of 50.6 cm and a final SCL of 70.6 cm (r = 0.947, p < 0.001). -->
 
 The hierarchical four-parameter logistic model curves fitted to individual turtles are summarized in Fig. \@ref(fig:fplPlot), and are displayed as 80% prediction bands for new observations.\ 
 The parameter $t_0$ and computed quantity $t_{50}$ for each turtle is used to translate the curves to pass through a common point, when the turtle is estimated to have a 50 cm SCL.\ 
@@ -481,8 +454,9 @@ summarize(Turtles, "mean BCI"=mean(BCI,na.rm=TRUE),
 \newpage
 ## Figures
 
+(ref:punaluu-cap) Study site at Punaluʻu Beach Park, Hawaiʻi Island.\  The top of the photo is oriented approximately north-west and the horizontal extent of the photograph spans approximately 0.25 miles.\  Photo: Spatial Data Analysis and Visualization Lab, University of Hawaiʻi at Hilo.\  Inset: Hawaiʻi Statewide GIS Program.
 
-```{r punaluu, fig.cap="Study site at Punalu'u Beach Park, Hawaiʻi Island. The top of the photo is oriented approximately north-west and the horizontal extent of the photograph spans approximately 0.25 miles. Photo: Andrew Meyer/Spatial Data Analysis and Visualization Lab, University of Hawaiʻi at Hilo. Inset: Hawaii Statewide GIS Program."}
+```{r punaluu, fig.cap="(ref:punaluu-cap)"}
 asp <- knitr::opts_current$get('fig.width') / knitr::opts_current$get('fig.height')
 scale_geom <- formatC(knitr::opts_current$get('fig.width') * knitr::opts_current$get('dpi'), format = "d")
 punaluu <- image_read("G0019695.JPG") 
@@ -502,7 +476,6 @@ ggpunaluu <- punaluu_cropped |>
   image_ggplot() 
 
 ggpunaluu
-#image_ggplot(punaluu_cropped)
 ```
 
 

@@ -17,7 +17,9 @@ jobs:
         run: 'installed.packages()[,c("Package", "Version")]'
         shell: Rscript {0} 
       - name: Render manuscript
-        run: rmarkdown::render("growth_rates.Rmd", bookdown::word_document2(reference_docx="template_doublespace.docx", number_sections=FALSE, clean=FALSE))
+        run: |
+            rmarkdown::render("growth_rates.Rmd", bookdown::word_document2(reference_docx="template_doublespace.docx", number_sections=FALSE, clean=FALSE))
+            rmarkdown::render("growth_rates.Rmd", bookdown::html_document2(number_sections=FALSE, clean=FALSE), params=list(dpi=300))
         shell: Rscript {0}
         continue-on-error: true
       - name: Print dir listing
