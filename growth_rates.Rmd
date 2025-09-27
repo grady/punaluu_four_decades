@@ -15,7 +15,7 @@ params:
 
 *Short Title.*---Coelho et al.---Four Decades: Hawaiian Green Turtle Somatic Growth.
 
-# Long-term Somatic Growth Rates of Hawaiian Green Turtles (_Chelonia mydas_): Insights from Punalu‘u Beach, Hawai‘i Island (1976--2018)
+# Long-term Somatic Growth Rates and a Four-parameter Bayesian Growth Model of Hawaiian Green Turtles (_Chelonia mydas_) at Punalu‘u Beach, Hawai‘i Island (1976--2018)
 
 :::{custom-style="Author"}
 Madisen K. Coelho^1^, Karla J. McDermid^1,5^, Grady Weyenberg^2^, Marc R. Rice^3^, George H. Balazs^4^
@@ -185,14 +185,14 @@ The average annual growth rate based on `r total_growth$n_turtle` individuals wa
 Average growth rates declined 
 from `r decade_growth$gr_mean[1]`\ ±\ (SE)\ `r decade_growth$gr_se[1]`\ cm SCL/year in the 1980s 
 to   `r decade_growth$gr_mean[4]`\ ±\ (SE)\ `r decade_growth$gr_se[4]`\ cm SCL/year in the 2010s.\ 
-A four-parameter Bayesian growth model predicts individual turtle SCL maximum-size asymptotes are drawn from a distribution with mean `r round2(summary(fplfit2)$fixed[1,1])` cm, and standard deviation of `r round2(summary(fplfit2)$rand$Turtle.ID[1,1])` cm.\ 
+A four-parameter Bayesian growth model predicts individual turtle SCL maximum-size asymptotes drawn from a distribution with mean `r round2(summary(fplfit2)$fixed[1,1])` cm, and standard deviation of `r round2(summary(fplfit2)$rand$Turtle.ID[1,1])` cm.\ 
 Punalu‘u Green Turtles followed the "Green Turtle somatic growth model," a size-specific sigmoidal growth rate function characteristic of the "primitive reptilian condition" seen in extant species of Crocodilians, Squamata, land tortoises, and some extinct non-avian dinosaurs.\ 
 Growth trend analyses help develop management strategies and provide comparisons with Green Turtle populations locally and globally.
 :::
 
 ```{r keywords}
 # alphabetize keywords ...
-kws <- "straight carapace length, body condition index, somatic growth, growth model, capture–mark–recapture" |> 
+kws <- "straight carapace length, body condition index, primitive reptilian condition, longitutinal study, non-monotonic growth curve, growth asymptote, juvenile growth spurt, capture–mark–recapture" |> 
   strsplit(", ") |> unlist() |> sort() |> paste(collapse="; ")
 ```
 
@@ -264,7 +264,7 @@ Green Turtles have been captured, weighed, measured, tagged, and released at Pun
 Not only does Punalu‘u have scientific value, but also great cultural significance because it is the site of the legend of supernatural sea turtles and their daughter, a shape-shifting turtle-girl named Kauila, who watched over human children at the shore and lived in the freshwater spring-fed pool dug by her mother [@balazs1994; @pukui1996].\ 
 Now, Punalu‘u Beach Park is a popular sightseeing location for residents and tourists to observe Green Turtles foraging on seaweed or macroalgae (_limu_ in Hawaiian) and basking on the black sand beach.
 
-The primary goal of this study was to analyze 40+ years of Hawaiian Green Turtle tagging data that were recorded at Punalu‘u Beach from 1976 to 2018, thus extending the work of @balazs2004.\ 
+The primary goal of this study was to analyze over 40 years of Hawaiian Green Turtle tagging data that were recorded at Punalu‘u Beach from 1976 to 2018, thus extending the work of @balazs2004.\ 
 Our questions were (1) has the average growth rate of Green Turtles changed over the 40 years at Punalu‘u?;\ 
 (2) does the growth rate for Punalu‘u Green Turtles fit a predictable pattern over their lifetime?,\ 
 and (3) at what age or size do Punalu‘u Green Turtle growth rates slow and approach an asymptote?
@@ -275,20 +275,20 @@ The best-fit model based on growth rates can predict the size at which Green Tur
 
 ## Materials and Methods
 
-Data were collected at Punalu‘u Beach (19.14°N, 155.50°W) on Hawaiʻi Island, an exposed shoreline facing south with a subtidal substratum composed of basalt rock and sand (Fig. \@ref(fig:punaluu)).\ 
-Green Turtles were captured and released in the nearshore waters of Punaluʻu at depths of 2 to 8 m.\ 
-Measurements were recorded by George H. Balazs (National Marine Fisheries Service, Marine Turtle Research Program), assisted by student volunteers from the University of Hawai‘i at Hilo and Hawai‘i Preparatory Academy.\ 
+The study site was Punalu‘u Beach (19.14°N, 155.50°W) on Hawaiʻi Island, an exposed shoreline facing south with a subtidal substratum composed of basalt rock and sand (Fig. \@ref(fig:punaluu)).\ 
+Researchers and student volunteers captured and released Green Turtles in the nearshore waters of Punaluʻu at depths of 2 to 8 m.\ 
+George H. Balazs (National Marine Fisheries Service, Marine Turtle Research Program), assisted by student volunteers from the University of Hawai‘i at Hilo and Hawai‘i Preparatory Academy recorded measurements.\ 
 Sampling occurred at variable intervals from August 1976 to July 2018, sunset to sunrise in the early years, and in recent years, between 1000 and 1600 HST.\ 
 The shift in sampling time was made in response to changes that took place in time-of-day foraging by the turtles [@balazs1996].
 
-Capture methods have evolved over the past four decades, transitioning from the use of tangle nets at night to the current standard protocol of hand-capture by teams of daytime swimmers and snorkelers [@balazs1982; @balazs1994; @balazs2004].\ 
+Capture methods evolved over the past four decades, transitioning from the use of tangle nets at night to the current standard protocol of hand-capture by teams of daytime swimmers and snorkelers [@balazs1982; @balazs1994; @balazs2004].\ 
 For each captured Green Turtle, researchers recorded tag number, date, sex when possible via external examination, straight carapace length (SCL), curved carapace length (CCL), mass (kg), tumor presence, and capture method.\ 
 Straight carapace length is a more accurate measurement for growth rate analysis [@balazs1982; @eguchi2012].\ 
 In instances with no record of SCL, but only CCL measured, the function $SCL = 1.245 + 0.913 \times CCL$ was used to convert CCL to SCL [@chaloupka2008; @dentlinger2024].\ 
-Size standards for Hawaiian Green Turtles were used: juveniles range from post-hatchling to 65 cm SCL, subadults 65 to 81 cm SCL, and adults 81 cm and larger [@balazs1980].
+Size standards for Hawaiian Green Turtles were the following: juveniles range from post-hatchling to 65 cm SCL, subadults 65 to 81 cm SCL, and adults 81 cm and larger [@balazs1980].
 
-Average growth rate between captures is calculated as the change in length (or mass) divided by the time interval in years.\ 
-Body condition index is computed as $BCI = (kg / SCL^3) \times 10^4$, which is a modified Fulton’s condition index used in numerous Green Turtle studies [@bjorndal2000; @nishizawa2022].\ 
+We calculated average growth rate between captures as the change in length (or mass) divided by the time interval in years.\ 
+We computed body condition index as $BCI = (kg / SCL^3) \times 10^4$, which is a modified Fulton’s condition index used in numerous Green Turtle studies [@bjorndal2000; @nishizawa2022].\ 
 However, the Fulton’s index assumes isometric growth and does not factor in changing relationships between mass and length as body size changes and growth occurs; therefore, comparing values among different size classes, age classes, or sexes should be done with caution [@peig2010].
 
 **Bayesian Modeling.**---We fit a four-parameter logistic curve with normal error distribution to turtle SCL measurements:
@@ -298,29 +298,29 @@ The parameter $K$ is a logistic growth rate expressed on the logarithmic scale.\
 Parameter $t_0$ represents the time at which the size is halfway between $A$ and $B$, and captures information about the unknown date of recruitment for the turtle.\ 
 The error terms with variance $\sigma^2$ capture the deviations of turtle growth from the ideal curve, as well as errors in the measurement process.
 
-Hierarchical structure was added to the model, allowing allowing all parameters except $\sigma^2$ to vary by individual.\ 
+Hierarchical structure added to the model, allowed all parameters except $\sigma^2$ to vary by individual.\ 
 The size and growth-rate parameters are modeled as independent draws from Normally-distributed population-level hyper-parameter distributions.\ 
-Conversely, the time-shift parameters $t_0$ are not given this extra level of structure, as recruitment is assumed to be a approximately-Poisson process.
+Conversely, the time-shift parameters $t_0$ are not given this extra level of structure, because recruitment is assumed to be a approximately-Poisson process.
 
-Differentiating the model growth curve above with respect to time yields an expression for the instantaneous growth rate
+Differentiating the model growth curve above with respect to time yields an expression for the instantaneous growth rate:
 $$GR = \frac{B-A}{2} \cdot \frac{e^K}{1+\cosh(e^K(t-t_0))}$$
 This expression can be used to compute estimated instantaneous growth rates in the natural units at any point in time along the logistic growth curve.\ 
 In particular, the growth rate is maximized when $t = t_0$ and the SCL is halfway between the asymptotic values $A$ and $B$.\ 
 This maximum instantaneous growth rate is $(B-A) \cdot e^K / 4$.
 
 As the half-grown size $(A+B)/2$ will vary by turtle, the parameter $t_0$ is difficult to interpret directly.\ 
-Therefore we also compute a derived quantity $t_{50}=t_0 +e^{-K}\log((50-A)/(B-50))$, which is the time at which the turtle is expected to have a 50 cm SCL.
+Therefore, we also computed a derived quantity $t_{50}=t_0 +e^{-K}\log((50-A)/(B-50))$, which is the time at which the turtle is expected to have a 50 cm SCL.
 
-The Stan Hamiltonian Monte Carlo sampling engine [@rstan] was used to carry out Bayesian inference on all turtles with SCL data from at least 4 captures and observed SCL change of at least 5 cm.\ 
-Parameters were given moderately-informative prior distributions that constrain parameters within broadly plausible ranges.\ 
-The population-level size-at-recruitment parameter $A$ was assigned a Normal prior with mean and standard deviation both set to 20 cm.\ 
-The population-level full-size parameter $B$ was assigned a Normal prior with mean 70 cm and standard deviation 20 cm.\ 
-The population-level logarithmic growth-rate parameter $K$ was given a mean-zero normal prior with standard deviation 2.
+We used the Stan Hamiltonian Monte Carlo sampling engine [@rstan] to carry out Bayesian inference on all turtles with SCL data from at least four captures and observed SCL change of at least 5 cm.\ 
+We gave parameters moderately-informative prior distributions that constrain parameters within broadly plausible ranges.\ 
+We assigned the population-level size-at-recruitment parameter $A$ a Normal prior with mean and standard deviation both set to 20 cm.\ 
+We assigned the population-level full-size parameter $B$ a Normal prior with mean 70 cm and standard deviation 20 cm.\ 
+We gave the population-level logarithmic growth-rate parameter $K$ a mean-zero normal prior with standard deviation 2.
 
-The time-shift parameters $t_0$ were given a heavy-tailed t-distribution with 3 degrees of freedom and a scale parameter of 20 years.\ 
+We gave the time-shift parameters $t_0$ a heavy-tailed t-distribution with 3 degrees of freedom and a scale parameter of 20 years.\ 
 This prior constrains turtle ages to plausible values, while remaining relatively uninformative over the range of most-reasonable years.
 
-All statistical analysis was carried out using the R statistical computing software [@rcore].
+All statistical analysis used the R statistical computing software [@rcore].
 
 ## Results
 
@@ -331,9 +331,9 @@ A total of `r n_turtles` Green Turtles were captured between `r start_year` and 
 Of the `r n_turtles` Green Turtles sampled, `r n_turtles - n_recap` were never recaptured, `r n_recap` were recaptured at least once, and of those, `r n_recap2` were captured three or more times.\ 
 The highest average SCL growth rates recorded are presented in Table \@ref(tab:topGR).\ 
 
-Observed average growth rates are summarized across 10-year intervals in Fig. \@ref(fig:grYear).\ 
-Classical statistical methods, such as ANOVA and the non-parametric Kruskall-Wallace test suggest highly-significant differences in the average growth rates across the decades.\ 
-However, these test results are of questionable validity, due to the non-independent structure of the longitudinal data.
+Observed average growth rates are summarized among 10-year intervals in Fig. \@ref(fig:grYear).\ 
+Classical statistical methods, such as ANOVA and the non-parametric Kruskall-Wallace test suggest highly-significant differences in the average growth rates among the decades.\ 
+However, these test results are of questionable validity because of the non-independent structure of the longitudinal data.
 Similarly, the body condition index (BCI) appears to vary across decades, see Table \@ref(tab:bciTable). 
 
 Fig. \@ref(fig:gr-vs-size) displays the relationships between the average growth rate and the two size-related observations, mass and SCL.\ 
@@ -352,16 +352,20 @@ Individual turtles have maximum size parameters that vary about this population 
 The minimum size parameters $A$ are much less informed by the data, with a population level mean estimated to be `r round2(summary(fplfit2)$fixed[3,1])` cm, credible interval `r round2(summary(fplfit2)$fixed[3,3])`--`r round2(summary(fplfit2)$fixed[3,4])` cm.\ 
 Individual variation is estimated to have standard deviation `r round2(summary(fplfit2)$rand$Turtle.ID[3,1])` cm, credible interval `r round2(summary(fplfit2)$rand$Turtle.ID[3,3])`--`r round2(summary(fplfit2)$rand$Turtle.ID[3,4])` cm.\ 
 
-For the growth-rate parameter $K$, population level mean is estimated to be `r round2(summary(fplfit2)$fixed[2,1])`, credible interval `r round2(summary(fplfit2)$fixed[2,3])`--(`r round2(summary(fplfit2)$fixed[2,4])`).\ 
+For the growth-rate parameter $K$, population level mean is estimated to be `r round2(summary(fplfit2)$fixed[2,1])`, credible interval `r round2(summary(fplfit2)$fixed[2,3])` to `r round2(summary(fplfit2)$fixed[2,4])`.\ 
 Individual variation of this parameter is estimated to have standard deviation `r round2(summary(fplfit2)$rand$Turtle.ID[2,1])` about the population mean, credible interval `r round2(summary(fplfit2)$rand$Turtle.ID[2,3])`--`r round2(summary(fplfit2)$rand$Turtle.ID[2,4])`.\ 
 This dimensionless parameter is difficult to interpret directly, but the supplementary material contains an exported R object with all posterior draws, which can be used to compute more easily-interpreted model properties, such as the instantaneous growth rate curves shown in Fig. \@ref(fig:gr-plot).\ 
+The estimated instantaneous growth rate curves for all 51 turtles used in model fitting show variation with the highest rate occurring in the 1980s.\ 
+Using population-level mean parameter values, the instantaneous growth rate curve decreases steeply after reaching its maximum.\
 
 Fig. \@ref(fig:t50-vs-B) displays relationships at the individual level between key model properties and the estimated year in which the turtle is predicted to have a 50 cm SCL.
+
+Standard diagnostic metrics from the STAN sampling engine are consistent with well-mixed sample chains, and do not show evidence of trouble converging to the posterior stationary distribution.
 
 ## Discussion
 
 This study documents the growth rates based on straight carapace length (SCL) and body mass of Hawaiian Green Turtles at Punalu‘u Beach on Hawai‘i Island from 1976 to 2018 and contributes to a growing body of literature on sea turtle demographic patterns.\ 
-The Punalu‘u Green Turtles followed the “Green Turtle somatic growth model” of @bjorndal2000, and showed a size-specific growth rate function resembling a sigmoidal curve (Figs. 6 and 7), similar to growth rate patterns documented in other hard-shelled sea turtles [@chaloupka1997a; @chaloupka1997b; @turner2022; @baldi2023; @mortimer2025].\ 
+The Punalu‘u Green Turtles followed the “Green Turtle somatic growth model” of @bjorndal2000, and showed a size-specific growth rate function resembling a sigmoidal curve seen in Fig. \@ref(fig:fplPlot), similar to growth rate patterns documented in other hard-shelled sea turtles [@chaloupka1997a; @chaloupka1997b; @turner2022; @baldi2023; @mortimer2025].\ 
 This sea turtle somatic growth model is similar to the “primitive reptilian condition” [@erickson2007] in which growth rate slows after a period of rapid juvenile growth and sexual maturity is reached as the organism approaches adult size, that has been described for extant species of alligators, crocodiles, snakes, lizards, and land tortoises, as well as for extinct non-avian dinosaurs [@erickson2001; @erickson2007; @lee2013; @edmonds2020; @edmonds2021].\ 
 However, this typical “reptilian growth model” demonstrating long generation times and relatively slow rates of growth even during the juvenile period, was not apparent in the Late Cretaceous sea turtle, _Protostega gigas_ (~2.0 m SCL), second in size only to _Archelon_.\ 
 _Protostega_ displayed sustained rapid growth especially early in ontogeny, large adult size, and sexual maturity within 10 years—characteristics shared with extant Leatherback Turtles (_Dermochelys coriacea_) [@price2004; @zug1996; @wilson2023] and extinct saurischian dinosaurs, e.g. _Tyrannosaurus rex_ [@lee2008; @padian2013]—but not Green Turtles nor any other living sea turtles in the family Cheloniidae.
@@ -370,33 +374,34 @@ Over the 40+ years at Punalu‘u, the average growth rate for all Green Turtles 
 The mean Green Turtle growth rate at Punalu‘u, listed as Kaʻū (the district of Punalu‘u) by @balazs1982 was 0.44 cm SCL/month or 5.28 cm SCL/y; however, this rather high value was based on only four turtles measured at an interval of 7.5--17.5 months.\ 
 Perhaps these four Green Turtles were experiencing their juvenile growth spurt.\ 
 Another analysis of Hawaiian Green Turtle data projected an average growth rate of 3.8 cm SCL/y and the age of sexual maturity as 23 years for Hawaiian Green Turtles [@vanhoutan2014].\ 
-Using skeletochronology, @murakawa2018 calculated mean growth rates of 1.66−(-2.05) cm SCL/y for 40--80 cm SCL Hawaiian Green Turtles, similar to @zug2002 skeltochronology-derived mean growth rates of 2.1−(-2.3) cm SCL/y for Hawaiian Green Turtles.\ 
+Using skeletochronology, @murakawa2018 calculated mean growth rates of 1.66--2.05 cm SCL/y for 40--80 cm SCL Hawaiian Green Turtles, similar to @zug2002 skeltochronology-derived mean growth rates of 2.1--2.3 cm SCL/y for Hawaiian Green Turtles.\ 
 The methodology used, the sample size, the size of turtles sampled, and the interval of measurements may contribute to the variation among results in these studies.\ 
 Osteohistological measurements of cyclical growth marks can be a powerful tool to determine bone growth in sea turtles and to corroborate mark-recapture data, but not every researcher has access to turtle tissue or the expertise to process the samples.\ 
 Thus, long-term mark-recapture studies remain extremely valuable for growth rate analyses, maturity estimates, and understanding of turtle population dynamics.\ 
-This long-term, longitudinal study included 186 Green Turtles that were recaptured at least once, and of those, 98 that were captured three or more times.\ 
+This long-term, longitudinal study included 186 Green Turtles that were recaptured at least once, and of those, 127 that were captured three or more times.\ 
+Seven Green Turtles were recaptured 20 or more times during the four decades of this study.\ 
 Repeatedly recaptured turtles over decades are the benchmark of excellence in growth rate research.\ 
 Short-term studies with data primarily on immature Green Turtles often show high average growth rates; whereas, studies, such as this long-term study at Punalu‘u, that include measurements of larger turtles whose growth has slowed show lower average growth rates.
 
 The results of this study at Punalu‘u can be compared to those from other Green Turtle populations.\ 
-In _Thalassia testudinum_ seagrass meadows in Union Creek, Bahamas, Green Turtle growth rates over an 18 y period ranged from 0.1 to 10.8 cm SCL/y with an average of 4.2 cm SCL/y [@bjorndal2000], higher than the average rate (1.07 cm SCL/y) reported in this study at Punaluʻu Beach.\ 
+In _Thalassia testudinum_ seagrass meadows in Union Creek, Bahamas, Green Turtle growth rates over an 18 y period ranged from 0.1 to 10.8 cm SCL/y with an average of 4.2 cm SCL/y [@bjorndal2000], higher than the average rate (1.16 cm SCL/y) reported in this study at Punaluʻu Beach.\ 
 Juvenile, immature Green Turtles at several sites in Florida [@mendonca1981; @kubis2009] also displayed higher growth rates than Punaluʻu Green Turtles.\ 
 However, in the Galápagos Islands, Green Turtle average growth rates were generally lower (0.03--1.6 cm SCL/y) than Hawaiian Green Turtle growth rates in this study [@green1993; @zarate2015].\ 
 These comparisons underscore the conclusion that Green Turtle growth rates vary among populations at different geographical locations that have been documented in other studies [@balazs1982; @balazs2004; @chaloupka2004; @kubis2009].\ 
 Slower growth observed in Punalu‘u Green Turtles compared to the Bahamas and Florida Green Turtles raises important questions about habitat quality and/or resource availability that could influence growth rates [@vanhoutan2014].\ 
 Factors such as food type (seagrass vs. macroalgae), food availability, and food quality could be affecting Green Turtle growth at the Punalu‘u foraging ground.\ 
-Furthermore, seagrass and macroalgal populations can be impacted by environmental conditions such as water quality or sea surface temperature.
+Furthermore, seagrass and macroalgal populations can be impacted by environmental conditions, such as water quality or sea surface temperature.
 
-In this study at Punaluʻu, during the 1980s, the average length-based Green Turtle growth rate was higher than growth rates in any other 10-y interval measured (Fig. 3).\ 
+In this study at Punaluʻu, during the 1980s, the average length-based Green Turtle growth rate was higher than growth rates in any other 10-y interval measured (Fig. \@ref(fig:grYear)).\ 
 These higher Green Turtle growth rates observed in the 1980s may reflect lower Green Turtle densities at Punaluʻu, resulting in less competition for food and more favorable foraging conditions, or the fact that more juvenile turtles in their growth spurt years were sampled in the 1980s at Punaluʻu.\ 
 Growth rates are key indicators of habitat quality and overall population health, influenced by environmental factors such as temperature, diet, and turtle density [@bjorndal2000; @zarate2015].\ 
 Similar trends have been recorded in the Chagos Archipelago, where increasing Hawksbill Turtle density over time was linked to declining growth, suggesting a density-dependent effect [@mortimer2025].\ 
 The increase in population of Green Turtles in the Hawaiian Islands [@balazs2004] following the ban on commercial harvesting in 1974 by the State of Hawaii and then in 1978 under the US Endangered Species Act may be contributing to the observed decline in growth rates and possible achievement of Green Turtle carrying capacity at some foraging sites [@wabnitz2010].
 
-Green Turtles at Punalu‘u displayed a non-linear, non-monotonic growth, dome-shaped length-based growth curve (Fig. 4) with a gentle growth spurt in juvenile turtles (40--60 cm SCL), in contrast to the more prominent increase in immature turtle growth rates followed by a steep growth rate decline for larger turtles (>60 cm SCL) reported in other Green Turtle populations [@green1993; @balazs1994; @limpus1997; @seminooff2002; @balazs2004; @chaloupka2004; @chaloupka2005; @kubis2009; @zarate2015; @labrada2017].\ 
+Green Turtles at Punalu‘u displayed a non-linear, non-monotonic growth, dome-shaped length-based growth curve (Fig. \@ref(fig:gr-vs-size)) with a gentle growth spurt in juvenile turtles (40--60 cm SCL), in contrast to the more prominent increase in immature turtle growth rates followed by a steep growth rate decline for larger turtles (>60 cm SCL) reported in other Green Turtle populations [@green1993; @balazs1994; @limpus1997; @seminooff2002; @balazs2004; @chaloupka2004; @chaloupka2005; @kubis2009; @zarate2015; @labrada2017].\ 
 Elsewhere in the Hawaiian Archipelago, Green Turtle growth rate has been reported to peak at 50--53 cm SCL (18--23 kg) or about 13–-19 years old, except at Midway Atoll where the increase in growth rate starts later at 65 cm SCL [@balazs2004].\ 
 @murakawa2018 described “growth spurts” in Hawaiian Green Turtle bone development that occurred in males 50--59.9 cm SCL and in females 70--79.9 cm SCL.\ 
-Growth rates in Caribbean Green Turtles begin to decline after turtles reach 60 cm SCL [@labrada2017], while for Florida Green Turtles, this decline occurs earlier, around 50 to 55 cm SCL [@kubis2009].\ 
+Growth rates in Caribbean Green Turtles begin to decline after turtles reach 60 cm SCL [@labrada2017], while for Florida Green Turtles, this decline occurs earlier, around 50--55 cm SCL [@kubis2009].\ 
 Thus, although populations of Green Turtles worldwide follow the Green Turtle somatic growth model characterized by a size-specific growth rate function, different populations show different average growth rates, as well as different timing of the growth spurt in immature turtles which could be influenced by food availability, food quality, sea surface temperature, and possibly reproductive hormone levels during gonad development [@balazs2004; @murakawa2018].
 
 The average body condition index (BCI) for Green Turtles at Punaluʻu was 1.40 ± (SE) 0.01.\ 

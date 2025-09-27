@@ -25,7 +25,7 @@ jobs:
       - name: Print dir listing
         run: ls -l
       - name: Move figures
-        run: mv growth_rate_files figures && mv figures/figure-docx figures/92dpi && mv figures/figure-html figures/300dpi
+        run: mv growth_rates_files figures && mv figures/figure-docx figures/92dpi && mv figures/figure-html figures/300dpi
       - run: git archive -o growth_rates.zip --format zip HEAD
       - name: Store artifacts
         uses: actions/upload-artifact@v4
