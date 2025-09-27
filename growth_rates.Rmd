@@ -370,7 +370,7 @@ This sea turtle somatic growth model is similar to the “primitive reptilian co
 However, this typical “reptilian growth model” demonstrating long generation times and relatively slow rates of growth even during the juvenile period, was not apparent in the Late Cretaceous sea turtle, _Protostega gigas_ (~2.0 m SCL), second in size only to _Archelon_.\ 
 _Protostega_ displayed sustained rapid growth especially early in ontogeny, large adult size, and sexual maturity within 10 years—characteristics shared with extant Leatherback Turtles (_Dermochelys coriacea_) [@price2004; @zug1996; @wilson2023] and extinct saurischian dinosaurs, e.g. _Tyrannosaurus rex_ [@lee2008; @padian2013]—but not Green Turtles nor any other living sea turtles in the family Cheloniidae.
 
-Over the 40+ years at Punalu‘u, the average growth rate for all Green Turtles that were captured, tagged, and recaptured was 1.16 ± (SE) 0.05 cm SCL/y, which is within the range of growth rates of 0 to 2.5 cm SCL/y reported from Punalu‘u based on mark-recapture data from 106 Green Turtles from 1976--2000 [@balazs2004].\ 
+Over the 40+ years at Punalu‘u, the average growth rate for all Green Turtles that were captured, tagged, and recaptured was `r total_growth$gr_mean`\ ±\ (SE)\ `r total_growth$gr_se`\ cm SCL/y, which is within the range of growth rates of 0 to 2.5 cm SCL/y reported from Punalu‘u based on mark-recapture data from 106 Green Turtles from 1976--2000 [@balazs2004].\ 
 The mean Green Turtle growth rate at Punalu‘u, listed as Kaʻū (the district of Punalu‘u) by @balazs1982 was 0.44 cm SCL/month or 5.28 cm SCL/y; however, this rather high value was based on only four turtles measured at an interval of 7.5--17.5 months.\ 
 Perhaps these four Green Turtles were experiencing their juvenile growth spurt.\ 
 Another analysis of Hawaiian Green Turtle data projected an average growth rate of 3.8 cm SCL/y and the age of sexual maturity as 23 years for Hawaiian Green Turtles [@vanhoutan2014].\ 
@@ -384,7 +384,7 @@ Repeatedly recaptured turtles over decades are the benchmark of excellence in gr
 Short-term studies with data primarily on immature Green Turtles often show high average growth rates; whereas, studies, such as this long-term study at Punalu‘u, that include measurements of larger turtles whose growth has slowed show lower average growth rates.
 
 The results of this study at Punalu‘u can be compared to those from other Green Turtle populations.\ 
-In _Thalassia testudinum_ seagrass meadows in Union Creek, Bahamas, Green Turtle growth rates over an 18 y period ranged from 0.1 to 10.8 cm SCL/y with an average of 4.2 cm SCL/y [@bjorndal2000], higher than the average rate (1.16 cm SCL/y) reported in this study at Punaluʻu Beach.\ 
+In _Thalassia testudinum_ seagrass meadows in Union Creek, Bahamas, Green Turtle growth rates over an 18 y period ranged from 0.1 to 10.8 cm SCL/y with an average of 4.2 cm SCL/y [@bjorndal2000], higher than the average rate (`r total_growth$gr_mean`\ cm SCL/y) reported in this study at Punaluʻu Beach.\ 
 Juvenile, immature Green Turtles at several sites in Florida [@mendonca1981; @kubis2009] also displayed higher growth rates than Punaluʻu Green Turtles.\ 
 However, in the Galápagos Islands, Green Turtle average growth rates were generally lower (0.03--1.6 cm SCL/y) than Hawaiian Green Turtle growth rates in this study [@green1993; @zarate2015].\ 
 These comparisons underscore the conclusion that Green Turtle growth rates vary among populations at different geographical locations that have been documented in other studies [@balazs1982; @balazs2004; @chaloupka2004; @kubis2009].\ 
@@ -461,7 +461,7 @@ summarize(Turtles, "mean BCI"=mean(BCI,na.rm=TRUE),
 
 (ref:punaluu-cap) Study site at Punaluʻu Beach Park, Hawaiʻi Island.\  The top of the photo is oriented approximately north-west and the horizontal extent of the photograph spans approximately 0.25 miles.\  Photo: Spatial Data Analysis and Visualization Lab, University of Hawaiʻi at Hilo.\  Inset: Hawaiʻi Statewide GIS Program.
 
-```{r punaluu, fig.cap="(ref:punaluu-cap)", warning=FALSE}
+```{r punaluu, fig.cap="(ref:punaluu-cap)", warning=FALSE, fig.height=5}
 asp <- knitr::opts_current$get('fig.width') / knitr::opts_current$get('fig.height')
 scale_geom <- formatC(knitr::opts_current$get('fig.width') * knitr::opts_current$get('dpi'), format = "d")
 punaluu <- image_read("G0019695.JPG") 
@@ -469,7 +469,6 @@ crop_geom <- with(image_info(punaluu), paste0(height, "x", round(height/asp), "+
 punaluu_cropped <- punaluu |> 
   image_rotate(-90) |> 
   image_crop(crop_geom)
-#punaluu_cropped
 
 hawaii <- image_read("HawaiiIsland.png") |> image_border("white") |> 
   image_composite(image_blank(50,50) |> image_border("white"), offset="+485+860") |> 
@@ -477,7 +476,6 @@ hawaii <- image_read("HawaiiIsland.png") |> image_border("white") |>
 
 ggpunaluu <- punaluu_cropped |> 
   image_composite(hawaii , offset = "+25+25") |> 
-  #image_scale(scale_geom) |> 
   image_ggplot() 
 
 ggpunaluu
