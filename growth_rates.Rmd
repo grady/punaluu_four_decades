@@ -355,7 +355,7 @@ Individual variation is estimated to have standard deviation `r round2(summary(f
 For the growth-rate parameter $K$, population level mean is estimated to be `r round2(summary(fplfit2)$fixed[2,1])`, credible interval `r round2(summary(fplfit2)$fixed[2,3])` to `r round2(summary(fplfit2)$fixed[2,4])`.\ 
 Individual variation of this parameter is estimated to have standard deviation `r round2(summary(fplfit2)$rand$Turtle.ID[2,1])` about the population mean, credible interval `r round2(summary(fplfit2)$rand$Turtle.ID[2,3])`--`r round2(summary(fplfit2)$rand$Turtle.ID[2,4])`.\ 
 This dimensionless parameter is difficult to interpret directly, but the supplementary material contains an exported R object with all posterior draws, which can be used to compute more easily-interpreted model properties, such as the instantaneous growth rate curves shown in Fig. \@ref(fig:gr-plot).\ 
-The estimated instantaneous growth rate curves for all 51 turtles used in model fitting show variation with the highest rate occurring in the 1980s.\ 
+The estimated instantaneous growth rate curves for all 51 turtles used in model fitting show variation with the highest rate occurring in the 1980s.\
 Using population-level mean parameter values, the instantaneous growth rate curve decreases steeply after reaching its maximum.\
 
 Fig. \@ref(fig:t50-vs-B) displays relationships at the individual level between key model properties and the estimated year in which the turtle is predicted to have a 50 cm SCL.
@@ -374,7 +374,7 @@ Over the 40+ years at Punalu‘u, the average growth rate for all Green Turtles 
 The mean Green Turtle growth rate at Punalu‘u, listed as Kaʻū (the district of Punalu‘u) by @balazs1982 was 0.44 cm SCL/month or 5.28 cm SCL/y; however, this rather high value was based on only four turtles measured at an interval of 7.5--17.5 months.\ 
 Perhaps these four Green Turtles were experiencing their juvenile growth spurt.\ 
 Another analysis of Hawaiian Green Turtle data projected an average growth rate of 3.8 cm SCL/y and the age of sexual maturity as 23 years for Hawaiian Green Turtles [@vanhoutan2014].\ 
-Using skeletochronology, @murakawa2018 calculated mean growth rates of 1.66--2.05 cm SCL/y for 40--80 cm SCL Hawaiian Green Turtles, similar to @zug2002 skeltochronology-derived mean growth rates of 2.1--2.3 cm SCL/y for Hawaiian Green Turtles.\ 
+Using skeletochronology, @murakawa2018 calculated mean growth rates of 1.66--2.05 cm SCL/y for 40--80 cm SCL Hawaiian Green Turtles, similar to @zug2002 skeletochronology-derived mean growth rates of 2.1--2.3 cm SCL/y for Hawaiian Green Turtles.\ 
 The methodology used, the sample size, the size of turtles sampled, and the interval of measurements may contribute to the variation among results in these studies.\ 
 Osteohistological measurements of cyclical growth marks can be a powerful tool to determine bone growth in sea turtles and to corroborate mark-recapture data, but not every researcher has access to turtle tissue or the expertise to process the samples.\ 
 Thus, long-term mark-recapture studies remain extremely valuable for growth rate analyses, maturity estimates, and understanding of turtle population dynamics.\ 
@@ -461,7 +461,7 @@ summarize(Turtles, "mean BCI"=mean(BCI,na.rm=TRUE),
 
 (ref:punaluu-cap) Study site at Punaluʻu Beach Park, Hawaiʻi Island.\  The top of the photo is oriented approximately north-west and the horizontal extent of the photograph spans approximately 0.25 miles.\  Photo: Spatial Data Analysis and Visualization Lab, University of Hawaiʻi at Hilo.\  Inset: Hawaiʻi Statewide GIS Program.
 
-```{r punaluu, fig.cap="(ref:punaluu-cap)"}
+```{r punaluu, fig.cap="(ref:punaluu-cap)", warning=FALSE}
 asp <- knitr::opts_current$get('fig.width') / knitr::opts_current$get('fig.height')
 scale_geom <- formatC(knitr::opts_current$get('fig.width') * knitr::opts_current$get('dpi'), format = "d")
 punaluu <- image_read("G0019695.JPG") 
