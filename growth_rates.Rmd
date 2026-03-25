@@ -24,8 +24,8 @@ Madisen K. Coelho^1^, Karla J. McDermid^1,5^, Grady Weyenberg^2^, Marc R. Rice^3
 :::{custom-style="Body Text 2"}
 ^1^Department of Marine Science, University of Hawaiʻi at Hilo, Hilo, Hawaii, USA  
 ^2^Department of Mathematics, University of Hawaiʻi at Hilo, Hilo, Hawaii, USA  
-^3^Sea Turtle Research Program, Hawai‘i Preparatory Academy, Kamuela, Hawaii 96743, USA  
-^4^Honu Services of Oceania, Honolulu, Hawaii, USA  
+^3^Sea Turtle Research Program, Hawai‘i Preparatory Academy, Kamuela, Hawaii, USA  
+^4^Golden Honu Services of Oceania, Honolulu, Hawaii, USA  
 ^5^Corresponding author, e-mail: mcdermid@hawaii.edu
 :::
 
@@ -421,7 +421,7 @@ Large, mature Punaluʻu-tagged Green Turtles foraging on other islands or nestin
 Growth rate pattern analyses of Hawaiian Green Turtles at specific foraging sites from the time of their recruitment at nearshore habitats to nesting are critical in determining population demography, conservation efforts, and management policies because size matters—sea turtle body size is positively correlated with survival, sexual maturity, mating success, reproductive output, and fitness.\ 
 The future of Green Turtles in the Hawaiian Islands depends on their growth rates and body size.
 
-*Acknowledgements.*---We thank those who have helped make this research possible: student volunteers from the University of Hawai‘i at Hilo who helped capture and release turtles, the Marine Turtle Biology and Assessment Program of NOAA’s Pacific Islands Fisheries Science Center, Olivia Jarvis for sharing her Marine Option Program project, as well as Jason Turner, Walter Dudley, Leon Hallacher, John Coney, Lisa Parr, and Matt Connelly of UH Hilo, Thierry Work of USGS, Laura Jim and Hawai‘i Preparatory Academy students, and Puna community members: Jeanette and Arnold Howard, and Guy and Julie Enriques.
+*Acknowledgements.*---We thank those who have helped make this research possible: student volunteers from the University of Hawai‘i at Hilo who helped capture and release turtles, the Marine Turtle Biology and Assessment Program of NOAA’s Pacific Islands Fisheries Science Center, Olivia Jarvis for sharing her Marine Option Program project, as well as Jason Turner, Walter Dudley, Leon Hallacher, John Coney, Lisa Parr, and Matt Connelly of UH Hilo, Thierry Work of USGS, Laura Jim and Hawai‘i Preparatory Academy students, and Kaʻū community members: Jeanette and Arnold Howard, and Guy and Julie Enriques.
 
 ## Literature Cited
 
