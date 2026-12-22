@@ -4,6 +4,8 @@ jobs:
   knit:
     runs-on: ubuntu-latest
     steps:
+      - name: Configure Fast APT Mirror
+        uses: vegardit/fast-apt-mirror.sh@v1    
       - uses: actions/checkout@v3
       - name: Disable man-db update
         run: 'echo "set man-db/auto-update false" | sudo debconf-communicate && sudo dpkg-reconfigure man-db'
