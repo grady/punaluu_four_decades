@@ -1,16 +1,16 @@
 ---
 output:
-  bookdown::word_document2: 
-    reference_docx: "template_doublespace.docx"
+  bookdown::html_document2: 
     number_sections: false
     clean: false
-  bookdown::html_document2: 
+  bookdown::word_document2: 
+    reference_docx: "template_doublespace.docx"
     number_sections: false
     clean: false
 bibliography: turtles.bib
 csl: herpetological-conservation-and-biology.csl
 params:
-  dpi: 92
+  dpi: 300
 ---
 
 *Short Title.*---Coelho et al.---Four Decades: Hawaiian Green Turtle Somatic Growth.
@@ -49,6 +49,9 @@ library(tibble)
 library(forcats)
 library(ggdist)
 library(magick)
+library(sf)
+library(ggplot2)
+library(rnaturalearth)
 #'brms,tidybayes,xfun,ggplot2,flextable,dplyr,tidyr,lubridate,tibble,forcats,ggdist,magick' |> 
 #  strsplit(',\\s*') |> unlist() |> xfun::pkg_attach()
 
@@ -504,9 +507,7 @@ summarize(Turtles, "mean BCI"=mean(BCI,na.rm=TRUE),
 \newpage
 ## Figures
 
-(ref:punaluu-cap) Study site at Punaluʻu Beach Park, Hawaiʻi Island (19.14°N, 155.50°W).\  The top of the photo is oriented approximately north-west and the horizontal extent of the photograph spans approximately 0.25 miles.\  Photo: Spatial Data Analysis and Visualization Lab, University of Hawaiʻi at Hilo.\  Inset: Hawaiʻi Statewide GIS Program.
-
-```{r punaluu, fig.cap="(ref:punaluu-cap)", warning=FALSE, fig.height=5}
+```{r punaluu-setup, include=FALSE}
 asp <- knitr::opts_current$get('fig.width') / knitr::opts_current$get('fig.height')
 scale_geom <- formatC(knitr::opts_current$get('fig.width') * knitr::opts_current$get('dpi'), format = "d")
 punaluu <- image_read("G0019695.JPG") 
@@ -518,9 +519,101 @@ punaluu_cropped <- punaluu |>
 hawaii <- image_read("HawaiiIsland.png") |> image_border("white") |> 
   image_composite(image_blank(50,50) |> image_border("white"), offset="+485+860") |> 
   image_scale(geometry = "80%x80%")
+```
+
+(ref:punaluu-cap) Study site at Punaluʻu Beach Park, Hawaiʻi Island (19.14°N, 155.50°W).\  The top of the photo is oriented approximately north-west and the horizontal extent of the photograph spans approximately 0.25 miles.\  Photo: Spatial Data Analysis and Visualization Lab, University of Hawaiʻi at Hilo.\  Inset: Hawaiʻi Statewide GIS Program.
+
+```{r punaluu, fig.cap="(ref:punaluu-cap)", warning=FALSE, fig.height=5}
+
+
+ortho_crs <- "+proj=ortho +lat_0=23.5 +lon_0=-166.5 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs"
+
+world_sf <- ne_countries(scale = "medium", returnclass = "sf")
+
+globe_center <- st_sfc(st_point(c(-166.5, 23.5)), crs = 4326) |>
+  st_transform(ortho_crs)
+globe_circle <- st_buffer(globe_center, dist = 6371000)
+
+# Major Northwestern Hawaiian Islands & Atolls 
+atolls_df <- data.frame(
+  name = c(
+    "Kure Atoll", "Midway Atoll", "Pearl & Hermes",
+    "Lisianski", "Laysan", "Maro Reef",
+    "French Frigate Shoals", "Necker (Mokumanamana)", "Nihoa"
+  ),
+  lon = c(
+    -178.33, -177.37, -175.83,
+    -173.97, -171.73, -170.58,
+    -166.28, -164.70, -161.92
+  ),
+  lat = c(
+    28.42, 28.21, 27.83,
+    26.07, 25.77, 25.42,
+    23.87, 23.57, 23.06
+  )
+)
+
+atolls_sf <- st_as_sf(atolls_df, coords = c("lon", "lat"), crs = 4326) |>
+  st_transform(ortho_crs)
+
+
+# 1. Orthographic projection centered over the North Pacific
+ortho_crs <- "+proj=ortho +lat_0=23.5 +lon_0=-166.5 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs"
+# 2. Load world coastlines and ocean disc
+world_sf <- ne_countries(scale = "medium", returnclass = "sf")
+
+globe_center <- st_sfc(st_point(c(-166.5, 23.5)), crs = 4326) |>
+  st_transform(ortho_crs)
+globe_circle <- st_buffer(globe_center, dist = 6371000)
+
+# 3. Marker coordinates for the main image (Southeast coast of Hawaiʻi / Big Island)
+marker_coords <- st_sfc(st_point(c(-155.3, 19.13)), crs = 4326) |>
+  st_transform(ortho_crs) |>
+  st_coordinates()
+
+# Arrow tail offset to the southeast (+x, -y in meters) so the arrow points northwest
+arrow_len <- 700000
+arrow_df <- data.frame(
+  xend = marker_coords[1, "X"],
+  yend = marker_coords[1, "Y"],
+  x    = marker_coords[1, "X"] + arrow_len,
+  y    = marker_coords[1, "Y"] - arrow_len
+)
+
+# 4. Plot zoomed-in orthographic inset with NW-pointing arrow
+inset_fig <- ggplot() +
+  geom_sf(data = globe_circle, fill = "#eaf1f8", color = "#4a5568", linewidth = 0.6) +
+  geom_sf(data = world_sf, fill = "#d9d9d9", color = "#333333", linewidth = 0.5) +
+  geom_sf(data = atolls_sf, shape = 21, size = 1.6, fill = "#b0b8c1", color = "#333333", stroke = 0.5) + 
+  geom_segment(
+    data = arrow_df,
+    aes(x = x, y = y, xend = xend, yend = yend),
+    color = "#d62728",
+    linewidth = 3,
+    arrow = arrow(length = unit(0.5, "cm"), type = "closed")
+  ) +
+  coord_sf(
+    crs = ortho_crs,
+    xlim = c(-1400000, 1800000),
+    ylim = c(-800000, 800000),
+    expand = FALSE
+  ) +
+  theme_void() +
+  theme(
+    panel.background = element_rect(fill = "#eaf1f8", color = "#333333", linewidth = 0.8),
+    panel.grid.major = element_line(color = "#cbd5e1", linewidth = 0.2, linetype = "dashed"),
+    plot.margin = margin(0,0,0,0),
+    panel.border = element_rect(color="black", linewidth=3)
+  )
+
+#inset_fig
+
+inset_map <- image_graph(1400,700, res=300, bg="transparent")
+print(inset_fig)
+invisible(dev.off())
 
 ggpunaluu <- punaluu_cropped |> 
-  image_composite(hawaii , offset = "+25+25") |> 
+  image_composite(inset_map , offset = "+25+25") |> 
   image_ggplot() 
 
 ggpunaluu
@@ -561,11 +654,16 @@ pval.str <- function(pv, digits=2, minpow=-10){
 (ref:gr-year-cap) Average growth rate based on SCL between subsequent captures, by decade of recapture measurement.\  Boxes illustrate first through third quartile values, and whiskers extend to a maximum of 1.5 times the interquartile range.\  (Kruskal-Wallis test for equal medians: *n*=`r nrow(gr_no_70s)`, df=`r gr_kr$parameter`, *H*=`r round(gr_kr$statistic,1)`, `r pval.str(gr_kr$p.value)`.)
 
 ```{r grYear, fig.cap="(ref:gr-year-cap)", fig.height=3.5}
-ggplot(gr_no_70s) + aes(decade, gr) + #geom_violin(draw_quantiles=c(0.25,0.5,0.75)) + 
+boxA <- ggplot(gr_no_70s) + aes(decade, gr) + #geom_violin(draw_quantiles=c(0.25,0.5,0.75)) + 
   geom_boxplot() + 
-  labs(x="Decade of recapture", y="Average growth rate (cm SCL/yr)") + 
+  labs(title="(A)", x="Decade of recapture", y="Average growth rate (cm SCL/yr)") + 
   scale_x_discrete(labels=decade_labels) #+ coord_cartesian(ylim=c(-2,8)) #+ 
   #annotate("label", 3.5, 7, label=gr_inset, hjust=0, vjust=1, family="Times", lineheight=0.9, size=12/.pt)
+boxB <- ggplot(gr_no_70s) + aes(decade, SCL) + #geom_violin(draw_quantiles=c(0.25,0.5,0.75)) + 
+  geom_boxplot() + 
+  labs(title="(B)", x="Decade of recapture", y="Straight Carapace Length at recapture (cm)") + 
+  scale_x_discrete(labels=decade_labels)
+gridExtra::grid.arrange(boxA, boxB, ncol=2)
 ```
 
 (ref:gr-vs-size-cap) Descriptive summaries of Green Turtles at Punalu‘u display non-linear, non-monotonic growth, dome-shaped length-based growth curve with a gentle growth spurt in juvenile turtles, as measured by both (A) mass, and (B) SCL. The overlaid trend lines are computed using a local quadratic regression method (LOESS).
@@ -610,7 +708,7 @@ left_join(cep2, fpl_coef_df, join_by(Turtle.ID)) |>
               alpha=0.04, linewidth=0.1) + 
   guides(color="none", fill="none") + 
   stat_function(fun=~fpl2_func_2(.x)|>colMeans(), color="black") +
-  labs(x="Years from 50 cm SCL", y="Scaled Carapace Length (cm)")
+  labs(x="Years from 50 cm SCL", y="Straight Carapace Length (cm)")
 ```
 
 (ref:gr-plot-cap) (A) Estimated instantaneous growth rate curves for all 51 turtles used in model fitting.\  (B) Instantaneous growth rate curve using population-level mean parameter values.
