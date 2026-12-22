@@ -13,7 +13,7 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: rstan,brms,tidybayes,xfun,ggplot2,flextable,dplyr,tidyr,lubridate,tibble,forcats,ggdist,magick,sf,rnaturalearth
-          dependencies: "hard"
+          dependencies: '"hard"'
       - name: Print R packages
         run: 'installed.packages()[,c("Package", "Version")]'
         shell: Rscript {0} 
