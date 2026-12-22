@@ -50,7 +50,6 @@ library(forcats)
 library(ggdist)
 library(magick)
 library(sf)
-library(ggplot2)
 library(rnaturalearth)
 #'brms,tidybayes,xfun,ggplot2,flextable,dplyr,tidyr,lubridate,tibble,forcats,ggdist,magick' |> 
 #  strsplit(',\\s*') |> unlist() |> xfun::pkg_attach()

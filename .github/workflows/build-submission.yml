@@ -12,7 +12,7 @@ jobs:
           extra-repositories: https://mc-stan.org/r-packages/
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: rstan,brms,tidybayes,xfun,ggplot2,flextable,dplyr,tidyr,lubridate,tibble,forcats,ggdist,magick
+          extra-packages: rstan,brms,tidybayes,xfun,ggplot2,flextable,dplyr,tidyr,lubridate,tibble,forcats,ggdist,magick,sf,rnaturalearth
       - name: Print R packages
         run: 'installed.packages()[,c("Package", "Version")]'
         shell: Rscript {0} 
